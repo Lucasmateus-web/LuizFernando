@@ -868,14 +868,64 @@ p {
 .training-card:hover .training-card-more {
   color: var(--orange);
 }
-.training-detail-photo {
+.photo-carousel {
   position: relative;
-  min-height: 220px;
+  min-height: 240px;
   aspect-ratio: 16 / 10;
   background: var(--ink);
+  overflow: hidden;
 }
-.training-detail-photo img {
+.photo-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+}
+.photo-track {
+  display: flex;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.photo-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+}
+.photo-slide img {
   object-fit: cover;
+}
+.photo-controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 12px 10px;
+  background: linear-gradient(transparent, rgb(6 9 11 / 0.75));
+  pointer-events: none;
+}
+.photo-controls > * {
+  pointer-events: auto;
+}
+.photo-dots {
+  display: flex;
+  gap: 2px;
+}
+.photo-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--white);
+  background: rgb(6 9 11 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  transition: background-color 0.25s;
+}
+.photo-toggle:hover {
+  background: var(--orange);
+  color: var(--ink);
 }
 .training-detail .project-detail-copy h3 {
   margin: 0;
@@ -1004,7 +1054,7 @@ p {
   }
 }
 @media (min-width: 900px) {
-  .training-detail-photo {
+  .photo-carousel {
     aspect-ratio: auto;
     min-height: 100%;
   }

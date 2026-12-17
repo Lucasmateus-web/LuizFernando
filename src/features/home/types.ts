@@ -26,7 +26,11 @@ export type Training = {
   topics: string[]
   context: string
   objectPosition: string
+  /** Other photographs related to the training, shown in the card carousel after the cover. */
+  gallery: readonly Photo[]
 }
+
+export type Photo = { src: string; alt: string; objectPosition: string }
 
 export type Partner = { name: string; logo: string }
 

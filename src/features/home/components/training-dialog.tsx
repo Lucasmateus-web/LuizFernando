@@ -3,13 +3,96 @@
 import Image from "next/image"
 import { useCallback, useEffect, useRef, useState } from "react"
 import useEmblaCarousel from "embla-carousel-react"
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react"
+import Autoplay from "embla-carousel-autoplay"
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, X } from "lucide-react"
 import { whatsappRequestUrl } from "@/shared/config/contact"
 import { useOverlayEffects } from "@/shared/hooks/use-overlay-effects"
 import { useLanguage } from "../hooks/use-language"
-import type { Training } from "../types"
+import type { Photo, Training } from "../types"
 
 type TrainingDialogProps = { training: Training; onClose: () => void }
+
+
+const PHOTO_DELAY = 4500
+
+/** Automatic photo carousel: pauses on hover, focus, touch and with the button; never starts under reduced motion. */
+function PhotoCarousel({ photos }: { photos: readonly Photo[] }) {
+  const { t } = useLanguage()
+  const [autoplay] = useState(() =>
+    Autoplay({ delay: PHOTO_DELAY, stopOnInteraction: true, stopOnMouseEnter: true, playOnInit: false }),
+  )
+  const [viewport, embla] = useEmblaCarousel({ loop: true }, [autoplay])
+  const [selected, setSelected] = useState(0)
+  const [playing, setPlaying] = useState(false)
+
+  useEffect(() => {
+    if (!embla) return
+    const onSelect = () => setSelected(embla.selectedScrollSnap())
+    const onPlay = () => setPlaying(true)
+    const onStop = () => setPlaying(false)
+    embla.on("select", onSelect).on("autoplay:play", onPlay).on("autoplay:stop", onStop)
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) autoplay.play()
+    return () => {
+      embla.off("select", onSelect).off("autoplay:play", onPlay).off("autoplay:stop", onStop)
+      autoplay.stop()
+    }
+  }, [embla, autoplay])
+
+  return (
+    <div
+      className="photo-carousel"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={t("Fotos do treinamento")}
+    >
+      <div className="photo-viewport" ref={viewport}>
+        <div className="photo-track">
+          {photos.map((photo, index) => (
+            <div
+              key={photo.src}
+              className="photo-slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} / ${photos.length}`}
+            >
+              <Image
+                src={photo.src}
+                alt={t(photo.alt)}
+                fill
+                draggable={false}
+                sizes="(max-width: 899px) 100vw, 50vw"
+                priority={index === 0}
+                style={{ objectPosition: photo.objectPosition }}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="photo-controls">
+        <div className="photo-dots" role="group" aria-label={t("Fotos do treinamento")}>
+          {photos.map((photo, index) => (
+            <button
+              key={photo.src}
+              type="button"
+              className="carousel-dot"
+              aria-label={`${index + 1} / ${photos.length}`}
+              aria-current={index === selected}
+              onClick={() => embla?.scrollTo(index)}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          className="photo-toggle"
+          onClick={() => (playing ? autoplay.stop() : autoplay.play())}
+          aria-label={playing ? t("Pausar rotação automática") : t("Iniciar rotação automática")}
+        >
+          {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+        </button>
+      </div>
+    </div>
+  )
+}
 
 /** Card that opens over the page: a short carousel with the objective, the content and the practical context. */
 export function TrainingDialog({ training, onClose }: TrainingDialogProps) {
@@ -105,15 +188,7 @@ export function TrainingDialog({ training, onClose }: TrainingDialogProps) {
           </button>
         </header>
         <div className="project-detail-layout">
-          <div className="training-detail-photo">
-            <Image
-              src={training.src}
-              alt={t(training.alt)}
-              fill
-              sizes="(max-width: 899px) 100vw, 50vw"
-              style={{ objectPosition: training.objectPosition }}
-            />
-          </div>
+          <PhotoCarousel photos={[{ src: training.src, alt: training.alt, objectPosition: training.objectPosition }, ...training.gallery]} />
           <div className="project-detail-copy">
             <h3 id="training-dialog-title">{t(training.name)}</h3>
             <p className="project-detail-description">{t(training.summary)}</p>

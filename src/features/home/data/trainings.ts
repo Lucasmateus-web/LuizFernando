@@ -1,15 +1,37 @@
-import type { Training } from "../types"
+import type { Photo, Training } from "../types"
+import { projects } from "./projects"
 
 // Content follows the scope of each Brazilian regulation (NR) or course. The owner should confirm
 // workload and syllabus before the text is treated as the final course description.
-const define = (training: Omit<Training, "title">): Training => ({
-  ...training,
-  title: `${training.category} - ${training.name}`,
+type TrainingDraft = Omit<Training, "title" | "gallery"> & { gallery: readonly string[] }
+
+const extraPhotos: Record<string, Photo> = {
+  "/training-a5.jpg": {
+    src: "/training-a5.jpg",
+    alt: "Vista de dentro de uma tubulação: socorrista com equipamento de respiração autônoma no fundo do duto",
+    objectPosition: "center",
+  },
+  "/training-9.jpg": {
+    src: "/training-9.jpg",
+    alt: "Resgatista de capacete e equipamento preto durante atividade de resgate, com outros profissionais ao fundo",
+    objectPosition: "center 30%",
+  },
+  "/training-10.jpg": {
+    src: "/training-10.jpg",
+    alt: "Luiz Fernando de jaleco branco e estetoscópio, de braços cruzados",
+    objectPosition: "center 22%",
+  },
+}
+
+const define = (draft: TrainingDraft): TrainingDraft & { title: string } => ({
+  ...draft,
+  title: `${draft.category} - ${draft.name}`,
 })
 
-export const trainings: readonly Training[] = [
+const drafts = [
   define({
     src: "/training-6.jpg",
+    gallery: ["/training-a1.jpg", "/training-12.jpg"],
     alt: "Instrutor de uniforme vermelho e aluno de capacete amarelo manuseiam um botijão de GLP com chama controlada, enquanto a turma observa",
     category: "NR-20",
     name: "Segurança e saúde com inflamáveis e combustíveis",
@@ -29,6 +51,7 @@ export const trainings: readonly Training[] = [
   }),
   define({
     src: "/training-5.jpg",
+    gallery: ["/training-12.jpg", "/training-a1.jpg"],
     alt: "Brigadista de uniforme vermelho agachado ao lado de uma linha de mangueira estendida no chão, com a turma ao fundo",
     category: "NR-23",
     name: "Proteção contra incêndio e brigada de emergência",
@@ -47,6 +70,7 @@ export const trainings: readonly Training[] = [
   }),
   define({
     src: "/training-a4.jpg",
+    gallery: ["/training-a5.jpg", "/training-b3.jpg"],
     alt: "Silhueta de profissional com equipamento de respiração autônoma agachado dentro de uma tubulação circular",
     category: "NR-33",
     name: "Trabalhadores e supervisores em espaço confinado",
@@ -66,6 +90,7 @@ export const trainings: readonly Training[] = [
   }),
   define({
     src: "/training-2.jpg",
+    gallery: ["/training-b1.jpg", "/training-11.jpg"],
     alt: "Profissional de uniforme vermelho suspenso em uma corda inclinada, com a cidade de Recife ao fundo",
     category: "NR-35",
     name: "Trabalhadores e supervisores de atividades em altura",
@@ -85,6 +110,7 @@ export const trainings: readonly Training[] = [
   }),
   define({
     src: "/training-1.jpg",
+    gallery: ["/training-7.jpg", "/training-10.jpg"],
     alt: "Socorrista com capacete amarelo e equipamento de respiração prende uma vítima simulada a uma maca dentro de um tanque",
     category: "APH",
     name: "Atendimento pré-hospitalar",
@@ -104,6 +130,7 @@ export const trainings: readonly Training[] = [
   }),
   define({
     src: "/training-a3.jpg",
+    gallery: ["/training-a2.jpg", "/training-12.jpg"],
     alt: "Luiz Fernando de uniforme laranja e capacete de resgate, de braços cruzados",
     category: "BC",
     name: "Bombeiro civil",
@@ -122,6 +149,7 @@ export const trainings: readonly Training[] = [
   }),
   define({
     src: "/training-7.jpg",
+    gallery: ["/training-1.jpg", "/training-11.jpg"],
     alt: "Socorrista com capacete amarelo e proteção respiratória fixa uma vítima simulada em uma maca dentro de um tanque",
     category: "RTO",
     name: "Resgate técnico operacional",
@@ -139,6 +167,7 @@ export const trainings: readonly Training[] = [
   }),
   define({
     src: "/training-8.jpg",
+    gallery: ["/training-9.jpg", "/training-b1.jpg"],
     alt: "Dois resgatistas de equipamento preto conversam, um deles com uma prancheta, antes de iniciar a operação",
     category: "RTC",
     name: "Plano de resgate para altura e espaço confinado",
@@ -156,3 +185,19 @@ export const trainings: readonly Training[] = [
     objectPosition: "center 38%",
   }),
 ]
+
+const photoFor = (src: string): Photo => {
+  const extra = extraPhotos[src]
+  if (extra) return extra
+  const project = projects.find((item) => item.src === src)
+  if (project) return { src, alt: project.alt, objectPosition: project.objectPosition ?? "center 35%" }
+  const cover = drafts.find((item) => item.src === src)
+  if (cover) return { src, alt: cover.alt, objectPosition: cover.objectPosition }
+  throw new Error(`Unknown photograph ${src}`)
+}
+
+// Galleries are resolved once every cover exists, so a gallery can reuse any photograph of the site.
+export const trainings: readonly Training[] = drafts.map((draft) => ({
+  ...draft,
+  gallery: draft.gallery.map(photoFor),
+}))

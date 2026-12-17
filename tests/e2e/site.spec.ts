@@ -165,16 +165,30 @@ test.describe("trainings carousel and motion", () => {
     const prev = dialog.getByRole("button", { name: "Anterior" })
     await expect(prev).toBeDisabled()
     await next.click()
-    await expect(dialog.locator(".carousel-dot[aria-current='true']")).toHaveAttribute("aria-label", /^2 \//)
+    await expect(dialog.locator(".mini-controls .carousel-dot[aria-current='true']")).toHaveAttribute("aria-label", /^2 \//)
     await dialog.locator(".mini-viewport").focus()
     await page.keyboard.press("ArrowRight")
-    await expect(dialog.locator(".carousel-dot[aria-current='true']")).toHaveAttribute("aria-label", /^3 \//)
+    await expect(dialog.locator(".mini-controls .carousel-dot[aria-current='true']")).toHaveAttribute("aria-label", /^3 \//)
     await expect(next).toBeDisabled()
     const cta = dialog.getByRole("link", { name: /Solicitar esse treinamento/ })
     await expect(cta).toHaveAttribute("href", /wa\.me\/message\/RBCBHOUJAPTME1\?text=.*NR-20/)
     await page.keyboard.press("Escape")
     await expect(dialog).toHaveCount(0)
     expect(errors).toEqual([])
+  })
+
+  test("photo carousel in the card advances by itself and can be paused", async ({ page }) => {
+    await page.goto("/")
+    await page.locator(".training-card").first().click()
+    const dialog = page.getByRole("dialog")
+    await expect(dialog.locator(".photo-slide")).toHaveCount(3)
+    const current = dialog.locator(".photo-dots .carousel-dot[aria-current='true']")
+    await expect(current).toHaveAttribute("aria-label", /^1 \//)
+    await expect(current).toHaveAttribute("aria-label", /^2 \//, { timeout: 9000 })
+    await dialog.getByRole("button", { name: "Pausar rotação automática" }).click()
+    const frozen = await current.getAttribute("aria-label")
+    await page.waitForTimeout(5500)
+    await expect(current).toHaveAttribute("aria-label", frozen ?? "")
   })
 
   test("drag moves the small carousel", async ({ page }) => {
@@ -187,7 +201,7 @@ test.describe("trainings carousel and motion", () => {
     await page.mouse.down()
     await page.mouse.move(box.x + box.width * 0.1, y, { steps: 12 })
     await page.mouse.up()
-    await expect(page.locator(".carousel-dot[aria-current='true']")).not.toHaveAttribute("aria-label", /^1 \//)
+    await expect(page.locator(".mini-controls .carousel-dot[aria-current='true']")).not.toHaveAttribute("aria-label", /^1 \//)
   })
 
   test("nothing is left hidden after scrolling the whole page", async ({ page }) => {
