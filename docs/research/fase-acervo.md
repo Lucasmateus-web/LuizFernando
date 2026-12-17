@@ -23,3 +23,9 @@ Mantidas: GSAP (ScrollTrigger, SplitText), Lenis, Embla. Não adicionadas: Three
 
 ## Testes
 Playwright (20 testes: hero, vídeo mudo/playsInline/poster, pausa, sem filtro CSS, sem erros de console, uso único das fotos, imagens carregando), tsc, lint, arquitetura e build.
+
+## Segunda tentativa de pesquisa (QA final)
+Hosts testados de novo: gsap.com, greensock.com, web.archive.org, developer.mozilla.org e os repositórios do GitHub de React Bits, Motion Primitives e Lenis. Todos foram recusados pela rede da sessão (403). Nenhum site premiado foi aberto, então **nenhuma animação de site de terceiros foi vista ou testada**. As escolhas técnicas se apoiam apenas na documentação distribuída nos pacotes instalados (GSAP, Lenis, Embla) e no comportamento medido no próprio site.
+
+## Direção 2026 aplicada (conceitos, sem cópia)
+Bento grid (projetos), card physical (cards com sombra suave e elevação no hover), glassmorphism moderado (navbar, controles do hero, rodapé do hero, menu de idioma), cinematic UI (hero em painel arredondado com clip-path), kinetic typography (título por linhas e frases rotativas com fade e translateY), microinterações (botões, sublinhado animado, ícones sociais).
