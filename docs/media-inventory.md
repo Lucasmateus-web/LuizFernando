@@ -61,7 +61,7 @@ Gerado por `scripts/build-media.py`. Originais em `acervo/original/` (não alter
 | N35-11 | NR35 | 14.26.17.jpeg | foto | 648×1152 | NR-35 | Reserva — autorretrato em fachada; enquadramento de baixa resolução (648x1152) |
 | RA-01 | RESG EM ALTURA NBR 16.710 | 14.13.51.jpeg | foto | 585×1040 | Resgate em altura (NBR 16.710) | Publicada em `/media/treinamentos/rtc/ra-01.webp` (treinamentos/rtc) |
 | RA-02 | RESG EM ALTURA NBR 16.710 | 14.13.52 (1).jpeg | foto | 720×1280 | Resgate em altura (NBR 16.710) | Publicada em `/media/projetos/ra-02.webp` (projetos) |
-| RA-03 | RESG EM ALTURA NBR 16.710 | 14.13.52 (2).jpeg | foto | 720×1280 | Resgate em altura (NBR 16.710) | Publicada em `/media/treinamentos/rto/ra-03.webp` (treinamentos/rto) |
+| RA-03 | RESG EM ALTURA NBR 16.710 | 14.13.52 (2).jpeg | foto | 720×1280 | Resgate em altura (NBR 16.710) | Publicada em `/media/treinamentos/rtc/ra-03.webp` (treinamentos/rtc) |
 | RA-04 | RESG EM ALTURA NBR 16.710 | 14.13.52.jpeg | foto | 720×1280 | Resgate em altura (NBR 16.710) | Publicada em `/media/treinamentos/rtc/ra-04.webp` (treinamentos/rtc) |
 | RA-05 | RESG EM ALTURA NBR 16.710 | 14.13.53.jpeg | foto | 1200×1600 | Resgate em altura (NBR 16.710) | Publicada em `/media/treinamentos/rtc/ra-05.webp` (treinamentos/rtc) |
 | RA-06 | RESG EM ALTURA NBR 16.710 | 14.14.06 (1).jpeg | foto | 768×768 | Resgate em altura (NBR 16.710) | Publicada em `/media/treinamentos/rto/ra-06.webp` (treinamentos/rto) |
@@ -72,7 +72,7 @@ Gerado por `scripts/build-media.py`. Originais em `acervo/original/` (não alter
 | RA-11 | RESG EM ALTURA NBR 16.710 | 14.14.08.jpeg | foto | 1280×960 | Resgate em altura (NBR 16.710) | Publicada em `/media/hero/ra-11.webp` (hero) |
 | RA-12 | RESG EM ALTURA NBR 16.710 | 14.14.09 (1).jpeg | foto | 768×768 | Resgate em altura (NBR 16.710) | Reserva — qualidade ou composição inferior a alternativas já usadas |
 | RA-13 | RESG EM ALTURA NBR 16.710 | 14.14.09 (2).jpeg | foto | 1200×1600 | Resgate em altura (NBR 16.710) | Reserva — qualidade ou composição inferior a alternativas já usadas |
-| RA-14 | RESG EM ALTURA NBR 16.710 | 14.14.09.jpeg | foto | 623×623 | Resgate em altura (NBR 16.710) | Publicada em `/media/treinamentos/rto/ra-14.webp` (treinamentos/rto) |
+| RA-14 | RESG EM ALTURA NBR 16.710 | 14.14.09.jpeg | foto | 623×623 | Resgate em altura (NBR 16.710) | Publicada em `/media/treinamentos/nr33/ra-14.webp` (treinamentos/nr33) |
 | RA-15 | RESG EM ALTURA NBR 16.710 | 14.14.10 (1).jpeg | foto | 1200×1600 | Resgate em altura (NBR 16.710) | Reserva — qualidade ou composição inferior a alternativas já usadas |
 | RA-16 | RESG EM ALTURA NBR 16.710 | 14.14.10.jpeg | foto | 694×730 | Resgate em altura (NBR 16.710) | Reserva — qualidade ou composição inferior a alternativas já usadas |
 | V01 | BOMBEIRO CIVIL | 14.05.10.mp4 | vídeo | 464×832 (3.1 s) | Bombeiro Civil | Reserva — arquivo idêntico a vídeo da pasta BRIGADA |

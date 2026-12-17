@@ -54,12 +54,12 @@ export const heroScenes = [
 export const trainingPhotos = {
   "NR-20": ["BR-12", "BR-09"],
   "NR-23": ["BR-13", "BR-07", "BR-01", "BR-11", "BR-02"],
-  "NR-33": ["N33-16", "N33-08", "N33-09", "N33-11", "N33-14"],
+  "NR-33": ["N33-16", "N33-08", "RA-14", "N33-09", "N33-11", "N33-14"],
   "NR-35": ["N35-02", "N35-03", "N35-04", "N35-06", "N35-10"],
   APH: ["BR-04", "BR-08", "BR-10", "BR-03"],
   BC: ["BC-12", "BC-14", "BC-13", "BC-03", "BC-09"],
-  RTO: ["RA-08", "RA-06", "RA-07", "RA-14", "RA-03"],
-  RTC: ["RA-10", "RA-05", "RA-09", "RA-01", "RA-04"],
+  RTO: ["RA-08", "RA-06", "RA-07"],
+  RTC: ["RA-09", "RA-01", "RA-03", "RA-04", "RA-05", "RA-10"],
 } as const
 
 export const projectPhotos = ["BR-05", "N33-15", "RA-02", "N35-08", "BC-10", "N33-06"] as const

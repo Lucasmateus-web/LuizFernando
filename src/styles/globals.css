@@ -657,14 +657,14 @@ p {
   z-index: 2;
 }
 .scene[data-state="active"]:not([data-first="true"]) {
-  animation: scene-wipe 1.3s var(--ease-in-out) both;
+  animation: scene-wipe 1.5s var(--ease-in-out) both;
 }
 @keyframes scene-wipe {
   from {
-    clip-path: inset(0 0 0 100%);
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, -35% 100%);
   }
 }
 .scene-photo img {
@@ -675,10 +675,10 @@ p {
 }
 @keyframes scene-drift {
   from {
-    transform: scale(1);
+    transform: scale(1.14) translateX(1.5%);
   }
   to {
-    transform: scale(1.08);
+    transform: scale(1.02) translateX(0);
   }
 }
 .hero-media[data-animated="false"] .scene-photo img {
@@ -716,7 +716,7 @@ p {
   pointer-events: none;
   background:
     linear-gradient(180deg, rgb(6 9 11 / 0.45) 0, transparent 16%),
-    linear-gradient(0deg, rgb(6 9 11 / 0.88) 0, rgb(6 9 11 / 0.55) 26%, transparent 58%);
+    linear-gradient(0deg, rgb(6 9 11 / 0.92) 0, rgb(6 9 11 / 0.78) 38%, rgb(6 9 11 / 0.35) 64%, transparent 82%);
 }
 .hero-controls {
   position: absolute;
@@ -811,7 +811,7 @@ p {
   flex: 1;
   display: flex;
   align-items: flex-end;
-  padding-top: calc(var(--header-h) + 40px);
+  padding-top: calc(var(--header-h) + 80px);
   padding-bottom: clamp(32px, 6vh, 64px);
 }
 .hero-copy {
@@ -892,6 +892,9 @@ p {
 }
 
 @media (min-width: 900px) {
+  .hero-inner {
+    padding-top: calc(var(--header-h) + 40px);
+  }
   .hero-media::after {
     background:
       linear-gradient(90deg, rgb(6 9 11 / 0.72) 0, rgb(6 9 11 / 0.4) 34%, transparent 62%),
@@ -1962,4 +1965,46 @@ p {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@media (max-width: 899px) {
+  .hero-roles {
+    color: var(--white);
+    text-shadow: 0 1px 8px rgb(6 9 11 / 0.7);
+  }
+}
+
+/* Hero: rotating phrase, one real training at a time */
+.hero-phrase {
+  position: relative;
+  display: grid;
+  height: 2.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  font-weight: 500;
+  color: var(--white);
+}
+.hero-phrase span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+.hero-phrase span[data-active="true"] {
+  opacity: 1;
+  transform: none;
+}
+.hero-phrase b {
+  padding: 4px 12px;
+  border-radius: var(--r-btn);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: var(--orange);
 }
