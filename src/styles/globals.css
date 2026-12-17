@@ -269,15 +269,6 @@ p {
   opacity: 0;
   transform: translateY(14px);
 }
-.motion .hero-media img {
-  animation: hero-reveal 2.2s var(--ease-out) both;
-}
-@keyframes hero-reveal {
-  from {
-    transform: scale(1.14);
-    filter: brightness(0.5);
-  }
-}
 .motion [data-line] {
   transform: scaleX(0);
 }
@@ -647,34 +638,172 @@ p {
 .hero-media {
   position: absolute;
   inset: 0;
+  will-change: transform;
 }
-.hero-media img {
-  object-fit: cover;
-  object-position: 34% 50%;
-}
-.hero-media video {
+/* Scenes: photographs and videos sit on the dark page and wipe in over one another. */
+.scene {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+}
+.scene[data-state="next"] {
+  visibility: hidden;
+}
+.scene[data-state="leaving"] {
+  z-index: 1;
+}
+.scene[data-state="active"] {
+  z-index: 2;
+}
+.scene[data-state="active"]:not([data-first="true"]) {
+  animation: scene-wipe 1.3s var(--ease-in-out) both;
+}
+@keyframes scene-wipe {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.scene-photo img {
+  object-fit: cover;
+}
+.scene-photo[data-state="active"] img {
+  animation: scene-drift 9s linear both;
+}
+@keyframes scene-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.hero-media[data-animated="false"] .scene-photo img {
+  animation: none;
+}
+.scene-video-frame {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background: var(--ink);
+}
+.scene-video-frame video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.8s var(--ease-out);
 }
-.hero-media video[data-ready="true"] {
-  opacity: 1;
+.scene-video-frame figcaption {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 16px 12px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--white);
+  background: linear-gradient(transparent, rgb(6 9 11 / 0.7));
 }
+/* Only the bottom of the stage is darkened so the headline stays readable; the photograph is untouched above it. */
 .hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgb(6 9 11 / 0.6) 0,
-    rgb(6 9 11 / 0.1) 24%,
-    rgb(6 9 11 / 0.35) 48%,
-    rgb(6 9 11 / 0.95) 100%
-  );
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(6 9 11 / 0.45) 0, transparent 16%),
+    linear-gradient(0deg, rgb(6 9 11 / 0.88) 0, rgb(6 9 11 / 0.55) 26%, transparent 58%);
+}
+.hero-controls {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--header-h) + 14px);
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hero-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--white);
+  background: rgb(6 9 11 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  transition: background-color 0.25s;
+}
+.hero-toggle:hover {
+  background: var(--orange);
+  color: var(--ink);
+}
+.hero-steps {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-step {
+  display: block;
+  width: 28px;
+  height: 24px;
+  padding: 10px 0;
+  background: transparent;
+  border: 0;
+}
+.hero-step span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.35);
+  overflow: hidden;
+  position: relative;
+}
+.hero-step span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.hero-step[data-done="true"] span::after {
+  transform: scaleX(1);
+}
+.hero-step[data-active="true"] span::after {
+  animation: step-fill var(--seconds) linear forwards;
+}
+.hero-step[data-active="true"][data-paused="true"] span::after {
+  animation-play-state: paused;
+}
+@keyframes step-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (min-width: 900px) {
+  .hero-controls {
+    top: auto;
+    bottom: 84px;
+  }
+  /* Vertical videos keep their own proportions: a native-size frame on the right, dark page around it. */
+  .scene-video-frame {
+    inset: auto;
+    top: calc(var(--header-h) + 24px);
+    bottom: 84px;
+    right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+    height: auto;
+    border-radius: var(--r-panel);
+    overflow: hidden;
+    outline: 1px solid rgb(255 255 255 / 0.12);
+    outline-offset: -1px;
+  }
 }
 .hero-inner {
   position: relative;
@@ -763,15 +892,11 @@ p {
 }
 
 @media (min-width: 900px) {
-  .hero-media {
-    inset: 0 0 0 24%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 36%);
-  }
   .hero-media::after {
     background:
-      linear-gradient(0deg, rgb(6 9 11 / 0.85) 0, transparent 34%),
-      linear-gradient(180deg, rgb(6 9 11 / 0.55) 0, transparent 22%);
+      linear-gradient(90deg, rgb(6 9 11 / 0.72) 0, rgb(6 9 11 / 0.4) 34%, transparent 62%),
+      linear-gradient(0deg, rgb(6 9 11 / 0.6) 0, transparent 30%),
+      linear-gradient(180deg, rgb(6 9 11 / 0.4) 0, transparent 16%);
   }
   .hero-inner {
     align-items: center;
@@ -820,7 +945,7 @@ p {
 .training-card-media {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--graphite-800);
 }

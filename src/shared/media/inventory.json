@@ -1,0 +1,695 @@
+{
+ "photos": {
+  "N35-01": {
+   "src": "/media/hero/n35-01.webp",
+   "width": 1600,
+   "height": 1200,
+   "objectPosition": "center 72%",
+   "alt": {
+    "pt": "Turma de NR-35 em galpão de treinamento com torres metálicas e cordas",
+    "en": "NR-35 class in a training hall with metal towers and ropes",
+    "es": "Grupo de NR-35 en un galpón de capacitación con torres metálicas y cuerdas",
+    "zh": "NR-35 培训厅内的学员，场内有金属塔架和绳索"
+   },
+   "original": "acervo/original/NR35/WhatsApp Image 2026-12-17 at 14.26.12 (1).jpeg",
+   "bytes": 460088
+  },
+  "N33-01": {
+   "src": "/media/hero/n33-01.webp",
+   "width": 1600,
+   "height": 1200,
+   "objectPosition": "center 60%",
+   "alt": {
+    "pt": "Instrutor orienta a turma de capacete amarelo, com folhas nas mãos, em sala de treinamento de espaço confinado",
+    "en": "Instructor briefs a class in yellow helmets holding sheets of paper in a confined-space training room",
+    "es": "Instructor orienta al grupo con casco amarillo y hojas en las manos en una sala de capacitación de espacios confinados",
+    "zh": "教员向戴黄色头盔、手持资料的学员讲解，场地为受限空间培训室"
+   },
+   "original": "acervo/original/NR 33/WhatsApp Image 2026-12-17 at 14.22.10 (1).jpeg",
+   "bytes": 288882
+  },
+  "BC-11": {
+   "src": "/media/hero/bc-11.webp",
+   "width": 960,
+   "height": 1280,
+   "objectPosition": "center 42%",
+   "alt": {
+    "pt": "Três bombeiros civis de macacão vermelho e braços cruzados em área externa",
+    "en": "Three civilian firefighters in red coveralls with arms crossed outdoors",
+    "es": "Tres bomberos civiles con overol rojo y brazos cruzados al aire libre",
+    "zh": "三名身穿红色连体服、双臂交叉的专职消防员站在户外"
+   },
+   "original": "acervo/original/BOMBEIRO CIVIL/WhatsApp Image 2026-12-17 at 14.05.12 (3).jpeg",
+   "bytes": 232758
+  },
+  "RA-11": {
+   "src": "/media/hero/ra-11.webp",
+   "width": 1280,
+   "height": 960,
+   "objectPosition": "center 38%",
+   "alt": {
+    "pt": "Dois resgatistas de capacete e equipamento preto analisam uma prancheta antes da atividade",
+    "en": "Two rescuers in helmets and black gear review a clipboard before the activity",
+    "es": "Dos rescatistas con casco y equipo negro revisan una tabla de apuntes antes de la actividad",
+    "zh": "两名戴头盔、身穿黑色装备的救援人员在行动前查看记录板"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.14.08.jpeg",
+   "bytes": 140296
+  },
+  "BR-12": {
+   "src": "/media/treinamentos/nr20/br-12.webp",
+   "width": 1160,
+   "height": 1536,
+   "objectPosition": "center 40%",
+   "alt": {
+    "pt": "Instrutor agachado manuseia um botijão de GLP com chama controlada, com a turma ao fundo",
+    "en": "Instructor crouching handles an LPG cylinder with a controlled flame, with the class in the background",
+    "es": "Instructor agachado manipula un balón de GLP con llama controlada, con el grupo al fondo",
+    "zh": "教员蹲下操作带受控火焰的液化气罐，学员在后方"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.21 (1).jpeg",
+   "bytes": 258306
+  },
+  "BR-09": {
+   "src": "/media/treinamentos/nr20/br-09.webp",
+   "width": 1066,
+   "height": 1600,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Instrutor de macacão laranja ajoelhado ao lado de um botijão de GLP com chama alta",
+    "en": "Instructor in an orange coverall kneeling beside an LPG cylinder with a tall flame",
+    "es": "Instructor con overol naranja arrodillado junto a un balón de GLP con llama alta",
+    "zh": "身穿橙色连体服的教员跪在液化气罐旁，火焰较高"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.20 (2).jpeg",
+   "bytes": 104916
+  },
+  "BR-13": {
+   "src": "/media/treinamentos/nr23/br-13.webp",
+   "width": 1398,
+   "height": 1536,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Turma combate fogo em um tambor com extintores durante exercício ao ar livre",
+    "en": "Class fighting a fire in a drum with extinguishers during an outdoor exercise",
+    "es": "Grupo combate fuego en un tambor con extintores durante un ejercicio al aire libre",
+    "zh": "学员在户外演练中使用灭火器扑灭桶内火焰"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.21.jpeg",
+   "bytes": 315988
+  },
+  "BR-07": {
+   "src": "/media/treinamentos/nr23/br-07.webp",
+   "width": 854,
+   "height": 1280,
+   "objectPosition": "center 40%",
+   "alt": {
+    "pt": "Brigadista com roupa de aproximação e viseira aciona um extintor de pó",
+    "en": "Brigade member in proximity gear and visor operating a dry-powder extinguisher",
+    "es": "Brigadista con ropa de aproximación y visor acciona un extintor de polvo",
+    "zh": "身穿隔热服、戴面罩的消防队员操作干粉灭火器"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.19.jpeg",
+   "bytes": 136098
+  },
+  "BR-01": {
+   "src": "/media/treinamentos/nr23/br-01.webp",
+   "width": 694,
+   "height": 1040,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Brigadista de capacete com viseira enrola uma linha de mangueira no gramado",
+    "en": "Brigade member in a helmet with visor rolling up a hose line on the grass",
+    "es": "Brigadista con casco y visor enrolla una línea de manguera en el césped",
+    "zh": "戴头盔和面罩的消防队员在草地上卷收水带"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.05.jpeg",
+   "bytes": 131420
+  },
+  "BR-11": {
+   "src": "/media/treinamentos/nr23/br-11.webp",
+   "width": 694,
+   "height": 1040,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Instrutor de uniforme vermelho ajusta o equipamento de um aluno com roupa de combate a incêndio",
+    "en": "Instructor in a red uniform adjusting a trainee's firefighting gear",
+    "es": "Instructor con uniforme rojo ajusta el equipo de un alumno con ropa de combate de incendios",
+    "zh": "身穿红色制服的教员为学员整理灭火防护服"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.20.jpeg",
+   "bytes": 144530
+  },
+  "BR-02": {
+   "src": "/media/treinamentos/nr23/br-02.webp",
+   "width": 960,
+   "height": 1280,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Turma de brigada em formação com macas de resgate, ao lado de uma torre de treinamento",
+    "en": "Brigade class in formation with rescue stretchers next to a training tower",
+    "es": "Grupo de brigada en formación con camillas de rescate junto a una torre de entrenamiento",
+    "zh": "消防队员列队，携带救援担架，旁边是训练塔"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.06.jpeg",
+   "bytes": 238290
+  },
+  "N33-16": {
+   "src": "/media/treinamentos/nr33/n33-16.webp",
+   "width": 960,
+   "height": 1280,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Profissional descendo por uma abertura de poço, com duto de ventilação amarelo",
+    "en": "Worker descending through a manhole opening with a yellow ventilation duct",
+    "es": "Profesional descendiendo por la abertura de un pozo, con ducto de ventilación amarillo",
+    "zh": "人员沿井口下降，旁边是黄色通风管"
+   },
+   "original": "acervo/original/NR 33/WhatsApp Image 2026-12-17 at 14.22.17.jpeg",
+   "bytes": 213960
+  },
+  "N33-08": {
+   "src": "/media/treinamentos/nr33/n33-08.webp",
+   "width": 1200,
+   "height": 1600,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Equipe de capacete amarelo opera um tripé de resgate em espaço confinado de treinamento",
+    "en": "Team in yellow helmets operating a rescue tripod in a confined-space training area",
+    "es": "Equipo con casco amarillo opera un trípode de rescate en un área de entrenamiento de espacios confinados",
+    "zh": "戴黄色头盔的团队在受限空间训练区操作救援三脚架"
+   },
+   "original": "acervo/original/NR 33/WhatsApp Image 2026-12-17 at 14.22.12.jpeg",
+   "bytes": 279648
+  },
+  "N33-09": {
+   "src": "/media/treinamentos/nr33/n33-09.webp",
+   "width": 722,
+   "height": 1280,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Equipe monta um tripé de resgate sobre a abertura de um reservatório, em área externa",
+    "en": "Team setting up a rescue tripod over a tank opening outdoors",
+    "es": "Equipo monta un trípode de rescate sobre la abertura de un depósito, en exteriores",
+    "zh": "团队在户外储罐口上方架设救援三脚架"
+   },
+   "original": "acervo/original/NR 33/WhatsApp Image 2026-12-17 at 14.22.13 (1).jpeg",
+   "bytes": 133182
+  },
+  "N33-11": {
+   "src": "/media/treinamentos/nr33/n33-11.webp",
+   "width": 1280,
+   "height": 722,
+   "objectPosition": "center 55%",
+   "alt": {
+    "pt": "Turma de macacão azul com cinturão ao lado de uma abertura com ventilador e duto",
+    "en": "Class in blue coveralls and harnesses beside an opening with a blower and duct",
+    "es": "Grupo con overol azul y arnés junto a una abertura con ventilador y ducto",
+    "zh": "身穿蓝色连体服、系安全带的学员站在带风机和风管的井口旁"
+   },
+   "original": "acervo/original/NR 33/WhatsApp Image 2026-12-17 at 14.22.15.jpeg",
+   "bytes": 263102
+  },
+  "N33-14": {
+   "src": "/media/treinamentos/nr33/n33-14.webp",
+   "width": 722,
+   "height": 1280,
+   "objectPosition": "center 40%",
+   "alt": {
+    "pt": "Trabalhadores de capacete conferem o duto de ventilação em uma abertura de reservatório",
+    "en": "Workers in helmets checking the ventilation duct at a tank opening",
+    "es": "Trabajadores con casco revisan el ducto de ventilación en la abertura de un depósito",
+    "zh": "戴头盔的工人检查储罐口的通风管"
+   },
+   "original": "acervo/original/NR 33/WhatsApp Image 2026-12-17 at 14.22.16.jpeg",
+   "bytes": 202408
+  },
+  "N35-02": {
+   "src": "/media/treinamentos/nr35/n35-02.webp",
+   "width": 1200,
+   "height": 1600,
+   "objectPosition": "center 40%",
+   "alt": {
+    "pt": "Alunos sobem por uma torre metálica de treinamento, com cordas e cinturão",
+    "en": "Trainees climbing a metal training tower with ropes and harnesses",
+    "es": "Alumnos suben por una torre metálica de entrenamiento con cuerdas y arnés",
+    "zh": "学员系着安全带和绳索攀爬金属训练塔"
+   },
+   "original": "acervo/original/NR35/WhatsApp Image 2026-12-17 at 14.26.12 (2).jpeg",
+   "bytes": 287324
+  },
+  "N35-03": {
+   "src": "/media/treinamentos/nr35/n35-03.webp",
+   "width": 1200,
+   "height": 1600,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Profissionais em corda na estrutura metálica; ao fundo, cintos pendurados em fileira",
+    "en": "Professionals on rope on the metal structure, with harnesses hanging in a row behind",
+    "es": "Profesionales en cuerda en la estructura metálica; al fondo, arneses colgados en fila",
+    "zh": "人员在金属结构上使用绳索作业，后方整齐悬挂着安全带"
+   },
+   "original": "acervo/original/NR35/WhatsApp Image 2026-12-17 at 14.26.12.jpeg",
+   "bytes": 423754
+  },
+  "N35-04": {
+   "src": "/media/treinamentos/nr35/n35-04.webp",
+   "width": 722,
+   "height": 1280,
+   "objectPosition": "center 40%",
+   "alt": {
+    "pt": "Instrutor e aluno de cinturão e capacete em uma plataforma de treinamento",
+    "en": "Instructor and trainee in harnesses and helmets on a training platform",
+    "es": "Instructor y alumno con arnés y casco en una plataforma de entrenamiento",
+    "zh": "教员和学员穿戴安全带与头盔站在训练平台上"
+   },
+   "original": "acervo/original/NR35/WhatsApp Image 2026-12-17 at 14.26.13 (1).jpeg",
+   "bytes": 138702
+  },
+  "N35-06": {
+   "src": "/media/treinamentos/nr35/n35-06.webp",
+   "width": 722,
+   "height": 1280,
+   "objectPosition": "center 40%",
+   "alt": {
+    "pt": "Profissional ao alto da torre; embaixo, cintos organizados em suportes",
+    "en": "Professional at the top of the tower; below, harnesses organised on racks",
+    "es": "Profesional en lo alto de la torre; abajo, arneses organizados en soportes",
+    "zh": "人员位于塔顶，下方的安全带整齐地挂在支架上"
+   },
+   "original": "acervo/original/NR35/WhatsApp Image 2026-12-17 at 14.26.14 (1).jpeg",
+   "bytes": 145706
+  },
+  "N35-10": {
+   "src": "/media/treinamentos/nr35/n35-10.webp",
+   "width": 1080,
+   "height": 1350,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Descensores, mosquetões e conectores organizados sobre uma mesa",
+    "en": "Descenders, carabiners and connectors laid out on a table",
+    "es": "Descensores, mosquetones y conectores organizados sobre una mesa",
+    "zh": "桌面上摆放的下降器、快挂和连接器"
+   },
+   "original": "acervo/original/NR35/WhatsApp Image 2026-12-17 at 14.26.17 (1).jpeg",
+   "bytes": 217066
+  },
+  "BR-04": {
+   "src": "/media/treinamentos/aph/br-04.webp",
+   "width": 853,
+   "height": 1280,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Alunos ajoelhados ao redor de um manequim de RCP, com materiais de primeiros socorros",
+    "en": "Trainees kneeling around a CPR manikin with first-aid supplies",
+    "es": "Alumnos arrodillados alrededor de un maniquí de RCP con materiales de primeros auxilios",
+    "zh": "学员跪在心肺复苏模型周围，旁边是急救用品"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.18.jpeg",
+   "bytes": 115184
+  },
+  "BR-08": {
+   "src": "/media/treinamentos/aph/br-08.webp",
+   "width": 1200,
+   "height": 1600,
+   "objectPosition": "center 40%",
+   "alt": {
+    "pt": "Instrutor aplica uma atadura no braço de um participante em um estande de primeiros socorros",
+    "en": "Instructor bandaging a participant's arm at a first-aid stand",
+    "es": "Instructor aplica una venda en el brazo de un participante en un estand de primeros auxilios",
+    "zh": "教员在急救展台为参与者的手臂包扎"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.20 (1).jpeg",
+   "bytes": 194874
+  },
+  "BR-10": {
+   "src": "/media/treinamentos/aph/br-10.webp",
+   "width": 960,
+   "height": 1280,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Instrutor de uniforme vermelho ajoelhado em demonstração de primeiros socorros diante de uma plateia",
+    "en": "Instructor in a red uniform kneeling during a first-aid demonstration in front of an audience",
+    "es": "Instructor con uniforme rojo arrodillado en una demostración de primeros auxilios ante el público",
+    "zh": "身穿红色制服的教员跪姿向观众演示急救"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.20 (3).jpeg",
+   "bytes": 116752
+  },
+  "BR-03": {
+   "src": "/media/treinamentos/aph/br-03.webp",
+   "width": 1280,
+   "height": 854,
+   "objectPosition": "center 55%",
+   "alt": {
+    "pt": "Turma uniformizada posa com macas de imobilização após o treinamento",
+    "en": "Uniformed class posing with immobilisation stretchers after the training",
+    "es": "Grupo uniformado posa con camillas de inmovilización tras la capacitación",
+    "zh": "穿制服的学员在培训结束后与固定担架合影"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.18 (1).jpeg",
+   "bytes": 135528
+  },
+  "BC-12": {
+   "src": "/media/treinamentos/bombeiro-civil/bc-12.webp",
+   "width": 1200,
+   "height": 1600,
+   "objectPosition": "center 35%",
+   "alt": {
+    "pt": "Dois bombeiros civis de uniforme vermelho em frente a um banner da CONS.TREIN",
+    "en": "Two civilian firefighters in red uniforms in front of a CONS.TREIN banner",
+    "es": "Dos bomberos civiles con uniforme rojo frente a un banner de CONS.TREIN",
+    "zh": "两名身穿红色制服的专职消防员站在 CONS.TREIN 展架前"
+   },
+   "original": "acervo/original/BOMBEIRO CIVIL/WhatsApp Image 2026-12-17 at 14.05.12.jpeg",
+   "bytes": 244054
+  },
+  "BC-14": {
+   "src": "/media/treinamentos/bombeiro-civil/bc-14.webp",
+   "width": 960,
+   "height": 1280,
+   "objectPosition": "center 40%",
+   "alt": {
+    "pt": "Bombeiro civil de óculos escuros e uniforme vermelho diante de um painel de bombeiro profissional",
+    "en": "Civilian firefighter in sunglasses and a red uniform in front of a firefighter backdrop",
+    "es": "Bombero civil con gafas de sol y uniforme rojo frente a un panel de bombero profesional",
+    "zh": "戴墨镜、身穿红色制服的专职消防员站在消防主题背景板前"
+   },
+   "original": "acervo/original/BOMBEIRO CIVIL/WhatsApp Image 2026-12-17 at 14.05.13.jpeg",
+   "bytes": 155422
+  },
+  "BC-13": {
+   "src": "/media/treinamentos/bombeiro-civil/bc-13.webp",
+   "width": 960,
+   "height": 1280,
+   "objectPosition": "center 55%",
+   "alt": {
+    "pt": "Três bombeiros civis de uniforme vermelho em área industrial, com torres ao fundo",
+    "en": "Three civilian firefighters in red uniforms in an industrial area with towers behind",
+    "es": "Tres bomberos civiles con uniforme rojo en un área industrial, con torres al fondo",
+    "zh": "三名身穿红色制服的专职消防员站在工业区，后方有塔架"
+   },
+   "original": "acervo/original/BOMBEIRO CIVIL/WhatsApp Image 2026-12-17 at 14.05.13 (1).jpeg",
+   "bytes": 211968
+  },
+  "BC-03": {
+   "src": "/media/treinamentos/bombeiro-civil/bc-03.webp",
+   "width": 694,
+   "height": 1040,
+   "objectPosition": "center 55%",
+   "alt": {
+    "pt": "Alunos de roupa de combate a incêndio manejam uma mangueira com jato d'água",
+    "en": "Trainees in firefighting gear handling a hose with a water jet",
+    "es": "Alumnos con ropa de combate de incendios manejan una manguera con chorro de agua",
+    "zh": "穿着灭火防护服的学员操作喷水水带"
+   },
+   "original": "acervo/original/BOMBEIRO CIVIL/WhatsApp Image 2026-12-17 at 14.04.29.jpeg",
+   "bytes": 117270
+  },
+  "BC-09": {
+   "src": "/media/treinamentos/bombeiro-civil/bc-09.webp",
+   "width": 960,
+   "height": 1280,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Três bombeiros civis lado a lado em uma calçada, de uniforme vermelho",
+    "en": "Three civilian firefighters side by side on a pavement in red uniforms",
+    "es": "Tres bomberos civiles lado a lado en una acera, con uniforme rojo",
+    "zh": "三名身穿红色制服的专职消防员并排站在人行道上"
+   },
+   "original": "acervo/original/BOMBEIRO CIVIL/WhatsApp Image 2026-12-17 at 14.05.11 (3).jpeg",
+   "bytes": 269410
+  },
+  "RA-08": {
+   "src": "/media/treinamentos/rto/ra-08.webp",
+   "width": 720,
+   "height": 960,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Socorrista com proteção respiratória prende uma vítima simulada em uma maca dentro de um tanque",
+    "en": "Rescuer with respiratory protection strapping a simulated victim onto a stretcher inside a tank",
+    "es": "Socorrista con protección respiratoria sujeta a una víctima simulada en una camilla dentro de un tanque",
+    "zh": "佩戴呼吸防护的救援人员在罐体内将模拟伤员固定在担架上"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.14.06.jpeg",
+   "bytes": 84612
+  },
+  "RA-06": {
+   "src": "/media/treinamentos/rto/ra-06.webp",
+   "width": 768,
+   "height": 768,
+   "objectPosition": "center 40%",
+   "alt": {
+    "pt": "Socorrista de capacete amarelo e respirador fixa as cintas da maca",
+    "en": "Rescuer in a yellow helmet and respirator fastening the stretcher straps",
+    "es": "Socorrista con casco amarillo y respirador sujeta las correas de la camilla",
+    "zh": "戴黄色头盔和呼吸器的救援人员固定担架绑带"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.14.06 (1).jpeg",
+   "bytes": 106054
+  },
+  "RA-07": {
+   "src": "/media/treinamentos/rto/ra-07.webp",
+   "width": 691,
+   "height": 864,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Visão pela abertura do tanque: socorrista atende uma vítima simulada deitada",
+    "en": "View through the tank opening: rescuer attending a simulated victim lying down",
+    "es": "Vista por la abertura del tanque: socorrista atiende a una víctima simulada acostada",
+    "zh": "从罐口看进去：救援人员正在救治躺着的模拟伤员"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.14.06 (2).jpeg",
+   "bytes": 52244
+  },
+  "RA-14": {
+   "src": "/media/treinamentos/rto/ra-14.webp",
+   "width": 623,
+   "height": 623,
+   "objectPosition": "center 55%",
+   "alt": {
+    "pt": "Resgatista ao lado de um tripé sobre a abertura de um poço, em uma obra",
+    "en": "Rescuer beside a tripod over a well opening at a construction site",
+    "es": "Rescatista junto a un trípode sobre la abertura de un pozo, en una obra",
+    "zh": "救援人员站在工地井口上方的三脚架旁"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.14.09.jpeg",
+   "bytes": 63442
+  },
+  "RA-03": {
+   "src": "/media/treinamentos/rto/ra-03.webp",
+   "width": 720,
+   "height": 1280,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Resgate horizontal em uma estrutura, com a maca suspensa por cordas",
+    "en": "Horizontal rescue on a structure with the stretcher suspended by ropes",
+    "es": "Rescate horizontal en una estructura, con la camilla suspendida por cuerdas",
+    "zh": "在结构上进行水平救援，担架由绳索悬吊"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.13.52 (2).jpeg",
+   "bytes": 164170
+  },
+  "RA-10": {
+   "src": "/media/treinamentos/rtc/ra-10.webp",
+   "width": 1280,
+   "height": 960,
+   "objectPosition": "center 35%",
+   "alt": {
+    "pt": "Resgatista de capacete e equipamento preto explica a atividade com as mãos",
+    "en": "Rescuer in a helmet and black gear explaining the activity with hand gestures",
+    "es": "Rescatista con casco y equipo negro explica la actividad con las manos",
+    "zh": "戴头盔、身穿黑色装备的救援人员用手势讲解任务"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.14.08 (2).jpeg",
+   "bytes": 76876
+  },
+  "RA-05": {
+   "src": "/media/treinamentos/rtc/ra-05.webp",
+   "width": 1200,
+   "height": 1600,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Equipe de resgate de preto posa diante de um banner Black Hawk Resgate",
+    "en": "Rescue team in black posing in front of a Black Hawk Resgate banner",
+    "es": "Equipo de rescate de negro posa frente a un banner de Black Hawk Resgate",
+    "zh": "身穿黑色装备的救援团队在 Black Hawk Resgate 展架前合影"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.13.53.jpeg",
+   "bytes": 308820
+  },
+  "RA-09": {
+   "src": "/media/treinamentos/rtc/ra-09.webp",
+   "width": 960,
+   "height": 1280,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Resgatistas em corda conduzem um colega em uma estrutura vertical",
+    "en": "Rescuers on rope leading a colleague on a vertical structure",
+    "es": "Rescatistas en cuerda conducen a un compañero en una estructura vertical",
+    "zh": "救援人员在垂直结构上通过绳索转运同伴"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.14.08 (1).jpeg",
+   "bytes": 143024
+  },
+  "RA-01": {
+   "src": "/media/treinamentos/rtc/ra-01.webp",
+   "width": 585,
+   "height": 1040,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Resgatistas em corda em uma estrutura de treinamento com escadas",
+    "en": "Rescuers on rope in a training structure with ladders",
+    "es": "Rescatistas en cuerda en una estructura de entrenamiento con escaleras",
+    "zh": "救援人员在带梯子的训练结构上使用绳索"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.13.51.jpeg",
+   "bytes": 118492
+  },
+  "RA-04": {
+   "src": "/media/treinamentos/rtc/ra-04.webp",
+   "width": 720,
+   "height": 1280,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Dois resgatistas de costas, de cinturão, observam a atividade em corda",
+    "en": "Two rescuers seen from behind, in harnesses, watching the rope activity",
+    "es": "Dos rescatistas de espaldas, con arnés, observan la actividad en cuerda",
+    "zh": "两名背对镜头、系着安全带的救援人员观察绳索作业"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.13.52.jpeg",
+   "bytes": 113798
+  },
+  "BR-05": {
+   "src": "/media/projetos/br-05.webp",
+   "width": 1280,
+   "height": 854,
+   "objectPosition": "center 55%",
+   "alt": {
+    "pt": "Turma de brigada posa com macas de resgate laranja em área aberta",
+    "en": "Brigade class posing with orange rescue stretchers in an open area",
+    "es": "Grupo de brigada posa con camillas de rescate naranjas en un área abierta",
+    "zh": "消防队学员在开阔场地与橙色救援担架合影"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Image 2026-12-17 at 14.09.19 (1).jpeg",
+   "bytes": 255570
+  },
+  "N33-15": {
+   "src": "/media/projetos/n33-15.webp",
+   "width": 1200,
+   "height": 1600,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Profissional de macacão laranja e lanterna de cabeça no interior de um grande equipamento cilíndrico",
+    "en": "Professional in an orange coverall and headlamp inside a large cylindrical piece of equipment",
+    "es": "Profesional con overol naranja y linterna frontal dentro de un gran equipo cilíndrico",
+    "zh": "身穿橙色连体服、头戴头灯的人员位于大型圆筒形设备内"
+   },
+   "original": "acervo/original/NR 33/WhatsApp Image 2026-12-17 at 14.22.17 (1).jpeg",
+   "bytes": 165346
+  },
+  "RA-02": {
+   "src": "/media/projetos/ra-02.webp",
+   "width": 720,
+   "height": 1280,
+   "objectPosition": "center 45%",
+   "alt": {
+    "pt": "Resgate com maca em uma estrutura metálica, com equipe em cordas",
+    "en": "Stretcher rescue on a metal structure with a team on ropes",
+    "es": "Rescate con camilla en una estructura metálica, con equipo en cuerdas",
+    "zh": "金属结构上的担架救援，团队使用绳索"
+   },
+   "original": "acervo/original/RESG EM ALTURA NBR 16.710/WhatsApp Image 2026-12-17 at 14.13.52 (1).jpeg",
+   "bytes": 203774
+  },
+  "N35-08": {
+   "src": "/media/projetos/n35-08.webp",
+   "width": 1280,
+   "height": 722,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Aula teórica: turma de macacão azul assiste a uma apresentação em sala",
+    "en": "Theory class: trainees in blue coveralls watching a presentation in a classroom",
+    "es": "Clase teórica: grupo con overol azul asiste a una presentación en una sala",
+    "zh": "理论课：身穿蓝色连体服的学员在教室观看讲解"
+   },
+   "original": "acervo/original/NR35/WhatsApp Image 2026-12-17 at 14.26.15.jpeg",
+   "bytes": 82650
+  },
+  "BC-10": {
+   "src": "/media/projetos/bc-10.webp",
+   "width": 1280,
+   "height": 960,
+   "objectPosition": "center 40%",
+   "alt": {
+    "pt": "Três bombeiros civis uniformizados diante de um estande com a marca CONS.TREIN",
+    "en": "Three uniformed civilian firefighters in front of a CONS.TREIN stand",
+    "es": "Tres bomberos civiles uniformados frente a un estand con la marca CONS.TREIN",
+    "zh": "三名穿制服的专职消防员站在 CONS.TREIN 展台前"
+   },
+   "original": "acervo/original/BOMBEIRO CIVIL/WhatsApp Image 2026-12-17 at 14.05.11.jpeg",
+   "bytes": 211126
+  },
+  "N33-06": {
+   "src": "/media/projetos/n33-06.webp",
+   "width": 1200,
+   "height": 1600,
+   "objectPosition": "center 50%",
+   "alt": {
+    "pt": "Equipe com EPI e equipamentos de corda em pé ao lado de um manequim deitado, em galpão de treinamento",
+    "en": "Team with PPE and rope gear standing beside a manikin lying down in a training hall",
+    "es": "Equipo con EPP y equipos de cuerda junto a un maniquí acostado, en un galpón de entrenamiento",
+    "zh": "穿戴防护装备和绳索装备的团队站在训练厅内躺着的模型旁"
+   },
+   "original": "acervo/original/NR 33/WhatsApp Image 2026-12-17 at 14.22.12 (1).jpeg",
+   "bytes": 268596
+  }
+ },
+ "videos": {
+  "V-BR-07": {
+   "src": "/media/hero/videos/v-br-07.mp4",
+   "poster": "/media/hero/posters/v-br-07.webp",
+   "width": 464,
+   "height": 832,
+   "duration": 8.4,
+   "alt": {
+    "pt": "Turma combate fogo em um tambor com extintores",
+    "en": "Class putting out a drum fire with extinguishers",
+    "es": "Grupo apaga el fuego de un tambor con extintores",
+    "zh": "学员使用灭火器扑灭桶内火焰"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Video 2026-12-17 at 14.09.07.mp4",
+   "bytes": 1812352
+  },
+  "V-BR-08": {
+   "src": "/media/hero/videos/v-br-08.mp4",
+   "poster": "/media/hero/posters/v-br-08.webp",
+   "width": 464,
+   "height": 832,
+   "duration": 9.0,
+   "alt": {
+    "pt": "Tambor em chamas com coluna de fumaça, em área aberta",
+    "en": "Drum fire with a column of smoke in an open area",
+    "es": "Tambor en llamas con columna de humo, en un área abierta",
+    "zh": "开阔场地中的燃烧油桶与烟柱"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Video 2026-12-17 at 14.09.08.mp4",
+   "bytes": 2316791
+  },
+  "V-BR-17": {
+   "src": "/media/hero/videos/v-br-17.mp4",
+   "poster": "/media/hero/posters/v-br-17.webp",
+   "width": 576,
+   "height": 1024,
+   "duration": 11.0,
+   "alt": {
+    "pt": "Fogo em tambor visto de perto durante o exercício",
+    "en": "Close view of a drum fire during the exercise",
+    "es": "Fuego en tambor visto de cerca durante el ejercicio",
+    "zh": "演练中近距离拍摄的桶内火焰"
+   },
+   "original": "acervo/original/BRIGADA DE INC#U00caNDIO/WhatsApp Video 2026-12-17 at 14.09.17.mp4",
+   "bytes": 4339088
+  }
+ }
+}

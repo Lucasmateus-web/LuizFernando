@@ -74,7 +74,8 @@ for (const file of walk(sourceRoot)) {
       pure &&
       !dependency.includes("/data/") &&
       !dependency.endsWith("/types.ts") &&
-      !dependency.startsWith("shared/config/")
+      !dependency.startsWith("shared/config/") &&
+      !dependency.startsWith("shared/media/")
     )
       errors.push(`${origin}: dados e tipos não podem depender de ${dependency}`)
     if (origin.includes("/hooks/") && dependency.includes("/components/"))

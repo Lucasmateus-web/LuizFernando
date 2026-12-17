@@ -181,7 +181,7 @@ test.describe("trainings carousel and motion", () => {
     await page.goto("/")
     await page.locator(".training-card").first().click()
     const dialog = page.getByRole("dialog")
-    await expect(dialog.locator(".photo-slide")).toHaveCount(3)
+    await expect(dialog.locator(".photo-slide")).toHaveCount(2)
     const current = dialog.locator(".photo-dots .carousel-dot[aria-current='true']")
     await expect(current).toHaveAttribute("aria-label", /^1 \//)
     await expect(current).toHaveAttribute("aria-label", /^2 \//, { timeout: 9000 })
@@ -222,5 +222,52 @@ test.describe("trainings carousel and motion", () => {
         .map((element) => element.className || element.tagName),
     )
     expect(hidden).toEqual([])
+  })
+})
+
+test.describe("real media from the archive", () => {
+  test("hero alternates photographs and videos and can be paused", async ({ page }) => {
+    const errors = collectErrors(page)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto("/")
+    const steps = page.locator(".hero-step")
+    await expect(steps).toHaveCount(7)
+    await expect(page.locator(".hero-step[aria-current='true']")).toHaveAttribute("aria-label", /^1 \//)
+    // Jump to the first video scene: it must mount a muted, inline video with a poster.
+    await steps.nth(1).click()
+    const video = page.locator(".scene-video video")
+    await expect(video).toHaveCount(1)
+    expect(await video.evaluate((element: HTMLVideoElement) => [element.muted, element.playsInline, !!element.poster])).toEqual([true, true, true])
+    await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime), { timeout: 8000 }).toBeGreaterThan(0.3)
+    await page.getByRole("button", { name: "Pausar apresentação" }).click()
+    await expect(page.getByRole("button", { name: "Retomar apresentação" })).toBeVisible()
+    await page.waitForTimeout(600)
+    const frozen = await video.evaluate((element: HTMLVideoElement) => element.paused)
+    expect(frozen).toBe(true)
+    // Photograph scenes keep their natural look: no CSS filter on any hero media.
+    await steps.nth(2).click()
+    const filter = await page.locator(".scene-photo img").first().evaluate((element) => getComputedStyle(element).filter)
+    expect(filter).toBe("none")
+    expect(errors).toEqual([])
+  })
+
+  test("every photograph is used once and every image loads", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto("/")
+    await page.locator(".training-card").first().scrollIntoViewIfNeeded()
+    await page.waitForTimeout(1500)
+    const check = await page.evaluate(async () => {
+      const sources = new Map<string, number>()
+      const broken: string[] = []
+      for (const img of document.querySelectorAll<HTMLImageElement>(".training-card-media img, .work-media img")) {
+        const raw = new URL(img.currentSrc || img.src).searchParams.get("url") ?? img.src
+        sources.set(raw, (sources.get(raw) ?? 0) + 1)
+        if (img.complete && img.naturalWidth === 0) broken.push(raw)
+      }
+      return { duplicates: [...sources].filter(([, count]) => count > 1).map(([src]) => src), broken, total: sources.size }
+    })
+    expect(check.duplicates).toEqual([])
+    expect(check.broken).toEqual([])
+    expect(check.total).toBe(14)
   })
 })

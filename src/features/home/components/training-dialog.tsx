@@ -188,7 +188,7 @@ export function TrainingDialog({ training, onClose }: TrainingDialogProps) {
           </button>
         </header>
         <div className="project-detail-layout">
-          <PhotoCarousel photos={[{ src: training.src, alt: training.alt, objectPosition: training.objectPosition }, ...training.gallery]} />
+          <PhotoCarousel photos={[training.cover, ...training.gallery]} />
           <div className="project-detail-copy">
             <h3 id="training-dialog-title">{t(training.name)}</h3>
             <p className="project-detail-description">{t(training.summary)}</p>

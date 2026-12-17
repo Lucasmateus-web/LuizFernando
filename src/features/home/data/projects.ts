@@ -1,46 +1,24 @@
+import { photo, projectPhotos } from "@/shared/media/media"
 import type { Project } from "../types"
 
-// Each entry describes only what the photograph shows, plus the subject it relates to.
-export const projects: readonly Project[] = [
+// Each entry describes only what its photograph shows, plus the subject it relates to.
+type ProjectDraft = Omit<Project, "src" | "alt" | "imageWidth" | "imageHeight" | "objectPosition">
+
+const drafts: readonly ProjectDraft[] = [
   {
-    src: "/training-a1.jpg",
-    alt: "Instrutor de uniforme vermelho agachado ao lado de um botijão de GLP com chama controlada, em área aberta",
-    title: "Demonstração de fogo em botijão de GLP",
-    category: "Incêndio",
-    eyebrow: "Demonstração prática",
-    summary: "Instrutor mostra o comportamento da chama em um botijão de GLP, em área aberta.",
+    title: "Turma de brigada com macas de resgate",
+    category: "Brigada",
+    eyebrow: "Registro de turma",
+    summary: "Turma uniformizada posa com macas de resgate laranja, em área aberta.",
     description:
-      "O instrutor, agachado ao lado do botijão, demonstra a chama controlada em um ponto de vazamento de gás. A demonstração mostra à turma como o GLP queima e por que o manuseio exige atenção.",
+      "A turma está reunida em área aberta, com roupas de combate a incêndio, capacetes e macas de resgate laranja à frente. É o registro de grupo de uma atividade de brigada.",
     highlights: [
-      "Chama controlada em área aberta",
-      "Reconhecimento do risco de vazamento de gás",
-      "Orientação sobre posicionamento seguro",
+      "Roupas de combate a incêndio e capacetes",
+      "Macas de resgate usadas na atividade",
+      "Turma reunida em área externa",
     ],
-    imageWidth: 1600,
-    imageHeight: 1066,
-    objectPosition: "center 42%",
   },
   {
-    src: "/training-b1.jpg",
-    alt: "Dois profissionais de capacete com equipamentos de corda em uma torre de andaime metálica",
-    title: "Simulação de resgate em estrutura metálica",
-    category: "Altura",
-    eyebrow: "Simulação",
-    summary: "Dois profissionais ligados por cordas em uma torre de andaime, durante exercício de resgate.",
-    description:
-      "Exercício realizado em uma torre de andaime. Dois profissionais de capacete, equipados com cordas e cintos, trabalham juntos na movimentação. A atividade pratica o uso de cordas e pontos de ancoragem e a comunicação entre as pessoas envolvidas.",
-    highlights: [
-      "Cordas e ancoragens em estrutura metálica",
-      "Uso de capacete e equipamentos de proteção individual",
-      "Comunicação entre os profissionais na manobra",
-    ],
-    imageWidth: 720,
-    imageHeight: 1280,
-    objectPosition: "center 42%",
-  },
-  {
-    src: "/training-b3.jpg",
-    alt: "Profissional de macacão laranja e lanterna de cabeça no interior de um grande equipamento industrial cilíndrico",
     title: "Atividade em equipamento industrial cilíndrico",
     category: "Espaço confinado",
     eyebrow: "Ambiente industrial",
@@ -52,62 +30,69 @@ export const projects: readonly Project[] = [
       "Permissão de entrada e monitoramento do ambiente",
       "Plano de emergência definido antes da entrada",
     ],
-    imageWidth: 1200,
-    imageHeight: 1600,
-    objectPosition: "center center",
   },
   {
-    src: "/training-11.jpg",
-    alt: "Equipe suspensa em cordas em uma estrutura urbana, com um profissional conduzindo outro preso ao seu sistema",
-    title: "Resgate vertical em cordas",
+    title: "Resgate com maca em estrutura metálica",
     category: "Resgate técnico",
     eyebrow: "Simulação",
-    summary: "Equipe em cordas durante exercício de resgate vertical, com um profissional conduzindo outro.",
+    summary: "Equipe em cordas durante exercício de resgate em uma estrutura metálica.",
     description:
-      "Vários profissionais ficam suspensos em cordas ao mesmo tempo. Um deles conduz outro preso ao seu sistema, manobra que exige coordenação, redundância nos equipamentos e comunicação constante.",
+      "Exercício em uma estrutura metálica, com um profissional posicionado na horizontal sobre o sistema e outros em cordas ao redor. Esse tipo de manobra exige comunicação e coordenação para movimentar a vítima com estabilidade.",
     highlights: [
-      "Vários profissionais em corda no mesmo cenário",
-      "Condução de uma pessoa presa ao sistema do resgatista",
-      "Coordenação e comunicação da equipe",
+      "Profissional posicionado na horizontal",
+      "Equipe trabalhando em cordas",
+      "Coordenação para movimentar a vítima com estabilidade",
     ],
-    imageWidth: 1200,
-    imageHeight: 1600,
-    objectPosition: "center 36%",
   },
   {
-    src: "/training-a2.jpg",
-    alt: "Instrutor Luiz Fernando de uniforme vermelho e capacete de resgate, ao ar livre",
-    title: "Instrutor em campo",
-    category: "Instrução",
-    eyebrow: "Retrato",
-    summary: "Luiz Fernando uniformizado e com capacete de resgate durante uma atividade ao ar livre.",
+    title: "Aula teórica em sala",
+    category: "NR-35",
+    eyebrow: "Parte teórica",
+    summary: "Turma de macacão azul assiste à apresentação do instrutor em sala de aula.",
     description:
-      "Luiz Fernando de uniforme vermelho e capacete de resgate, em atividade ao ar livre. A presença do instrutor em campo permite orientar a turma e acompanhar a segurança do exercício.",
+      "A turma de macacão azul assiste à parte teórica em uma sala com projetor e quadro branco. Nessa etapa, o instrutor apresenta os conceitos e os procedimentos do treinamento.",
     highlights: [
-      "Uniforme e capacete de resgate",
-      "Orientação da turma durante o exercício",
-      "Acompanhamento da segurança da atividade",
+      "Sala de aula com projetor",
+      "Turma uniformizada",
+      "Apresentação de conceitos e procedimentos",
     ],
-    imageWidth: 1168,
-    imageHeight: 1140,
-    objectPosition: "center 32%",
   },
   {
-    src: "/training-12.jpg",
-    alt: "Extintores, botijão de GLP e prancha de resgate amarela expostos em um salão, com o instrutor ao fundo",
-    title: "Demonstração de equipamentos de emergência",
-    category: "Equipamentos",
-    eyebrow: "Demonstração",
-    summary: "Extintores, botijão de GLP e prancha de resgate expostos em ambiente interno.",
+    title: "Bombeiros civis em estande da CONS.TREIN",
+    category: "Bombeiro civil",
+    eyebrow: "Equipe",
+    summary: "Três bombeiros civis uniformizados diante de um estande com a marca CONS.TREIN.",
     description:
-      "Os equipamentos estão dispostos lado a lado: extintores de diferentes tamanhos, um botijão de GLP e uma prancha de resgate amarela, com o instrutor ao fundo. A montagem serve para apresentar cada item e explicar quando e como usá-lo.",
+      "Três bombeiros civis, de capacete e uniforme vermelho, posam diante do painel de um estande da CONS.TREIN, que traz a marca e informações sobre os serviços.",
     highlights: [
-      "Extintores de diferentes tamanhos",
-      "Prancha de resgate para remoção de vítimas",
-      "Apresentação do uso de cada equipamento",
+      "Uniforme e capacete de bombeiro civil",
+      "Identificação da marca CONS.TREIN",
+      "Equipe uniformizada e identificada",
     ],
-    imageWidth: 960,
-    imageHeight: 1280,
-    objectPosition: "center 32%",
+  },
+  {
+    title: "Equipe com EPI em galpão de treinamento",
+    category: "NR-33",
+    eyebrow: "Treinamento prático",
+    summary: "Equipe com equipamentos de proteção e de corda em pé ao lado de um manequim deitado.",
+    description:
+      "A equipe posa no galpão de treinamento, com capacetes, cintos e equipamentos de corda, ao lado de um manequim deitado no chão. O manequim é usado para simular a vítima nos exercícios de resgate.",
+    highlights: [
+      "Equipamentos de proteção e de corda",
+      "Manequim para simular a vítima",
+      "Treinamento em galpão coberto",
+    ],
   },
 ]
+
+export const projects: readonly Project[] = drafts.map((draft, index) => {
+  const entry = photo(projectPhotos[index]!)
+  return {
+    ...draft,
+    src: entry.src,
+    alt: entry.alt.pt,
+    imageWidth: entry.width,
+    imageHeight: entry.height,
+    objectPosition: entry.objectPosition,
+  }
+})

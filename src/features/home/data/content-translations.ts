@@ -3,6 +3,7 @@
 type Row = readonly [pt: string, en: string, es: string, zh: string]
 
 import { projects } from "./projects"
+import { allMedia } from "@/shared/media/media"
 import { trainings } from "./trainings"
 
 type Copy = readonly [en: string, es: string, zh: string]
@@ -60,13 +61,13 @@ const trainingCopy: readonly (readonly Copy[])[] = [
   [
     ["Rescuer in a yellow helmet and breathing equipment strapping a simulated victim to a stretcher inside a tank", "Socorrista con casco amarillo y equipo de respiración sujetando a una víctima simulada a una camilla dentro de un tanque", "戴黄色头盔和呼吸装备的救援人员在罐体内将模拟伤员固定在担架上"],
     ["Pre-hospital care", "Atención prehospitalaria", "院前急救"],
-    ["Assessing the scene and the victim, first care and immobilisation, with simulations in hard-to-reach places.", "Evaluación de la escena y de la víctima, primeros cuidados e inmovilización, con simulacros en ambientes de acceso difícil.", "现场与伤员评估、初步救治和固定，并在难以到达的环境中进行模拟演练。"],
+    ["Assessing the victim, resuscitation, dressings and immobilisation, with manikin practice and simulations with the class.", "Evaluación de la víctima, reanimación, curas e inmovilización, con práctica en maniquí y en simulacros con el grupo.", "伤员评估、心肺复苏、包扎与固定，包含模型练习和课堂模拟演练。"],
     ["Prepare the team to give first care until specialised help arrives.", "Preparar al equipo para prestar la primera atención hasta la llegada del socorro especializado.", "使团队能够在专业救援到达前提供初步救治。"],
     ["Scene safety and primary assessment", "Seguridad de la escena y evaluación primaria", "现场安全与初步评估"],
     ["Bleeding control and cardiopulmonary resuscitation", "Control de hemorragias y reanimación cardiopulmonar", "止血与心肺复苏"],
     ["Immobilisation and transport of victims", "Inmovilización y transporte de víctimas", "伤员的固定与转运"],
-    ["Care in restricted environments", "Atención en ambientes restringidos", "受限环境中的救治"],
-    ["Simulations with a simulated victim, including removal from inside a tank in a narrow space with respiratory protection.", "Simulacros con víctima simulada, incluida la retirada del interior de un tanque, en espacio estrecho y con protección respiratoria.", "使用模拟伤员的演练，包括佩戴呼吸防护、在狭窄空间内将伤员从罐体中转出。"],
+    ["Manikin CPR practice and care simulations", "Práctica de RCP en maniquí y simulacros de atención", "心肺复苏模型练习与救治模拟"],
+    ["Manikin CPR practice, dressings and stretcher immobilisation, in simulations with the class.", "Práctica de RCP en maniquí, curas e inmovilización en camilla, en simulacros con el grupo.", "使用模型进行心肺复苏练习、包扎和担架固定，并与课堂一起进行模拟演练。"],
   ],
   // BC
   [
@@ -106,32 +107,19 @@ const trainingCopy: readonly (readonly Copy[])[] = [
   ],
 ]
 
+// Per project (alt text comes from the media inventory): title, category, eyebrow, summary, description, 3 highlights.
 const projectCopy: readonly (readonly Copy[])[] = [
-  // alt, title, category, eyebrow, summary, description, 3 highlights
   [
-    ["Instructor in a red uniform crouching beside a gas cylinder with a controlled flame, in an open area", "Instructor con uniforme rojo agachado junto a un balón de GLP con llama controlada, en un área abierta", "身穿红色制服的教员蹲在带受控火焰的液化气罐旁，位于开阔场地"],
-    ["Fire demonstration on an LPG cylinder", "Demostración de fuego en un balón de GLP", "液化气罐火焰演示"],
-    ["Fire", "Incendio", "火灾"],
-    ["Hands-on demonstration", "Demostración práctica", "实操演示"],
-    ["The instructor shows how the flame behaves on an LPG cylinder, in an open area.", "El instructor muestra el comportamiento de la llama en un balón de GLP, en un área abierta.", "教员在开阔场地演示液化气罐上火焰的状态。"],
-    ["Crouching beside the cylinder, the instructor demonstrates a controlled flame at a gas leak point. The demonstration shows the class how LPG burns and why handling it requires care.", "Agachado junto al balón, el instructor demuestra una llama controlada en un punto de fuga de gas. La demostración muestra al grupo cómo quema el GLP y por qué su manejo exige atención.", "教员蹲在气罐旁，演示燃气泄漏点的受控火焰，让学员了解液化气如何燃烧以及为何必须谨慎处理。"],
-    ["Controlled flame in an open area", "Llama controlada en área abierta", "开阔场地的受控火焰"],
-    ["Recognising the risk of a gas leak", "Reconocimiento del riesgo de fuga de gas", "识别燃气泄漏风险"],
-    ["Guidance on safe positioning", "Orientación sobre posicionamiento seguro", "安全站位指导"],
+    ["Brigade class with rescue stretchers", "Grupo de brigada con camillas de rescate", "携带救援担架的消防队学员"],
+    ["Brigade", "Brigada", "消防队"],
+    ["Class photo", "Foto de grupo", "集体照"],
+    ["Uniformed class posing with orange rescue stretchers in an open area.", "Grupo uniformado posa con camillas de rescate naranjas en un área abierta.", "穿制服的学员在开阔场地与橙色救援担架合影。"],
+    ["The class is gathered in an open area, in firefighting gear and helmets, with orange rescue stretchers in front. It is the group photo of a brigade activity.", "El grupo está reunido en un área abierta, con ropa de combate de incendios y cascos, y camillas de rescate naranjas al frente. Es la foto de grupo de una actividad de brigada.", "学员们在开阔场地集合，身穿灭火防护服、头戴头盔，前方摆放着橙色救援担架。这是一次消防队活动的集体照。"],
+    ["Firefighting gear and helmets", "Ropa de combate de incendios y cascos", "灭火防护服与头盔"],
+    ["Rescue stretchers used in the activity", "Camillas de rescate usadas en la actividad", "活动中使用的救援担架"],
+    ["Class gathered outdoors", "Grupo reunido al aire libre", "学员在户外集合"],
   ],
   [
-    ["Two professionals in helmets with rope gear on a metal scaffold tower", "Dos profesionales con casco y equipos de cuerda en una torre de andamio metálica", "两名戴头盔、配备绳索装备的人员在金属脚手架塔上"],
-    ["Rescue simulation on a metal structure", "Simulacro de rescate en estructura metálica", "金属结构上的救援模拟"],
-    ["Height", "Altura", "高处"],
-    ["Simulation", "Simulacro", "模拟演练"],
-    ["Two professionals connected by ropes on a scaffold tower during a rescue exercise.", "Dos profesionales unidos por cuerdas en una torre de andamio, durante un ejercicio de rescate.", "两名人员通过绳索连接，在脚手架塔上进行救援演练。"],
-    ["Exercise held on a scaffold tower. Two professionals in helmets, equipped with ropes and harnesses, work together on the movement. The activity practises the use of ropes and anchor points and communication between those involved.", "Ejercicio realizado en una torre de andamio. Dos profesionales con casco, equipados con cuerdas y arneses, trabajan juntos en el movimiento. La actividad practica el uso de cuerdas y puntos de anclaje y la comunicación entre los involucrados.", "演练在脚手架塔上进行。两名戴头盔、配备绳索和安全带的人员协同完成移动，练习绳索与锚点的使用以及相互之间的沟通。"],
-    ["Ropes and anchors on a metal structure", "Cuerdas y anclajes en estructura metálica", "金属结构上的绳索与锚点"],
-    ["Use of helmets and personal protective equipment", "Uso de casco y equipos de protección individual", "头盔与个人防护装备的使用"],
-    ["Communication between professionals during the manoeuvre", "Comunicación entre los profesionales durante la maniobra", "操作过程中人员之间的沟通"],
-  ],
-  [
-    ["Professional in an orange coverall and headlamp inside a large cylindrical industrial equipment", "Profesional con overol naranja y linterna frontal dentro de un gran equipo industrial cilíndrico", "身穿橙色连体服、头戴头灯的人员位于大型圆筒形工业设备内部"],
     ["Activity inside cylindrical industrial equipment", "Actividad en equipo industrial cilíndrico", "圆筒形工业设备内的作业"],
     ["Confined space", "Espacio confinado", "受限空间"],
     ["Industrial environment", "Ambiente industrial", "工业环境"],
@@ -142,37 +130,44 @@ const projectCopy: readonly (readonly Copy[])[] = [
     ["Emergency plan defined before entry", "Plan de emergencia definido antes de la entrada", "进入前确定应急预案"],
   ],
   [
-    ["Team suspended on ropes on an urban structure, with one professional leading another attached to their system", "Equipo suspendido en cuerdas en una estructura urbana, con un profesional conduciendo a otro sujeto a su sistema", "团队悬挂在城市结构物的绳索上，一名人员带领另一名挂在其系统上的人员"],
-    ["Vertical rescue on ropes", "Rescate vertical en cuerdas", "绳索垂直救援"],
+    ["Stretcher rescue on a metal structure", "Rescate con camilla en estructura metálica", "金属结构上的担架救援"],
     ["Technical rescue", "Rescate técnico", "技术救援"],
     ["Simulation", "Simulacro", "模拟演练"],
-    ["Team on ropes during a vertical rescue exercise, with one professional leading another.", "Equipo en cuerdas durante un ejercicio de rescate vertical, con un profesional conduciendo a otro.", "团队在绳索上进行垂直救援演练，一人带领另一人。"],
-    ["Several professionals hang on ropes at the same time. One of them leads another attached to their system, a manoeuvre that requires coordination, redundant equipment and constant communication.", "Varios profesionales cuelgan de cuerdas al mismo tiempo. Uno de ellos conduce a otro sujeto a su sistema, maniobra que exige coordinación, redundancia en los equipos y comunicación constante.", "多名人员同时悬挂在绳索上，其中一人带领另一名挂在其系统上的人员，这一操作需要协调配合、装备冗余和持续沟通。"],
-    ["Several professionals on rope in the same scenario", "Varios profesionales en cuerda en el mismo escenario", "同一场景中多名人员在绳索上"],
-    ["Leading a person attached to the rescuer's system", "Conducción de una persona sujeta al sistema del rescatista", "带领挂在救援人员系统上的人员"],
-    ["Team coordination and communication", "Coordinación y comunicación del equipo", "团队协调与沟通"],
+    ["Team on ropes during a rescue exercise on a metal structure.", "Equipo en cuerdas durante un ejercicio de rescate en una estructura metálica.", "团队在金属结构上通过绳索进行救援演练。"],
+    ["Exercise on a metal structure, with one professional positioned horizontally on the system and others on ropes around. This kind of manoeuvre requires communication and coordination to move the victim with stability.", "Ejercicio en una estructura metálica, con un profesional en posición horizontal sobre el sistema y otros en cuerdas alrededor. Este tipo de maniobra exige comunicación y coordinación para mover a la víctima con estabilidad.", "在金属结构上进行的演练：一名人员水平躺在系统上，其他人在周围使用绳索。这类操作需要沟通与协调，才能平稳地转移伤员。"],
+    ["Professional positioned horizontally", "Profesional en posición horizontal", "人员水平放置"],
+    ["Team working on ropes", "Equipo trabajando en cuerdas", "团队使用绳索作业"],
+    ["Coordination to move the victim with stability", "Coordinación para mover a la víctima con estabilidad", "协调配合，平稳转移伤员"],
   ],
   [
-    ["Instructor Luiz Fernando in a red uniform and rescue helmet, outdoors", "Instructor Luiz Fernando con uniforme rojo y casco de rescate, al aire libre", "教员 Luiz Fernando 身穿红色制服、头戴救援头盔，位于户外"],
-    ["Instructor in the field", "Instructor en campo", "现场教员"],
-    ["Instruction", "Instrucción", "教学"],
-    ["Portrait", "Retrato", "肖像"],
-    ["Luiz Fernando in uniform and rescue helmet during an outdoor activity.", "Luiz Fernando uniformado y con casco de rescate durante una actividad al aire libre.", "Luiz Fernando 身着制服、头戴救援头盔，参与一次户外活动。"],
-    ["Luiz Fernando in a red uniform and rescue helmet during an outdoor activity. Having the instructor in the field makes it possible to guide the class and watch over the safety of the exercise.", "Luiz Fernando con uniforme rojo y casco de rescate, en una actividad al aire libre. La presencia del instructor en campo permite orientar al grupo y acompañar la seguridad del ejercicio.", "Luiz Fernando 身穿红色制服、头戴救援头盔，参与一次户外活动。教员在现场，便于指导学员并关注演练的安全。"],
-    ["Uniform and rescue helmet", "Uniforme y casco de rescate", "制服与救援头盔"],
-    ["Guiding the class during the exercise", "Orientación del grupo durante el ejercicio", "演练中指导学员"],
-    ["Monitoring the safety of the activity", "Acompañamiento de la seguridad de la actividad", "关注活动安全"],
+    ["Classroom theory session", "Aula teórica en sala", "课堂理论课"],
+    ["NR-35", "NR-35", "NR-35"],
+    ["Theory session", "Parte teórica", "理论部分"],
+    ["Class in blue coveralls watching the instructor's presentation in a classroom.", "Grupo con overol azul asiste a la presentación del instructor en el aula.", "身穿蓝色连体服的学员在教室观看教员讲解。"],
+    ["The class in blue coveralls attends the theory session in a room with a projector and whiteboard. At this stage the instructor presents the concepts and procedures of the course.", "El grupo con overol azul asiste a la parte teórica en una sala con proyector y pizarra. En esta etapa, el instructor presenta los conceptos y procedimientos de la capacitación.", "身穿蓝色连体服的学员在配有投影仪和白板的教室听理论课。在这一阶段，教员讲解培训的概念和程序。"],
+    ["Classroom with a projector", "Sala de aula con proyector", "配有投影仪的教室"],
+    ["Uniformed class", "Grupo uniformado", "穿制服的学员"],
+    ["Presentation of concepts and procedures", "Presentación de conceptos y procedimientos", "概念与程序讲解"],
   ],
   [
-    ["Extinguishers, an LPG cylinder and a yellow rescue board on display in a hall, with the instructor in the background", "Extintores, un balón de GLP y una tabla de rescate amarilla expuestos en un salón, con el instructor al fondo", "灭火器、液化气罐和黄色救援板陈列在大厅内，教员站在后方"],
-    ["Emergency equipment demonstration", "Demostración de equipos de emergencia", "应急装备演示"],
-    ["Equipment", "Equipos", "装备"],
-    ["Demonstration", "Demostración", "演示"],
-    ["Extinguishers, an LPG cylinder and a rescue board displayed indoors.", "Extintores, un balón de GLP y una tabla de rescate expuestos en un ambiente interno.", "灭火器、液化气罐和救援板在室内陈列。"],
-    ["The equipment is laid out side by side: extinguishers of different sizes, an LPG cylinder and a yellow rescue board, with the instructor in the background. The set-up is used to introduce each item and explain when and how to use it.", "Los equipos están dispuestos lado a lado: extintores de distintos tamaños, un balón de GLP y una tabla de rescate amarilla, con el instructor al fondo. El montaje sirve para presentar cada elemento y explicar cuándo y cómo usarlo.", "装备并排摆放：不同尺寸的灭火器、一只液化气罐和一块黄色救援板，教员站在后方。这样的布置用于介绍每件装备，并说明何时以及如何使用。"],
-    ["Extinguishers of different sizes", "Extintores de distintos tamaños", "不同尺寸的灭火器"],
-    ["Rescue board for removing victims", "Tabla de rescate para retirar víctimas", "用于转移伤员的救援板"],
-    ["Introducing how each item is used", "Presentación del uso de cada elemento", "介绍每件装备的使用方法"],
+    ["Civilian firefighters at a CONS.TREIN stand", "Bomberos civiles en un estand de CONS.TREIN", "CONS.TREIN 展台前的专职消防员"],
+    ["Civilian firefighter", "Bombero civil", "专职消防员"],
+    ["Team", "Equipo", "团队"],
+    ["Three uniformed civilian firefighters in front of a stand with the CONS.TREIN brand.", "Tres bomberos civiles uniformados frente a un estand con la marca CONS.TREIN.", "三名穿制服的专职消防员站在带有 CONS.TREIN 标识的展台前。"],
+    ["Three civilian firefighters, in helmets and red uniforms, pose in front of the panel of a CONS.TREIN stand, which carries the brand and information about the services.", "Tres bomberos civiles, con casco y uniforme rojo, posan frente al panel de un estand de CONS.TREIN, que muestra la marca e información sobre los servicios.", "三名头戴头盔、身穿红色制服的专职消防员站在 CONS.TREIN 展台背板前，背板上有品牌标识和服务信息。"],
+    ["Civilian firefighter uniform and helmet", "Uniforme y casco de bombero civil", "专职消防员制服与头盔"],
+    ["CONS.TREIN brand identification", "Identificación de la marca CONS.TREIN", "CONS.TREIN 品牌标识"],
+    ["Uniformed, identified team", "Equipo uniformado e identificado", "统一着装、身份清晰的团队"],
+  ],
+  [
+    ["Team with PPE in a training hall", "Equipo con EPP en un galpón de entrenamiento", "训练厅内穿戴防护装备的团队"],
+    ["NR-33", "NR-33", "NR-33"],
+    ["Hands-on training", "Entrenamiento práctico", "实操培训"],
+    ["Team with protective and rope equipment standing beside a manikin lying down.", "Equipo con equipos de protección y de cuerda junto a un maniquí acostado.", "穿戴防护和绳索装备的团队站在躺着的模型旁。"],
+    ["The team poses in the training hall, with helmets, harnesses and rope equipment, beside a manikin lying on the floor. The manikin stands in for the victim in rescue exercises.", "El equipo posa en el galpón de entrenamiento, con cascos, arneses y equipos de cuerda, junto a un maniquí acostado en el suelo. El maniquí se usa para simular a la víctima en los ejercicios de rescate.", "团队在训练厅内合影，佩戴头盔、安全带和绳索装备，旁边是躺在地上的模型。该模型在救援演练中用来模拟伤员。"],
+    ["Protective and rope equipment", "Equipos de protección y de cuerda", "防护与绳索装备"],
+    ["Manikin to simulate the victim", "Maniquí para simular a la víctima", "用于模拟伤员的模型"],
+    ["Training in a covered hall", "Entrenamiento en galpón cubierto", "在室内训练厅培训"],
   ],
 ]
 
@@ -180,6 +175,9 @@ const rows: Row[] = [
   ["Treinamentos com", "Training with", "Capacitación con", "培训结合"],
   ["prática de campo", "field practice", "práctica de campo", "现场实操"],
   ["Cada capacitação traz o objetivo, o conteúdo trabalhado e o contexto de aplicação.", "Each course lists its objective, the content covered and where it applies.", "Cada capacitación indica su objetivo, el contenido trabajado y el contexto de aplicación.", "每门课程都列出了目标、培训内容和适用场景。"],
+  ["Pausar apresentação", "Pause presentation", "Pausar presentación", "暂停展示"],
+  ["Retomar apresentação", "Resume presentation", "Reanudar presentación", "继续展示"],
+  ["Cenas da apresentação", "Presentation scenes", "Escenas de la presentación", "展示场景"],
   ["Fotos do treinamento", "Training photos", "Fotos de la capacitación", "培训照片"],
   [
     "Vista de dentro de uma tubulação: socorrista com equipamento de respiração autônoma no fundo do duto",
@@ -259,7 +257,6 @@ const rows: Row[] = [
 
 trainings.forEach((training, index) => {
   const source = [
-    training.alt,
     training.name,
     training.summary,
     training.objective,
@@ -267,14 +264,13 @@ trainings.forEach((training, index) => {
     training.context,
   ]
   source.forEach((text, field) => {
-    const copy = trainingCopy[index]![field]!
+    const copy = trainingCopy[index]![field + 1]!
     rows.push([text, copy[0], copy[1], copy[2]])
   })
 })
 
 projects.forEach((project, index) => {
   const source = [
-    project.alt,
     project.title,
     project.category,
     project.eyebrow,
@@ -287,5 +283,7 @@ projects.forEach((project, index) => {
     rows.push([text, copy[0], copy[1], copy[2]])
   })
 })
+
+for (const item of allMedia()) rows.push([item.alt.pt, item.alt.en, item.alt.es, item.alt.zh])
 
 export const contentTranslations = rows
