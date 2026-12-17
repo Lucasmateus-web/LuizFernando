@@ -75,7 +75,7 @@ export function Contact() {
               <em key="b">{t("começa aqui.")}</em>,
             ]}
           />
-          <p className="lede" data-reveal>
+          <p className="lede" data-split>
             {t(
               "Conte o que a sua empresa precisa. Luiz Fernando responde com informações sobre treinamentos, prazos e orçamento.",
             )}

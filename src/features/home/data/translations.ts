@@ -29,6 +29,11 @@ const rows: string[][] = [
   ["Ver treinamentos", "Explore training", "Ver capacitaciones", "查看培训"],
   ["Na prática", "In practice", "En la práctica", "实践现场"],
   ["Treinamentos em", "Training in", "Capacitación en", "培训"],
+  ["Escolher treinamento", "Choose training", "Elegir capacitación", "选择培训"],
+  ["Pausar rotação automática", "Pause automatic rotation", "Pausar rotación automática", "暂停自动播放"],
+  ["Iniciar rotação automática", "Start automatic rotation", "Iniciar rotación automática", "开始自动播放"],
+  ["Treinamento anterior", "Previous training", "Capacitación anterior", "上一个培训"],
+  ["Próximo treinamento", "Next training", "Siguiente capacitación", "下一个培训"],
   ["Ação", "Action", "Acción", "实况"],
   [
     "Cada imagem mostra um tipo de treinamento vivido na prática, com técnica, preparo e rotina real de campo.",

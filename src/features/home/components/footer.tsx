@@ -28,12 +28,15 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-line" data-line />
+        <svg className="footer-ruler" data-draw viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0.5H140" />
+          <path d="M140 0.5H1000M0 0.5V12M140 0.5V12M280 0.5V8M420 0.5V8M560 0.5V8M700 0.5V8M840 0.5V8M1000 0.5V12" />
+        </svg>
         <div className="footer-head">
           <a href="#" className="footer-logo" aria-label={t("Voltar ao topo")}>
             <Image src="/branding/logo-compact.svg" alt="CONS.TREIN" width={775} height={176} unoptimized />
           </a>
-          <p className="footer-claim">
+          <p className="footer-claim" data-split>
             {t("Segurança que")} <em>{t("salva vidas")}.</em>
           </p>
           <a
@@ -48,16 +51,16 @@ export function Footer() {
         </div>
 
         <div className="footer-grid">
-          <p className="footer-about" data-reveal>
+          <p className="footer-about" data-stagger-item>
             {t(
               "Especialista em treinamentos de segurança do trabalho, brigada de incêndio e consultoria técnica para empresas.",
             )}
           </p>
-          <nav className="footer-col" aria-label={t("Navegação")} data-reveal>
+          <nav className="footer-col" aria-label={t("Navegação")}>
             <h3>{t("Navegação")}</h3>
             <ul>
               {navigationLinks.map((link) => (
-                <li key={link.href}>
+                <li key={link.href} data-stagger-item>
                   <a className="footer-link" href={link.href}>
                     {t(link.label)}
                   </a>
@@ -65,9 +68,9 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <div className="footer-col" data-reveal>
+          <div className="footer-col">
             <h3>{t("Redes sociais")}</h3>
-            <div className="footer-socials">
+            <div className="footer-socials" data-stagger-item>
               {socials.map((social) => (
                 <a
                   key={social.label}
@@ -82,20 +85,20 @@ export function Footer() {
               ))}
             </div>
           </div>
-          <div className="footer-col" data-reveal>
+          <div className="footer-col">
             <h3>{t("Contato")}</h3>
             <ul>
-              <li>
+              <li data-stagger-item>
                 <a className="footer-link" href={`mailto:${contact.email}`}>
                   {contact.email}
                 </a>
               </li>
-              <li>
+              <li data-stagger-item>
                 <a className="footer-link" href={`tel:+55${contact.phone.replace(/\D/g, "")}`}>
                   {contact.phone}
                 </a>
               </li>
-              <li>
+              <li data-stagger-item>
                 <p>{t("Recife, Pernambuco — Brasil")}</p>
               </li>
             </ul>

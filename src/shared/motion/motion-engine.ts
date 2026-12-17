@@ -1,5 +1,7 @@
 import { gsap } from "gsap"
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { SplitText } from "gsap/SplitText"
 import Lenis from "lenis"
 
 const EASE = "power3.out"
@@ -65,6 +67,87 @@ const setupLines = () => {
   }
 }
 
+/** Paragraphs and the footer claim reveal line by line from a mask; re-split on resize via autoSplit. */
+const setupSplitText = () => {
+  for (const element of queryAll("[data-split]")) {
+    SplitText.create(element, {
+      type: "lines",
+      mask: "lines",
+      autoSplit: true,
+      aria: "none",
+      onSplit(self) {
+        gsap.set(element, { visibility: "visible" })
+        return gsap.from(self.lines, {
+          yPercent: 105,
+          duration: 1,
+          ease: "power4.out",
+          stagger: 0.08,
+          scrollTrigger: { trigger: element, start: "top 92%", once: true },
+        })
+      },
+    })
+  }
+}
+
+/** The footer ruler (line + ticks, echoing the logo's measuring marks) draws itself, then link columns stagger in. */
+const setupFooter = () => {
+  const ruler = document.querySelector<SVGElement>("[data-draw]")
+  if (ruler) {
+    const paths = ruler.querySelectorAll("path")
+    gsap.set(ruler, { opacity: 1 })
+    gsap.from(paths, {
+      drawSVG: "0%",
+      duration: 1.8,
+      ease: "power2.inOut",
+      stagger: 0.25,
+      scrollTrigger: { trigger: ruler, start: "top 95%", once: true },
+    })
+  }
+  const grid = document.querySelector<HTMLElement>(".footer-grid")
+  if (grid) {
+    gsap.to(grid.querySelectorAll("[data-stagger-item]"), {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: EASE,
+      stagger: 0.06,
+      scrollTrigger: { trigger: grid, start: "top 92%", once: true },
+    })
+  }
+}
+
+/** Hero photograph: slow cinematic scale-down on load, then it keeps drifting with the scroll. */
+const setupHeroImage = () => {
+  const media = document.querySelector<HTMLElement>(".hero-media")
+  const hero = document.querySelector<HTMLElement>("[data-hero]")
+  if (!media || !hero) return
+  gsap.to(media, {
+    scale: 1.12,
+    yPercent: 6,
+    ease: "none",
+    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
+  })
+}
+
+/** Primary buttons lean a few pixels toward the pointer. Fine pointers only, never on touch. */
+const setupMagnetic = () => {
+  for (const button of queryAll<HTMLElement>(".btn-primary")) {
+    const moveX = gsap.quickTo(button, "x", { duration: 0.5, ease: "power3.out" })
+    const moveY = gsap.quickTo(button, "y", { duration: 0.5, ease: "power3.out" })
+    const onMove = (event: PointerEvent) => {
+      const box = button.getBoundingClientRect()
+      moveX((event.clientX - (box.left + box.width / 2)) * 0.14)
+      moveY((event.clientY - (box.top + box.height / 2)) * 0.2)
+    }
+    const onLeave = () => {
+      moveX(0)
+      moveY(0)
+    }
+    button.addEventListener("pointermove", onMove)
+    button.addEventListener("pointerleave", onLeave)
+  }
+}
+
 /** Page progress hairline inside the header: one scrubbed tween, no layout reads. */
 const setupProgress = () => {
   const bar = document.querySelector<HTMLElement>("[data-scroll-progress]")
@@ -119,7 +202,7 @@ export function startMotion(): (() => void) | undefined {
       return undefined
     }
 
-    gsap.registerPlugin(ScrollTrigger)
+    gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin)
     const desktop = window.matchMedia("(min-width: 1024px)").matches
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches
 
@@ -147,13 +230,18 @@ export function startMotion(): (() => void) | undefined {
       document.addEventListener("click", onAnchorClick)
     }
 
+    // SplitText measures lines, so wait for the web font before building the context.
     const context = gsap.context(() => {
       setupReveals()
       setupLines()
+      setupSplitText()
+      setupFooter()
       setupProgress()
       if (desktop) {
         setupParallax()
+        setupHeroImage()
       }
+      if (finePointer) setupMagnetic()
     })
 
     const refresh = () => ScrollTrigger.refresh()

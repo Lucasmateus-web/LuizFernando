@@ -25,7 +25,7 @@ test("home renders its institutional content without console errors", async ({ p
   for (const id of ["carrossel", "sobre", "projetos", "contato"]) {
     await expect(page.locator(`#${id}`)).toBeAttached()
   }
-  await expect(page.locator(".service-row")).toHaveCount(8)
+  await expect(page.locator(".slide")).toHaveCount(8)
   await expect(page.locator(".work")).toHaveCount(6)
   await expect(page.locator(".partner")).toHaveCount(6)
   await expect(page.locator('#contato a[href^="mailto:"]')).toHaveText(
@@ -146,5 +146,66 @@ test.describe("prefers-reduced-motion", () => {
       .first()
       .evaluate((element) => getComputedStyle(element).opacity)
     expect(opacity).toBe("1")
+  })
+})
+
+test.describe("trainings carousel and motion", () => {
+  test("arrows, keyboard, dots and progress work", async ({ page }) => {
+    const errors = collectErrors(page)
+    await page.goto("/")
+    await page.locator("#carrossel").scrollIntoViewIfNeeded()
+    const region = page.getByRole("region", { name: "Treinamentos", exact: true })
+    await expect(region).toHaveAttribute("aria-roledescription", "carousel")
+    const prev = page.getByRole("button", { name: "Treinamento anterior" })
+    const next = page.getByRole("button", { name: "Próximo treinamento" })
+    await expect(prev).toBeDisabled()
+    await next.click()
+    await expect(page.locator('.slide[data-active="true"]')).toHaveAttribute("aria-label", /^2 \//)
+    await expect(prev).toBeEnabled()
+    await page.locator(".carousel-viewport").focus()
+    await page.keyboard.press("ArrowRight")
+    await expect(page.locator('.slide[data-active="true"]')).toHaveAttribute("aria-label", /^3 \//)
+    await page.keyboard.press("ArrowLeft")
+    await expect(page.locator('.slide[data-active="true"]')).toHaveAttribute("aria-label", /^2 \//)
+    await page.locator(".carousel-dot").first().click()
+    await expect(page.locator('.slide[data-active="true"]')).toHaveAttribute("aria-label", /^1 \//)
+    const scale = await page
+      .locator(".carousel-progress span")
+      .evaluate((element) => getComputedStyle(element).transform)
+    expect(scale).not.toBe("none")
+    expect(errors).toEqual([])
+  })
+
+  test("drag moves the carousel", async ({ page }) => {
+    await page.goto("/")
+    await page.locator("#carrossel").scrollIntoViewIfNeeded()
+    const box = await page.locator(".carousel-viewport").boundingBox()
+    if (!box) throw new Error("no viewport")
+    const y = box.y + 150
+    await page.mouse.move(box.x + box.width * 0.7, y)
+    await page.mouse.down()
+    await page.mouse.move(box.x + box.width * 0.2, y, { steps: 12 })
+    await page.mouse.up()
+    await expect(page.locator('.slide[data-active="true"]')).not.toHaveAttribute("aria-label", /^1 \//)
+  })
+
+  test("nothing is left hidden after scrolling the whole page", async ({ page }) => {
+    await page.goto("/")
+    await page.waitForFunction(() => document.documentElement.classList.contains("lenis"))
+    const height = await page.evaluate(() => document.documentElement.scrollHeight)
+    for (let y = 0; y < height; y += 500) {
+      await page.mouse.wheel(0, 500)
+      await page.waitForTimeout(120)
+    }
+    await page.waitForTimeout(1800)
+    const hidden = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>("[data-reveal],[data-split],[data-stagger-item],[data-draw]")]
+        .filter((element) => {
+          const style = getComputedStyle(element)
+          return style.visibility === "hidden" || Number(style.opacity) < 0.99
+        })
+        .map((element) => element.className || element.tagName),
+    )
+    expect(hidden).toEqual([])
   })
 })

@@ -24,7 +24,7 @@ export function Projects() {
             className="h2"
             lines={[<span key="a">{t("Projetos &")}</span>, <em key="b">{t("Atuações")}</em>]}
           />
-          <p className="lede" data-reveal>
+          <p className="lede" data-split>
             {t(
               "Registro de treinamentos, simulações e atuações reais em campo com foco em segurança, técnica e performance da equipe.",
             )}
