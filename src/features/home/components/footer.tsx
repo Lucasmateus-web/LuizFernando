@@ -28,7 +28,11 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <section className="footer-cta" aria-label={t("Solicitar Treinamento")}>
+        <svg className="footer-ruler" data-draw viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0.5H140" />
+          <path d="M140 0.5H1000M0 0.5V12M140 0.5V12M280 0.5V8M420 0.5V8M560 0.5V8M700 0.5V8M840 0.5V8M1000 0.5V12" />
+        </svg>
+        <div className="footer-head">
           <a href="#" className="footer-logo" aria-label={t("Voltar ao topo")}>
             <Image src="/branding/logo-compact.svg" alt="CONS.TREIN" width={775} height={176} unoptimized />
           </a>
@@ -44,11 +48,7 @@ export function Footer() {
             {t("Solicitar Treinamento")}
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
-        </section>
-        <svg className="footer-ruler" data-draw viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0.5H140" />
-          <path d="M140 0.5H1000M0 0.5V12M140 0.5V12M280 0.5V8M420 0.5V8M560 0.5V8M700 0.5V8M840 0.5V8M1000 0.5V12" />
-        </svg>
+        </div>
 
         <div className="footer-grid">
           <p className="footer-about" data-stagger-item>
@@ -103,6 +103,10 @@ export function Footer() {
               </li>
             </ul>
           </div>
+        </div>
+
+        <div className="footer-mark" data-clip aria-hidden="true">
+          <Image src="/branding/logo-mono-white.svg" alt="" width={823} height={224} unoptimized />
         </div>
 
         <div className="footer-bottom">

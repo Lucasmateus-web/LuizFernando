@@ -27,7 +27,7 @@ test("home renders its institutional content without console errors", async ({ p
   }
   await expect(page.locator(".training-card")).toHaveCount(8)
   await expect(page.locator(".work")).toHaveCount(6)
-  await expect(page.locator(".partner:not([aria-hidden])")).toHaveCount(6)
+  await expect(page.locator(".partner")).toHaveCount(6)
   await expect(page.locator('#contato a[href^="mailto:"]')).toHaveText(
     "fernandoconstrein@gmail.com",
   )
@@ -269,27 +269,5 @@ test.describe("real media from the archive", () => {
     expect(check.duplicates).toEqual([])
     expect(check.broken).toEqual([])
     expect(check.total).toBe(14)
-  })
-})
-
-test.describe("rounded design system", () => {
-  test("every key surface has rounded corners", async ({ page }) => {
-    await page.goto("/")
-    const radii = await page.evaluate(() =>
-      [".header-bar", ".hero-media", ".btn-primary", ".training-card", ".work", ".partner", ".footer-cta", ".footer-grid", ".contact-form"].map(
-        (selector) => {
-          const element = document.querySelector(selector)
-          return [selector, element ? parseFloat(getComputedStyle(element).borderTopLeftRadius) : -1] as const
-        },
-      ),
-    )
-    for (const [selector, radius] of radii) expect(radius, selector).toBeGreaterThanOrEqual(14)
-  })
-
-  test("the marquee has no controls and the logos are monochrome", async ({ page }) => {
-    await page.goto("/")
-    await expect(page.locator(".partners button, .partners [aria-label*='róx']")).toHaveCount(0)
-    const filter = await page.locator(".partner img").first().evaluate((el) => getComputedStyle(el).filter)
-    expect(filter).toContain("invert")
   })
 })

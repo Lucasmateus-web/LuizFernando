@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, type CSSProperties } from "react"
+import type { CSSProperties } from "react"
 import { ArrowDown, ArrowUpRight } from "lucide-react"
 import { whatsappTrainingUrl } from "@/shared/config/contact"
 import { MaskText } from "@/shared/ui/mask-text"
@@ -9,34 +9,6 @@ import { useLanguage } from "../hooks/use-language"
 import { HeroMedia } from "./hero-media"
 
 const categories = trainings.map((training) => training.category)
-
-const phrases = trainings.map((training) => ({ category: training.category, name: training.name }))
-const PHRASE_INTERVAL_MS = 3600
-
-function PhraseRotator() {
-  const { t } = useLanguage()
-  const [index, setIndex] = useState(0)
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const timer = window.setInterval(
-      () => setIndex((current) => (current + 1) % phrases.length),
-      PHRASE_INTERVAL_MS,
-    )
-    return () => window.clearInterval(timer)
-  }, [])
-
-  return (
-    <p className="hero-phrase" aria-hidden="true">
-      {phrases.map((phrase, position) => (
-        <span key={phrase.category} data-active={position === index}>
-          <b>{phrase.category}</b>
-          {t(phrase.name)}
-        </span>
-      ))}
-    </p>
-  )
-}
 
 export function Hero() {
   const { t } = useLanguage()
@@ -61,7 +33,6 @@ export function Hero() {
               <em key="b">{t("feito em campo")}.</em>,
             ]}
           />
-          <PhraseRotator />
           <p className="hero-lede" data-intro-item style={{ "--i": 3 } as CSSProperties}>
             {t(
               "Treinamentos de NR-20, NR-23, NR-33 e NR-35, brigada de incêndio, APH e resgate técnico para empresas, com instrutor bombeiro civil e técnico em segurança do trabalho.",
