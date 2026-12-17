@@ -9,3 +9,11 @@ Arquivo único: `src/styles/globals.css` (CSS puro; Tailwind só para o prefligh
 - **Componentes:** `.btn` (`primary`, `line`, `small`), `.link-arrow`, `.eyebrow` (rótulo simples, sem numeração), `.work` (portfólio sem cartão), `.service-row` (índice de serviços), `.field` (formulário), `.footer-*`.
 - **Estados:** foco visível laranja 2 px; hover com mudança de cor/preenchimento (sem brilho); `:active` escala 0,97; campos inválidos com borda e mensagem (`aria-invalid` + `aria-describedby`).
 - **Movimento:** GSAP/ScrollTrigger/Lenis (`src/shared/motion`), carregados após o primeiro paint; hero com animação CSS; tudo desligado com `prefers-reduced-motion`.
+
+## Redesign Industrial Premium (atual)
+- **Cores** (amostradas da logo): vermelhos `--red-700/600/500`, `--ember-500`, `--flame-500`, laranja `--orange` (#f26a1b), âmbar `--amber-400`; grafite `--graphite-950…700`, off-white `--off-white`. Luz ambiente: `--glow-red/ember/orange` e `--shadow-warm`, sempre em baixa intensidade.
+- **Tipografia:** Manrope (títulos, 700–800) + DM Sans (texto), variáveis e hospedadas em `public/fonts`.
+- **Hero:** fundo grafite com luz difusa vermelho/laranja e grão sutil; fotografia (ou vídeo vertical em proporção nativa) num painel arredondado em destaque, sem escurecimento.
+- **Galeria:** grid assimétrico de 12 colunas com 3 proporções planejadas (3:2, 4:3 e um par que acompanha a altura da linha); legendas abaixo da imagem.
+- **Empresas:** cartões claros 16:9 de tamanho uniforme com os logotipos originais em cores, carrossel Embla com movimento automático discreto, pausa no hover e setas.
+- **3D:** não utilizado. Não há modelo realista de capacete ou extintor no acervo, e as fotografias reais cumprem melhor o papel.

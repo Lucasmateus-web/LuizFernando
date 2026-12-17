@@ -100,7 +100,7 @@ export function HeroMedia() {
   }, [index, previous, animated, scenes.length])
 
   return (
-    <>
+    <div className="hero-stage">
       <div className="hero-media" ref={rootRef} aria-hidden="true" data-animated={animated}>
         {mounted.map((i) => {
           const scene = scenes[i]
@@ -149,7 +149,7 @@ export function HeroMedia() {
           </ol>
         </div>
       )}
-    </>
+    </div>
   )
 }
 

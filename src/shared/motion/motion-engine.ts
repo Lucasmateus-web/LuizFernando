@@ -130,14 +130,13 @@ const setupFooter = () => {
   }
 }
 
-/** Hero photograph: slow cinematic scale-down on load, then it keeps drifting with the scroll. */
+/** Hero photo panel: a discreet parallax lift while the page scrolls away. */
 const setupHeroImage = () => {
-  const media = document.querySelector<HTMLElement>(".hero-media")
+  const media = document.querySelector<HTMLElement>(".hero-stage")
   const hero = document.querySelector<HTMLElement>("[data-hero]")
   if (!media || !hero) return
   gsap.to(media, {
-    scale: 1.12,
-    yPercent: 6,
+    yPercent: -4,
     ease: "none",
     scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
   })

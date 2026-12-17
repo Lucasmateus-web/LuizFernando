@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#06090b",
+  themeColor: "#090b0d",
   colorScheme: "dark",
 }
 
@@ -73,7 +73,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <link
           rel="preload"
-          href="/fonts/instrument-sans.woff2"
+          href="/fonts/manrope.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/dm-sans.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
