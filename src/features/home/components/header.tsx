@@ -38,10 +38,10 @@ export function Header() {
       <div className="site-bar">
         <a href="#" className="site-logo" onClick={() => setIsMobileMenuOpen(false)}>
           <Image
-            src="/logo.png"
-            alt="LF Treinamentos"
-            width={400}
-            height={120}
+            src="/logo.svg"
+            alt="CONS.TREIN"
+            width={1204}
+            height={212}
             priority
             className="site-logo-image"
           />

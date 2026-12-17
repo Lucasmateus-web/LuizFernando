@@ -12,6 +12,7 @@ Os ajustes de layout estão em `src/styles/responsive.css`; o vidro do carrossel
 - Hero com os vídeos verticais em proporção nativa (`public/hero/`), pausa fora da tela e botão de pausar; sem vídeo automático com movimento reduzido ou economia de dados.
 - Entrada em “portão de quartel”: cerca de 2,8 s, com botão Pular e Esc, uma vez por sessão e omitida com movimento reduzido.
 - Cada projeto abre com carrossel de fotos do treinamento (`public/treinamentos/<projeto>/`), miniaturas, setas, teclado e vídeo quando existir; o modal cresce a partir do card clicado.
+- Logo redesenhada em SVG (`public/logo.svg`, `public/logo.png`, componente `brand-logo.tsx`): “CONS” em preto com contorno claro, “TRE” e “N” em degradê de fogo e um extintor no lugar do “I”.
 - Pranchas antes/depois em `docs/artes/`.
 - Cards com espaço para seus textos em telas menores.
 - Modais limitados à altura da tela, com rolagem interna.

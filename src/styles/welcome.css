@@ -46,19 +46,13 @@ html[data-welcome="skip"] .welcome {
   height: auto;
   overflow: visible;
 }
-.welcome-logo-text {
-  font-family: "Plus Jakarta Sans", "Outfit", system-ui, sans-serif;
-  font-size: 154px;
-  font-weight: 800;
-}
-.welcome-logo-letter,
-.welcome-logo-flame,
-.welcome-logo-extinguisher {
+.brand-logo-part,
+.brand-logo-flame {
   transform-box: fill-box;
   transform-origin: center;
   animation: welcome-letter 560ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
 }
-.welcome-logo-flame path {
+.brand-logo-flame path {
   transform-box: fill-box;
   transform-origin: center bottom;
   animation: welcome-flame 1400ms ease-in-out 1200ms infinite;

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { cn } from "@/shared/lib/utils"
 import { useLanguage } from "../hooks/use-language"
-import { WelcomeLogo } from "./welcome-logo"
+import { BrandLogo } from "./brand-logo"
 
 const SEEN_KEY = "constrein-welcome-seen"
 const HOLD_MS = 2000
@@ -68,7 +68,7 @@ export function WelcomeScreen() {
       <div className="welcome-stage">
         <p className="welcome-kicker">{t("BEM-VINDO À")}</p>
         <div className="welcome-logo">
-          <WelcomeLogo />
+          <BrandLogo animated className="welcome-logo-svg" />
         </div>
         <div className="welcome-progress" aria-hidden="true">
           <span />

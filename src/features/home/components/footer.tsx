@@ -33,7 +33,13 @@ export function Footer() {
         <div className="footer-grid">
           <div data-scroll-reveal className="footer-brand">
             <a href="#" aria-label={t("Início")} className="footer-logo">
-              <Image src="/logo.png" alt="CONS.TREIN" width={170} height={62} />
+              <Image
+                src="/logo.svg"
+                alt="CONS.TREIN"
+                width={1204}
+                height={212}
+                className="footer-logo-image"
+              />
             </a>
             <p className="footer-tagline">
               {t("Segurança que")} {t("salva vidas")}.
