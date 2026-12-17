@@ -64,7 +64,7 @@ export function Contact() {
       <div className="container contact-grid">
         <div className="contact-intro">
           <p className="eyebrow" data-reveal>
-            <b>05</b> {t("Contato")}
+            {t("Contato")}
           </p>
           <MaskText
             className="h2"
@@ -96,7 +96,7 @@ export function Contact() {
           </ul>
         </div>
 
-        <form className="contact-form frame" onSubmit={onSubmit} noValidate data-reveal>
+        <form className="contact-form" onSubmit={onSubmit} noValidate data-reveal>
           <div className="field">
             <label htmlFor="contact-name">{t("Nome")}</label>
             <input

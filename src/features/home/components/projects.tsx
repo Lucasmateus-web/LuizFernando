@@ -18,7 +18,7 @@ export function Projects() {
       <div className="container">
         <div className="section-head">
           <p className="eyebrow" data-reveal>
-            <b>03</b> {t("Experiência em campo")}
+            {t("Experiência em campo")}
           </p>
           <MaskText
             className="h2"

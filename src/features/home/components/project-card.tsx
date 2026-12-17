@@ -5,9 +5,9 @@ import { ArrowUpRight } from "lucide-react"
 import { useLanguage } from "../hooks/use-language"
 import type { Project } from "../types"
 
-type ProjectCardProps = { project: Project; onSelect: (project: Project) => void; index: number }
+type ProjectCardProps = { project: Project; onSelect: (project: Project) => void; index?: number }
 
-export function ProjectCard({ project, onSelect, index }: ProjectCardProps) {
+export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   const { t } = useLanguage()
 
   return (
@@ -32,7 +32,7 @@ export function ProjectCard({ project, onSelect, index }: ProjectCardProps) {
       </span>
       <span className="work-caption">
         <span className="work-meta">
-          <b>{String(index + 1).padStart(2, "0")}</b> {t(project.category)} · {t(project.eyebrow)}
+          {t(project.category)} · {t(project.eyebrow)}
         </span>
         <span className="work-title">{t(project.title)}</span>
         <span className="work-summary">{t(project.summary)}</span>

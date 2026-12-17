@@ -13,7 +13,7 @@ export function About() {
       <section id="sobre" className="section about">
         <div className="container about-grid">
           <figure className="portrait">
-            <div className="portrait-frame frame" data-clip data-parallax-frame>
+            <div className="portrait-frame" data-clip data-parallax-frame>
               <Image
                 src="/luiz-bombeiro.png"
                 alt={t("Luiz Fernando - Bombeiro Civil")}
@@ -30,7 +30,7 @@ export function About() {
 
           <div className="about-copy">
             <p className="eyebrow" data-reveal>
-              <b>02</b> {t("Sobre")}
+              {t("Sobre")}
             </p>
             <MaskText
               className="h2"
@@ -50,9 +50,8 @@ export function About() {
               {t("Certificações e Especializações")}
             </h3>
             <ul className="cert-list">
-              {certifications.map((certification, index) => (
+              {certifications.map((certification) => (
                 <li key={certification} data-reveal>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
                   {t(certification)}
                 </li>
               ))}

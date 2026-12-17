@@ -46,10 +46,10 @@ Padrão observável nos exemplos genéricos de segurança do trabalho: catálogo
 
 | Decisão | Motivo |
 |---|---|
-| Tipografia: **Barlow Condensed** (títulos, caixa-alta) + **Barlow** (texto) — uma única superfamília, auto-hospedada, só os pesos usados (5 arquivos woff2, latin) | Referência direta à sinalização de segurança/NR (condensada, robusta); combina com as letras quadradas da logo; legível em português; sem custo de requisição externa |
+| Tipografia: **Instrument Sans** variável (1 arquivo woff2, latin, auto-hospedado), títulos em caixa normal | Pedido do cliente por fonte mais moderna e refinada; legível em português; uma família só |
 | Títulos moderados (máx. 4,75 rem), uppercase, sem texto gigante | Brief: evitar "template de IA" |
 | Raios restritos: 10 (controles) / 12 (imagens) / 16 (painéis) / 20 (diálogo) | Cantos arredondados moderados; sem pills em todo lugar |
-| Estrutura aberta: filetes de 1 px, índices numerados, colchetes de canto laranja | Substitui a grade de cartões idênticos |
+| Estrutura aberta: filetes de 1 px, rótulos simples, sem numeração nem colchetes decorativos (removidos a pedido) | Substitui a grade de cartões idênticos |
 | Serviços como índice editorial + palco de imagem fixo (desktop) / acordeão com foto (mobile) | Cada treinamento ganha destaque sem cartões repetidos; imagens carregam sob demanda |
 | Portfólio em grade assimétrica 12 colunas, proporções variadas, legendas com categoria | Brief: grid assimétrico, fotos reais |
 | Sem brilho laranja, sem vidro (apenas desfoque leve no header ao rolar), sem gradientes decorativos | Brief |

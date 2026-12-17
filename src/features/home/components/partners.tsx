@@ -12,7 +12,7 @@ export function Partners() {
       <div className="container">
         <div className="section-head">
           <p className="eyebrow" data-reveal>
-            <b>04</b> {t("Empresas")}
+            {t("Empresas")}
           </p>
           <MaskText
             className="h2"

@@ -9,8 +9,6 @@ import { splitTitle } from "../data/split-title"
 import { trainings } from "../data/trainings"
 import { useLanguage } from "../hooks/use-language"
 
-const pad = (index: number) => String(index + 1).padStart(2, "0")
-
 export function Trainings() {
   const { t } = useLanguage()
   const [active, setActive] = useState(0)
@@ -27,7 +25,7 @@ export function Trainings() {
       <div className="container">
         <div className="section-head">
           <p className="eyebrow" data-reveal>
-            <b>01</b> {t("Serviços")}
+            {t("Serviços")}
           </p>
           <MaskText
             className="h2"
@@ -46,7 +44,7 @@ export function Trainings() {
         </div>
 
         <div className="services">
-          <div className="services-stage frame" data-reveal>
+          <div className="services-stage" data-reveal>
             {trainings.map((training, index) =>
               seen.has(index) ? (
                 <Image
@@ -60,9 +58,6 @@ export function Trainings() {
                 />
               ) : null,
             )}
-            <p className="services-count" aria-hidden="true">
-              <b>{pad(active)}</b> / {pad(trainings.length - 1)}
-            </p>
           </div>
 
           <ol className="services-list">
@@ -79,7 +74,6 @@ export function Trainings() {
                     onClick={() => select(index)}
                     onFocus={() => select(index)}
                   >
-                    <span className="service-index">{pad(index)}</span>
                     <span className="service-name">
                       {category && <small>{category}</small>}
                       {name}

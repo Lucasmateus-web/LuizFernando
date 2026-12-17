@@ -19,7 +19,8 @@
 
 - **Mantido:** nome, ordem e disposição dos elementos, a tipografia quadrada, o "O" vermelho com cruz, a régua, o ponto cinza, grafite em CONS, laranja→vermelho em TREIN, chama sobre o E, extintor sobre o N.
 - **Reconstruído em vetor:** os contornos das letras foram extraídos dos pixels da própria logo (`scripts/vectorize-logo.py`: ampliação 8×, suavização, limiar, simplificação) e depois **regularizados** — arestas quase retas viraram retas, topo/base unificados em 161,5/257,5, cantos com raio único (2 un.), alinhamento global. O "S" mantém as curvas naturais.
-- **Redesenhado à mão (para nitidez):** o extintor (corpo, rótulo, faixa, manômetro, válvula, alavanca, mangueira, bocal), o segundo "N" (mesma glifa do primeiro; a haste esquerda original estava oculta pelo extintor), o "E" (partes ocultas pela chama) e a língua amarela da chama.
+- **Ajuste pedido pelo cliente:** a letra **"I" foi removida e o extintor ocupa o lugar dela**, com a altura de caixa das letras (TRE + extintor + N). O "N" final deixou de ser encoberto.
+- **Redesenhado à mão (para nitidez):** o extintor (corpo, rótulo, faixa, manômetro, válvula, alavanca, mangueira, bocal), o segundo "N" (mesma glifa do primeiro), o "E" (partes ocultas pela chama) e a língua amarela da chama.
 - **Cores:** amostradas do original. O grafite foi **levemente clareado** (fim do degradê ≈ #3b424a em vez de #1b232a) porque o original quase sumia sobre fundo preto. Sem sombras, brilhos ou efeitos 3D.
 - **Limites honestos:** o extintor é uma reconstrução fiel em proporções e cores, não um decalque pixel a pixel (o original é uma ilustração com sombreado de baixa resolução). As marcas de régua são sutis no original; foram reproduzidas de forma discreta.
 
@@ -45,7 +46,7 @@ Reproduzir: `python3 scripts/vectorize-logo.py && node scripts/build-brand.mjs &
 | Papel | Cor |
 |---|---|
 | Grafite (fundo escuro, topo→base) | `#7a828d → #434b54` (versão dark) · `#4a515b → #262c33` (light) |
-| Vermelho do "O" | `#f3221d → #b00d0f` |
+| Vermelho do "O" | `#f3201b → #920609` (mais próximo da amostra original) |
 | Laranja→vermelho TREIN | `#ff8a14 → #f2510b → #c4140f` |
 | Amarelo (rótulo/chama interna) | `#f4b92a` / `#ffb84a` |
 | Laranja de interface (site) | `#f77f00` |
@@ -53,7 +54,7 @@ Reproduzir: `python3 scripts/vectorize-logo.py && node scripts/build-brand.mjs &
 
 ## 5. Tipografia associada
 
-Barlow Condensed 600/700 (títulos, caixa-alta) + Barlow 400/500/600 (texto). Escolhida por afinidade com as letras quadradas e condensadas da logo e com a sinalização de segurança.
+Instrument Sans (variável 400–700) em todo o site: sans moderna e refinada, títulos em caixa normal com espaçamento justo; rótulos pequenos em caixa-alta.
 
 ## 6. Área de respeito e tamanho mínimo
 

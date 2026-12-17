@@ -1,43 +1,14 @@
 @import "tailwindcss" source(none);
 
 /* ------------------------------------------------------------------ */
-/* Typography — one superfamily: Barlow Condensed (display) + Barlow.  */
-/* Self-hosted, Latin subset, only the weights actually used.          */
+/* Typography — Instrument Sans (variable, self-hosted, Latin subset).  */
 /* ------------------------------------------------------------------ */
 @font-face {
-  font-family: "Barlow Condensed";
+  font-family: "Instrument Sans";
   font-style: normal;
-  font-weight: 600;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/barlow-condensed-600.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/barlow-condensed-700.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/barlow-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/barlow-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/barlow-600.woff2") format("woff2");
+  src: url("/fonts/instrument-sans.woff2") format("woff2");
 }
 
 /* ------------------------------------------------------------------ */
@@ -58,13 +29,13 @@
   --line: rgb(255 255 255 / 0.12);
   --line-strong: rgb(255 255 255 / 0.3);
 
-  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Type scale (1.25 modular, fluid between 360px and 1440px). */
-  --fs-hero: clamp(2.6rem, 1.5rem + 4.6vw, 4.75rem);
-  --fs-h2: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem);
-  --fs-h3: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+  --fs-hero: clamp(2.5rem, 1.4rem + 4.2vw, 4.5rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.3vw, 3.4rem);
+  --fs-h3: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem);
   --fs-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   --fs-body: 1.0625rem;
   --fs-small: 0.875rem;
@@ -215,39 +186,21 @@ p {
   background: var(--graphite-900);
 }
 
-/* Section label: orange index + hairline, then the name. */
+/* Section label: small, quiet, no ornaments. */
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-display);
   font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
-}
-.eyebrow b {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
   color: var(--orange);
-  font-weight: 700;
-}
-.eyebrow b::after {
-  content: "";
-  width: 36px;
-  height: 1px;
-  background: var(--orange);
 }
 
 .h2 {
   font-family: var(--font-display);
   font-size: var(--fs-h2);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   color: var(--white);
   text-wrap: balance;
 }
@@ -266,33 +219,6 @@ p {
   display: grid;
   gap: 20px;
   margin-bottom: clamp(40px, 6vw, 72px);
-}
-
-/* Signature detail: two orange corner brackets inset in a photo/panel. */
-.frame {
-  position: relative;
-}
-.frame::before,
-.frame::after {
-  content: "";
-  position: absolute;
-  z-index: 4;
-  width: 22px;
-  height: 22px;
-  pointer-events: none;
-  border: 0 solid var(--orange);
-}
-.frame::before {
-  top: 14px;
-  left: 14px;
-  border-top-width: 2px;
-  border-left-width: 2px;
-}
-.frame::after {
-  right: 14px;
-  bottom: 14px;
-  border-right-width: 2px;
-  border-bottom-width: 2px;
 }
 
 /* Masked headline reveal. */
@@ -353,10 +279,9 @@ p {
   border: 1px solid transparent;
   border-radius: var(--r-btn);
   font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1;
   transition:
     background-color 0.3s var(--ease-out),
@@ -403,8 +328,7 @@ p {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--white);
   background: linear-gradient(var(--orange), var(--orange)) 0 100% / 100% 1px no-repeat;
   transition: color 0.3s;
@@ -475,10 +399,9 @@ p {
   position: relative;
   padding-block: 8px;
   font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--text);
   transition: color 0.3s;
 }
@@ -597,10 +520,9 @@ p {
   border-bottom: 1px solid var(--line);
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 9vw, 3rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  letter-spacing: -0.03em;
   color: var(--white);
 }
 .mobile-link small {
@@ -750,30 +672,18 @@ p {
   max-width: 640px;
 }
 .hero-roles {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--font-display);
   font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text);
-}
-.hero-roles::before {
-  content: "";
-  flex: none;
-  width: 28px;
-  height: 2px;
-  background: var(--orange);
 }
 .hero-title {
   font-family: var(--font-display);
   font-size: var(--fs-hero);
-  font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   color: var(--white);
 }
 .hero-title em {
@@ -783,19 +693,9 @@ p {
 .hero-lede {
   position: relative;
   max-width: 46ch;
-  padding-top: 22px;
   font-size: var(--fs-lede);
   line-height: 1.5;
   color: var(--text);
-}
-.hero-lede::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 48px;
-  height: 3px;
-  background: var(--orange);
 }
 .hero-actions {
   display: flex;
@@ -880,7 +780,7 @@ p {
 }
 .service-row {
   display: grid;
-  grid-template-columns: 44px 1fr 24px;
+  grid-template-columns: 1fr 24px;
   align-items: center;
   gap: 12px;
   width: 100%;
@@ -889,14 +789,6 @@ p {
   border: 0;
   text-align: left;
 }
-.service-index {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-  transition: color 0.3s;
-}
 .service-name {
   display: grid;
   gap: 2px;
@@ -904,8 +796,7 @@ p {
   font-size: var(--fs-h3);
   font-weight: 600;
   line-height: 1.08;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
   color: var(--text);
   text-wrap: balance;
   transition: color 0.3s;
@@ -926,7 +817,6 @@ p {
 li[data-active="true"] .service-name {
   color: var(--white);
 }
-li[data-active="true"] .service-index,
 li[data-active="true"] .service-plus {
   color: var(--orange);
 }
@@ -946,7 +836,6 @@ li[data-active="true"] .service-panel {
   gap: 18px;
   justify-items: start;
   overflow: hidden;
-  padding-left: 56px;
   min-height: 0;
 }
 li[data-active="true"] .service-panel-in {
@@ -967,11 +856,6 @@ li[data-active="true"] .service-panel-in {
 }
 .service-photo img {
   object-fit: cover;
-}
-@media (max-width: 899px) {
-  .service-panel-in {
-    padding-left: 0;
-  }
 }
 @media (min-width: 900px) {
   .services {
@@ -1003,21 +887,6 @@ li[data-active="true"] .service-panel-in {
   .services-stage img[data-active="true"] {
     opacity: 1;
     transform: scale(1);
-  }
-  .services-count {
-    position: absolute;
-    z-index: 5;
-    left: 18px;
-    bottom: 14px;
-    right: 18px;
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    letter-spacing: 0.18em;
-    color: var(--text);
-    text-align: right;
-  }
-  .services-count b {
-    color: var(--orange);
   }
   .service-photo {
     display: none;
@@ -1063,8 +932,7 @@ li[data-active="true"] .service-panel-in {
   align-items: baseline;
   gap: 14px;
   font-family: var(--font-display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 .portrait-caption strong {
   font-size: 1.35rem;
@@ -1207,10 +1075,9 @@ li[data-active="true"] .service-panel-in {
 .work-title {
   font-family: var(--font-display);
   font-size: var(--fs-h3);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.05;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
   color: var(--white);
 }
 .work-summary {
@@ -1272,9 +1139,8 @@ li[data-active="true"] .service-panel-in {
   border-top: 1px solid var(--line);
   font-family: var(--font-display);
   font-size: var(--fs-h3);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--muted);
 }
 
@@ -1471,10 +1337,10 @@ li[data-active="true"] .service-panel-in {
 .footer-claim {
   font-family: var(--font-display);
   font-size: var(--fs-h2);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
-  text-transform: uppercase;
   color: var(--white);
+  letter-spacing: -0.03em;
 }
 .footer-claim em {
   font-style: normal;
@@ -1576,8 +1442,7 @@ li[data-active="true"] .service-panel-in {
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--white);
 }
 .footer-top i {
