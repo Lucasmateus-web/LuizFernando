@@ -7,7 +7,7 @@ for (const width of widths) {
     await expect(page.getByRole("region", { name: "Tela de boas-vindas" })).toHaveCount(0, {
       timeout: 12000,
     })
-    await expect(page.locator("h1")).toHaveText("CONS.TREIN")
+    await expect(page.locator("h1")).toHaveText("Quem treina na prática responde na emergência.")
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     const logo = await page.locator("header img").boundingBox()
     expect(logo!.x).toBeGreaterThanOrEqual(0)
@@ -70,8 +70,8 @@ test("menu e modal funcionam em celular na horizontal", async ({ page }) => {
     timeout: 12000,
   })
   await page.getByRole("button", { name: "Abrir menu" }).click()
-  await page.locator('#mobile-navigation a[href="#contato"]').scrollIntoViewIfNeeded()
-  await expect(page.locator('#mobile-navigation a[href="#contato"]')).toBeInViewport()
+  await page.locator("#mobile-navigation .site-sheet-cta").scrollIntoViewIfNeeded()
+  await expect(page.locator("#mobile-navigation .site-sheet-cta")).toBeInViewport()
   await page.keyboard.press("Escape")
   await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveAttribute(
     "aria-expanded",
@@ -80,7 +80,8 @@ test("menu e modal funcionam em celular na horizontal", async ({ page }) => {
   await page.locator(".original-project-card").first().click()
   const modal = page.locator(".original-project-modal")
   const box = await modal.boundingBox()
-  expect(box!.height).toBeLessThanOrEqual(343)
+  expect(box!.y).toBeGreaterThanOrEqual(0)
+  expect(box!.y + box!.height).toBeLessThanOrEqual(376)
   await modal.getByRole("link", { name: "Solicitar esse treinamento" }).scrollIntoViewIfNeeded()
   await expect(modal.getByRole("link", { name: "Solicitar esse treinamento" })).toBeInViewport()
 })

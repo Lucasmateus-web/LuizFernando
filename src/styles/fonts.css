@@ -14,3 +14,20 @@
   font-display: swap;
   src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
 }
+
+/* Display voice for signage-style headings: condensed, legible at a distance. */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-latin-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-latin-700.woff2") format("woff2");
+}

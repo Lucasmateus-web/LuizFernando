@@ -5,7 +5,7 @@ test("navegação aponta para seções existentes e hero mantém a identidade", 
   await expect(page.getByRole("region", { name: "Tela de boas-vindas" })).toHaveCount(0, {
     timeout: 12000,
   })
-  await expect(page.locator("h1")).toHaveText("CONS.TREIN")
+  await expect(page.locator("h1")).toHaveText("Quem treina na prática responde na emergência.")
   await expect(page.locator(".original-hero video")).toHaveCount(2)
   const hrefs = await page
     .locator('header a[href^="#"], footer a[href^="#"]')
@@ -46,9 +46,7 @@ test("movimento reduzido e foco visível preservam os controles", async ({ page 
   await button.focus()
   await expect(button).toBeFocused()
   expect(await button.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe("none")
-  expect(
-    await page.locator(".glass-scroll-button").evaluate((el) => getComputedStyle(el).animationName),
-  ).toBe("none")
+  await expect(page.locator(".hero-video.is-active")).toHaveJSProperty("paused", true)
   await page.keyboard.press("Enter")
   await expect(page.locator("#projetos")).toBeInViewport()
 })
@@ -57,12 +55,7 @@ test("Liquid Glass fica restrito ao carrossel de imagens", async ({ page }) => {
   await page.goto("/")
   const caption = page.locator("#carrossel .glass-training-caption").first()
   expect(await caption.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur")
-  for (const selector of [
-    ".glass-header-shell",
-    ".glass-project-caption",
-    ".glass-panel",
-    ".glass-stats",
-  ]) {
+  for (const selector of [".site-bar", ".glass-project-caption", ".glass-panel", ".glass-stats"]) {
     const material = await page
       .locator(selector)
       .first()

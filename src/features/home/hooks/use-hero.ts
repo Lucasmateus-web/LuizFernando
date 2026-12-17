@@ -1,95 +1,89 @@
 "use client"
 
-import { useEffect, useState, useRef } from "react"
-import { roles, backgroundVideos } from "../data/hero"
-import { useLanguage } from "./use-language"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { reels } from "../data/hero"
 import { scrollToSection } from "@/shared/lib/scroll-to-section"
 
-export function useHero() {
-  const { t, locale } = useLanguage()
-  const [currentRole, setCurrentRole] = useState(0)
-  const [displayText, setDisplayText] = useState("")
-  const [isDeleting, setIsDeleting] = useState(false)
+const FADE_MS = 900
 
-  const [activePlayer, setActivePlayer] = useState<"A" | "B">("A")
-  const [indexA, setIndexA] = useState(0)
-  const [indexB, setIndexB] = useState(1)
-  const videoARef = useRef<HTMLVideoElement>(null)
-  const videoBRef = useRef<HTMLVideoElement>(null)
-  const transitionTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+type ConnectionInfo = { saveData?: boolean }
+
+const canAutoplay = () => {
+  const connection = (navigator as Navigator & { connection?: ConnectionInfo }).connection
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !connection?.saveData
+}
+
+/**
+ * Two stacked players cross-fade through the portrait reels. Only the next clip is fetched ahead
+ * of time, the reel pauses off screen, and nothing autoplays for reduced motion or data saver.
+ */
+export function useHero() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const videoRefs = [useRef<HTMLVideoElement>(null), useRef<HTMLVideoElement>(null)]
+  const [active, setActive] = useState<0 | 1>(0)
+  const [clips, setClips] = useState<[number, number]>([0, 1])
+  const [isPaused, setIsPaused] = useState(false)
+  const [isAllowed, setIsAllowed] = useState(false)
+  const [isVisible, setIsVisible] = useState(true)
+  const swapTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setIsAllowed(canAutoplay()))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   useEffect(
     () => () => {
-      if (transitionTimer.current) clearTimeout(transitionTimer.current)
+      if (swapTimer.current) clearTimeout(swapTimer.current)
     },
     [],
   )
 
   useEffect(() => {
-    if (activePlayer === "A") {
-      videoARef.current?.play().catch(() => {})
-    } else {
-      videoBRef.current?.play().catch(() => {})
-    }
-  }, [activePlayer])
+    const section = sectionRef.current
+    if (!section) return
+    const observer = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting))
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
 
-  const handleEndedA = () => {
-    setActivePlayer("B")
-    if (transitionTimer.current) clearTimeout(transitionTimer.current)
-    transitionTimer.current = setTimeout(() => {
-      setIndexA(() => (indexB + 1) % backgroundVideos.length)
-    }, 1000)
-  }
-
-  const handleEndedB = () => {
-    setActivePlayer("A")
-    if (transitionTimer.current) clearTimeout(transitionTimer.current)
-    transitionTimer.current = setTimeout(() => {
-      setIndexB(() => (indexA + 1) % backgroundVideos.length)
-    }, 1000)
-  }
+  const shouldPlay = isAllowed && !isPaused && isVisible
 
   useEffect(() => {
-    const role = t(roles[currentRole])
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (displayText.length < role.length) {
-            setDisplayText(role.slice(0, displayText.length + 1))
-          } else {
-            setIsDeleting(true)
-          }
-        } else {
-          if (displayText.length > 0) {
-            setDisplayText(displayText.slice(0, -1))
-          } else {
-            setIsDeleting(false)
-            setCurrentRole((prev) => (prev + 1) % roles.length)
-          }
-        }
-      },
-      isDeleting ? 50 : displayText === role ? 2100 : 100,
-    )
-    return () => clearTimeout(timeout)
-  }, [displayText, isDeleting, currentRole, t])
+    const player = videoRefs[active].current
+    if (!player) return
+    if (shouldPlay) player.play().catch(() => {})
+    else player.pause()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, shouldPlay, clips])
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      setDisplayText("")
-      setIsDeleting(false)
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [locale])
+  const handleEnded = useCallback(
+    (player: 0 | 1) => {
+      if (player !== active) return
+      const next: 0 | 1 = player === 0 ? 1 : 0
+      setActive(next)
+      if (swapTimer.current) clearTimeout(swapTimer.current)
+      swapTimer.current = setTimeout(() => {
+        setClips((current) => {
+          const updated: [number, number] = [...current]
+          updated[player] = (current[next] + 1) % reels.length
+          return updated
+        })
+      }, FADE_MS)
+    },
+    [active],
+  )
 
   return {
-    displayText,
-    activePlayer,
-    indexA,
-    indexB,
-    videoARef,
-    videoBRef,
-    handleEndedA,
-    handleEndedB,
+    sectionRef,
+    videoRefs,
+    active,
+    clips,
+    isPaused,
+    isAllowed,
+    togglePause: () => setIsPaused((paused) => !paused),
+    handleEnded,
+    currentClip: clips[active],
     scrollToSection,
   }
 }

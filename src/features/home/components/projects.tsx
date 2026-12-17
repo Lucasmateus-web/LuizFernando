@@ -4,16 +4,24 @@ import { useLanguage } from "../hooks/use-language"
 import { useCallback, useState } from "react"
 
 import { ProjectCard } from "./project-card"
-import { ProjectDialog } from "./project-dialog"
+import { ProjectDialog, type DialogOrigin } from "./project-dialog"
 
 import { projects } from "../data/projects"
 import type { Project } from "../types"
 
 export function Projects() {
   const { t } = useLanguage()
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const [selection, setSelection] = useState<{ project: Project; origin: DialogOrigin } | null>(
+    null,
+  )
 
-  const closeProject = useCallback(() => setSelectedProject(null), [])
+  const openProject = useCallback((project: Project, card: DOMRect) => {
+    setSelection({
+      project,
+      origin: { x: card.left + card.width / 2, y: card.top + card.height / 2 },
+    })
+  }, [])
+  const closeProject = useCallback(() => setSelection(null), [])
 
   return (
     <section id="projetos" className="relative overflow-hidden bg-secondary/30 px-4 py-16 sm:py-20">
@@ -41,7 +49,7 @@ export function Projects() {
               key={project.title}
               project={project}
               index={index}
-              onSelect={setSelectedProject}
+              onSelect={openProject}
             />
           ))}
         </div>
@@ -50,7 +58,13 @@ export function Projects() {
         </p>
       </div>
 
-      {selectedProject && <ProjectDialog project={selectedProject} onClose={closeProject} />}
+      {selection && (
+        <ProjectDialog
+          project={selection.project}
+          origin={selection.origin}
+          onClose={closeProject}
+        />
+      )}
     </section>
   )
 }

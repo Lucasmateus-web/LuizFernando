@@ -8,9 +8,11 @@ Os ajustes de layout estão em `src/styles/responsive.css`; o vidro do carrossel
 - Cabeçalho, botões, painéis e modal com os estilos anteriores ao acabamento global.
 - Foco visível, alternativa opaca para redução de transparência/maior contraste e redução das animações CSS conforme a preferência do navegador.
 
-- Menu recolhido até 1023 px para evitar sobreposição com o logo.
-- Painel do menu com rolagem em telas baixas e fechamento por Escape.
-- Hero com altura baseada na área visível do navegador móvel.
+- Menu em barra com sublinhado vermelho e barra de progresso de leitura; abaixo de 1024 px abre em tela cheia (links grandes, WhatsApp, telefone e e-mail), fecha com Escape.
+- Hero com os vídeos verticais em proporção nativa (`public/hero/`), pausa fora da tela e botão de pausar; sem vídeo automático com movimento reduzido ou economia de dados.
+- Entrada em “portão de quartel”: cerca de 2,8 s, com botão Pular e Esc, uma vez por sessão e omitida com movimento reduzido.
+- Cada projeto abre com carrossel de fotos do treinamento (`public/treinamentos/<projeto>/`), miniaturas, setas, teclado e vídeo quando existir; o modal cresce a partir do card clicado.
+- Pranchas antes/depois em `docs/artes/`.
 - Cards com espaço para seus textos em telas menores.
 - Modais limitados à altura da tela, com rolagem interna.
 - Link “Serviços” direcionado ao carrossel de treinamentos existente.

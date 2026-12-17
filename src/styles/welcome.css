@@ -1,0 +1,153 @@
+/* Welcome: a shutter that rolls up. Short by design, skippable and shown once per session. */
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #0b0b0b;
+  transition: transform 850ms cubic-bezier(0.7, 0, 0.2, 1);
+  will-change: transform;
+}
+.welcome.is-leaving {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+html[data-welcome="skip"] .welcome {
+  display: none;
+}
+
+.welcome-stage {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(41rem, 88vw);
+  transition: opacity 360ms ease;
+}
+.welcome.is-leaving .welcome-stage {
+  opacity: 0;
+}
+.welcome-kicker {
+  color: #d8d8d8;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  animation: welcome-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.welcome-logo {
+  width: 100%;
+}
+.welcome-logo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.welcome-logo-text {
+  font-family: "Plus Jakarta Sans", "Outfit", system-ui, sans-serif;
+  font-size: 154px;
+  font-weight: 800;
+}
+.welcome-logo-letter,
+.welcome-logo-flame,
+.welcome-logo-extinguisher {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: welcome-letter 560ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+}
+.welcome-logo-flame path {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: welcome-flame 1400ms ease-in-out 1200ms infinite;
+}
+.welcome-progress {
+  width: 9rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ffffff1f;
+}
+.welcome-progress span {
+  display: block;
+  height: 100%;
+  background: #c1121f;
+  transform-origin: left;
+  animation: welcome-fill 2000ms linear both;
+}
+.welcome-skip {
+  position: absolute;
+  right: clamp(16px, 4vw, 32px);
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  min-width: 88px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #ffffff38;
+  border-radius: 10px;
+  background: transparent;
+  color: #f2f2f2;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+.welcome-skip:hover {
+  border-color: #fff;
+  background: #ffffff14;
+}
+.welcome-tape {
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, #c1121f 0 14px, #0b0b0b 14px 28px);
+}
+
+@keyframes welcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes welcome-letter {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes welcome-flame {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.04, 1.1);
+  }
+}
+@keyframes welcome-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome {
+    display: none;
+  }
+}

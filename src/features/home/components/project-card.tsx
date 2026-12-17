@@ -1,11 +1,15 @@
 ﻿"use client"
 
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Images } from "lucide-react"
 import { useLanguage } from "../hooks/use-language"
 import type { Project } from "../types"
 
-type ProjectCardProps = { project: Project; onSelect: (project: Project) => void; index: number }
+type ProjectCardProps = {
+  project: Project
+  onSelect: (project: Project, card: DOMRect) => void
+  index: number
+}
 
 export function ProjectCard({ project, onSelect, index }: ProjectCardProps) {
   const { t } = useLanguage()
@@ -14,7 +18,7 @@ export function ProjectCard({ project, onSelect, index }: ProjectCardProps) {
       data-scroll-reveal
       data-reveal-delay={(index % 3) * 90}
       type="button"
-      onClick={() => onSelect(project)}
+      onClick={(event) => onSelect(project, event.currentTarget.getBoundingClientRect())}
       className="original-project-card project-card group"
     >
       <div className="project-photo">
@@ -28,8 +32,11 @@ export function ProjectCard({ project, onSelect, index }: ProjectCardProps) {
         />
         <div className="project-photo-shade" />
         <span className="project-category">{t(project.category)}</span>
-        <span className="project-number" aria-hidden="true">
-          {String(index + 1).padStart(2, "0")}
+        <span className="project-count">
+          <Images size={15} aria-hidden="true" />
+          <span>
+            {project.gallery.length} {t("fotos")}
+          </span>
         </span>
       </div>
       <div className="glass-project-caption project-copy">
