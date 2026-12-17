@@ -1,30 +1,30 @@
+import { MotionRoot } from "@/shared/motion/motion-root"
+import { About } from "./components/about"
+import { Contact } from "./components/contact"
+import { Footer } from "./components/footer"
 import { Header } from "./components/header"
 import { Hero } from "./components/hero"
-import { WelcomeScreen } from "./components/welcome-screen"
-import { InfiniteCarousel } from "./components/infinite-carousel"
-import { About } from "./components/about"
-import { Projects } from "./components/projects"
 import { Partners } from "./components/partners"
-import { Footer } from "./components/footer"
+import { Projects } from "./components/projects"
+import { Trainings } from "./components/trainings"
 import { LanguageProvider } from "./hooks/use-language"
-import { ScrollEffects } from "./components/scroll-effects"
-import { CustomCursor } from "./components/custom-cursor"
+import { SkipLink } from "./components/skip-link"
 
 export function HomePage() {
   return (
     <LanguageProvider>
-      <main className="min-h-screen bg-background">
-        <ScrollEffects />
-        <CustomCursor />
-        <WelcomeScreen />
-        <Header />
+      <SkipLink />
+      <MotionRoot />
+      <Header />
+      <main id="conteudo">
         <Hero />
-        <InfiniteCarousel />
+        <Trainings />
         <About />
         <Projects />
         <Partners />
-        <Footer />
+        <Contact />
       </main>
+      <Footer />
     </LanguageProvider>
   )
 }

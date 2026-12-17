@@ -1,34 +1,93 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/next"
-import "@/styles/index.css"
-import "@/styles/interactions.css"
+import "@/styles/globals.css"
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://constrein.vercel.app"
+const title = "CONS.TREIN | Treinamentos de segurança, brigada e resgate — Luiz Fernando"
+const description =
+  "Bombeiro Civil e instrutor de segurança em Recife/PE. Treinamentos NR-20, NR-23, NR-33 e NR-35, brigada de incêndio, APH, resgate técnico e consultoria para empresas."
 
 export const metadata: Metadata = {
-  title: "Luiz Fernando | Bombeiro Civil & Instrutor de Segurança",
-  description:
-    "Bombeiro Civil especialista em treinamentos, consultoria e segurança do trabalho. Serviços de primeiros socorros, treinamentos NR, brigada de incêndio e mais.",
-  generator: "v0.app",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  applicationName: "CONS.TREIN",
+  alternates: { canonical: "/" },
   keywords: [
     "bombeiro civil",
     "treinamento NR",
     "brigada de incêndio",
     "segurança do trabalho",
     "primeiros socorros",
+    "resgate técnico",
+    "Recife",
   ],
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: "CONS.TREIN",
+    title,
+    description,
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "CONS.TREIN — treinamentos de segurança" }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
   icons: {
-    icon: "/favicon.png",
-    apple: "/favicon.png",
+    icon: [
+      { url: "/branding/favicon.svg", type: "image/svg+xml" },
+      { url: "/branding/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/branding/apple-touch-icon.png",
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#06090b",
+  colorScheme: "dark",
+}
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "CONS.TREIN",
+  url: siteUrl,
+  logo: `${siteUrl}/branding/logo-primary.png`,
+  email: "fernandoconstrein@gmail.com",
+  telephone: "+55 81 99732-6825",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Recife",
+    addressRegion: "PE",
+    addressCountry: "BR",
+  },
+  founder: { "@type": "Person", name: "Luiz Fernando" },
+}
+
+// Enables scroll-reveal styles before first paint; skipped entirely for reduced motion.
+const motionFlag = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")`
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className="bg-background">
-      <body className="font-sans antialiased">
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        {["barlow-condensed-600", "barlow-condensed-700", "barlow-400"].map((font) => (
+          <link
+            key={font}
+            rel="preload"
+            href={`/fonts/${font}.woff2`}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
+        <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </head>
+      <body>
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>

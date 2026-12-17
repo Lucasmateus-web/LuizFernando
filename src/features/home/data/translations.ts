@@ -536,6 +536,68 @@ const trainingCopy = [
   ],
 ]
 
+rows.push(
+  [
+    "Todos os direitos reservados.",
+    "All rights reserved.",
+    "Todos los derechos reservados.",
+    "保留所有权利。",
+  ],
+  ["Enviar e-mail", "Send an email", "Enviar correo", "发送邮件"],
+  ["Pular para o conteúdo", "Skip to content", "Saltar al contenido", "跳到主要内容"],
+  ["Preparar sua equipe", "Preparing your team", "Preparar a su equipo", "培训您的团队"],
+  ["começa aqui.", "starts here.", "comienza aquí.", "从这里开始。"],
+  [
+    "Fale com Luiz Fernando pelo WhatsApp e receba informações sobre treinamentos, prazos e orçamento.",
+    "Message Luiz Fernando on WhatsApp for details on training programs, schedules and pricing.",
+    "Escriba a Luiz Fernando por WhatsApp y reciba información sobre capacitaciones, plazos y presupuesto.",
+    "通过 WhatsApp 联系 Luiz Fernando，了解培训项目、时间安排和报价。",
+  ],
+)
+
+rows.push(
+  [
+    "Conte o que a sua empresa precisa. Luiz Fernando responde com informações sobre treinamentos, prazos e orçamento.",
+    "Tell us what your company needs. Luiz Fernando replies with details on training, schedules and pricing.",
+    "Cuéntenos lo que su empresa necesita. Luiz Fernando responde con información sobre capacitaciones, plazos y presupuesto.",
+    "告诉我们贵公司的需求，Luiz Fernando 会回复培训、时间安排和报价信息。",
+  ],
+  ["Nome", "Name", "Nombre", "姓名"],
+  ["Empresa", "Company", "Empresa", "公司"],
+  ["Telefone / WhatsApp", "Phone / WhatsApp", "Teléfono / WhatsApp", "电话 / WhatsApp"],
+  ["E-mail", "Email", "Correo electrónico", "电子邮箱"],
+  ["Tipo de treinamento", "Type of training", "Tipo de capacitación", "培训类型"],
+  ["Selecione", "Select", "Seleccione", "请选择"],
+  ["Consultoria técnica ou outro assunto", "Technical consulting or other subject", "Consultoría técnica u otro asunto", "技术咨询或其他事项"],
+  ["Número de participantes", "Number of participants", "Número de participantes", "参加人数"],
+  ["Mensagem", "Message", "Mensaje", "留言"],
+  ["Enviar pelo WhatsApp", "Send via WhatsApp", "Enviar por WhatsApp", "通过 WhatsApp 发送"],
+  ["Enviar por e-mail", "Send by email", "Enviar por correo", "通过邮件发送"],
+  [
+    "Abrimos o WhatsApp com a sua mensagem pronta. É só confirmar o envio por lá.",
+    "We opened WhatsApp with your message ready. Just confirm sending there.",
+    "Abrimos WhatsApp con su mensaje listo. Solo confirme el envío allí.",
+    "已为您打开 WhatsApp 并填好消息，请在其中确认发送。",
+  ],
+  [
+    "Abrimos o seu aplicativo de e-mail com a mensagem pronta.",
+    "We opened your email app with the message ready.",
+    "Abrimos su aplicación de correo con el mensaje listo.",
+    "已为您打开邮件应用并填好内容。",
+  ],
+  [
+    "O formulário não guarda dados: ele monta a mensagem e abre o canal que você escolher.",
+    "The form stores no data: it builds the message and opens the channel you choose.",
+    "El formulario no guarda datos: arma el mensaje y abre el canal que usted elija.",
+    "表单不会保存任何数据：它只会生成消息并打开您选择的渠道。",
+  ],
+  ["Informe seu nome.", "Enter your name.", "Indique su nombre.", "请填写姓名。"],
+  ["Informe um telefone com DDD.", "Enter a phone number with area code.", "Indique un teléfono con código de área.", "请填写带区号的电话。"],
+  ["Informe um e-mail válido.", "Enter a valid email.", "Indique un correo válido.", "请填写有效邮箱。"],
+  ["Escolha o tipo de treinamento.", "Choose the type of training.", "Elija el tipo de capacitación.", "请选择培训类型。"],
+  ["Informe um número de participantes válido.", "Enter a valid number of participants.", "Indique un número válido de participantes.", "请填写有效的参加人数。"],
+)
+
 projects.forEach((project, i) => {
   const source = [
     project.alt,

@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
@@ -9,40 +9,34 @@ type ProjectCardProps = { project: Project; onSelect: (project: Project) => void
 
 export function ProjectCard({ project, onSelect, index }: ProjectCardProps) {
   const { t } = useLanguage()
+
   return (
     <button
-      data-scroll-reveal
-      data-reveal-delay={(index % 3) * 90}
       type="button"
+      className="work"
+      data-reveal
       onClick={() => onSelect(project)}
-      className="original-project-card project-card group"
+      aria-haspopup="dialog"
     >
-      <div className="project-photo">
+      <span className="work-media" data-parallax-frame>
         <Image
           src={project.src}
           alt={t(project.alt)}
           fill
-          sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1199px) 50vw, 384px"
-          className="object-cover"
+          sizes="(min-width: 900px) 56vw, 100vw"
           style={{ objectPosition: project.objectPosition }}
         />
-        <div className="project-photo-shade" />
-        <span className="project-category">{t(project.category)}</span>
-        <span className="project-number" aria-hidden="true">
-          {String(index + 1).padStart(2, "0")}
+        <span className="work-open" aria-hidden="true">
+          <ArrowUpRight size={20} />
         </span>
-      </div>
-      <div className="glass-project-caption project-copy">
-        <span className="project-eyebrow">{t(project.eyebrow)}</span>
-        <h3>{t(project.title)}</h3>
-        <p>{t(project.summary)}</p>
-        <div className="project-card-link">
-          <span>{t("Ver detalhes do treinamento")}</span>
-          <span className="project-arrow">
-            <ArrowUpRight size={20} aria-hidden="true" />
-          </span>
-        </div>
-      </div>
+      </span>
+      <span className="work-caption">
+        <span className="work-meta">
+          <b>{String(index + 1).padStart(2, "0")}</b> {t(project.category)} · {t(project.eyebrow)}
+        </span>
+        <span className="work-title">{t(project.title)}</span>
+        <span className="work-summary">{t(project.summary)}</span>
+      </span>
     </button>
   )
 }

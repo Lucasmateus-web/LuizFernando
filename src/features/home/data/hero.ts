@@ -1,8 +1,5 @@
-export const roles = [
-  "Bombeiro Civil",
-  "Técnico em Enfermagem",
-  "Instrutor de Segurança",
-  "Consultoria",
-]
-
-export const backgroundVideos = ["/VÍDEO1.mp4", "/VÍDEO2.mp4", "/VÍDEO3.mp4", "/VÍDEO4.mp4"]
+export const heroClips = [
+  { src: "/media/hero-1.mp4", poster: "/media/hero-1.webp" },
+  { src: "/media/hero-2.mp4", poster: "/media/hero-2.webp" },
+  { src: "/media/hero-3.mp4", poster: "/media/hero-3.webp" },
+] as const

@@ -1,0 +1,366 @@
+[
+ {
+  "id": "a1-gallery",
+  "url": "https://www.a1.gallery/",
+  "date": "2026-12-17",
+  "status": 200,
+  "height": 7884,
+  "info": {
+   "title": "Website design inspiration gallery · A1",
+   "desc": "A collection of the best websites found on the internet. Hand-picked design inspiration for designers, developers and creatives. Updated nearly every day.",
+   "h1": [
+    "The best websites on the web"
+   ],
+   "h2": [
+    "Top collections",
+    "Get the 10 best sites in your inbox weekly",
+    "Frequently asked questions",
+    "Pages",
+    "Type",
+    "Category"
+   ],
+   "fontH": "Uncut Sans",
+   "fontBody": "Uncut Sans",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "next": false,
+    "webflow": false,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 0,
+   "videos": 2
+  }
+ },
+ {
+  "id": "arche",
+  "url": "https://arche.directory/",
+  "date": "2026-12-17",
+  "status": 200,
+  "height": 6180,
+  "info": {
+   "title": "Arche Directory: landing, portfolio & web app inspiration",
+   "desc": "Why start from a blank page? 750+ hand-picked websites with their type, colour and sections, and web apps shown flow by flow.",
+   "h1": [
+    "Why start from a blank page? Start from sites and apps that already work."
+   ],
+   "h2": [
+    "Every site, free to browse.",
+    "Every section, free to search.",
+    "Your AI’s taste engine.",
+    "Editor's picks"
+   ],
+   "fontH": "Helvetica Neue",
+   "fontBody": "Helvetica Neue",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": true,
+    "next": false,
+    "webflow": false,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 1,
+   "videos": 109
+  }
+ },
+ {
+  "id": "mobbin",
+  "url": "https://mobbin.com/",
+  "date": "2026-12-17",
+  "status": 200,
+  "height": 8524,
+  "info": {
+   "title": "Mobbin — UI & UX design inspiration for mobile & web apps",
+   "desc": "Save hours of UI & UX research with our library of over 600,000 fully searchable mobile & web app screenshots.",
+   "h1": [
+    "Where teams and agents find designs that work."
+   ],
+   "h2": [
+    "One library for all your needs.",
+    "Give your AI agents access to Mobbin.",
+    "Trusted by teams that build world-class apps.",
+    "Find what works. Design what's next."
+   ],
+   "fontH": "saans",
+   "fontBody": "saans",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "next": false,
+    "webflow": false,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 0,
+   "videos": 4
+  }
+ },
+ {
+  "id": "refero",
+  "url": "https://refero.design/",
+  "date": "2026-12-17",
+  "status": 200,
+  "height": 7035,
+  "info": {
+   "title": "Refero — UI/UX Design Inspiration for Your Next Project",
+   "desc": "The largest collection of UI/UX references and design inspiration for web and iOS. Explore tens of thousands of screenshots with advanced search capabilities",
+   "h1": [
+    "Design Research for the AI Era"
+   ],
+   "h2": [
+    "Page Types",
+    "Flows",
+    "UX Patterns",
+    "UI Elements",
+    "Sites"
+   ],
+   "fontH": "Title",
+   "fontBody": "Base-Variable",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "next": false,
+    "webflow": false,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 0,
+   "videos": 0
+  }
+ },
+ {
+  "id": "godly",
+  "url": "https://godly.website/",
+  "date": "2026-12-17",
+  "error": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://godly.website/\nCall log:\n\u001b[2m  - navigating to \"https://godly.we"
+ },
+ {
+  "id": "q-industrial",
+  "url": "https://q-industrial.com/",
+  "date": "2026-12-17",
+  "status": 200,
+  "height": 3908,
+  "info": {
+   "title": "Q-Industrial",
+   "desc": "Coatings for metal and plastic in the general industrial segments. Best-in-class performance. Optimal product range. Short supply chain model. Get higher result",
+   "h1": [
+    "Industrial",
+    "Coatings",
+    "Flexible and responsive to market demands"
+   ],
+   "h2": [
+    "Transforming industries with effective paint and coating solutions",
+    "Benefits",
+    "of Q-Industrial"
+   ],
+   "fontH": "Times New Roman",
+   "fontBody": "Times New Roman",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "next": false,
+    "webflow": true,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 0,
+   "videos": 2
+  }
+ },
+ {
+  "id": "mwdt",
+  "url": "https://mwdtinc.com/",
+  "date": "2026-12-17",
+  "status": 200,
+  "height": 6898,
+  "info": {
+   "title": "MWDT | Precision Fabrication of Industrial Components",
+   "desc": "MWDT takes you from prototype to production — CNC machining, sheet metal fabrication, and ceramic injection molding for the world's most demanding industries.",
+   "h1": [
+    "PRECISION FABRICATION OF INDUSTRIAL COMPONENTS"
+   ],
+   "h2": [
+    "READY TO DISCUSS YOUR PROJECT?"
+   ],
+   "fontH": "bilo",
+   "fontBody": "proxima-nova",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": true,
+    "next": false,
+    "webflow": false,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 1,
+   "videos": 0
+  }
+ },
+ {
+  "id": "mwdt-case",
+  "url": "https://kristopherray.com/projects/mwdt/",
+  "date": "2026-12-17",
+  "status": 200,
+  "height": 13725,
+  "info": {
+   "title": "Industrial Manufacturing Web Design Case Study: MWDT | Kristopher Ray",
+   "desc": "A ten-year-old precision fabrication company with no website. How brand, SEO-driven architecture, and a scroll-driven 3D homepage turned MWDT into a sales engin",
+   "h1": [
+    "MWDT"
+   ],
+   "h2": [
+    "KRISTOPHER RAY BOLLETER",
+    "Brand Identity - Content Strategy - Website Design & Development",
+    "Case Study: Ten Years in Business, Zero Web Presence — Building MWDT’s Brand From the Mark",
+    "The Challenge: A Strategic Manufacturer With Nothing to Point To",
+    "The Solution: Marketing First, Then the Brand, Then the Machine Behind It",
+    "The Results: A Brand, a Sales Engine, and a Platform Built to Grow"
+   ],
+   "fontH": "proxima-nova",
+   "fontBody": "-apple-system",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "next": false,
+    "webflow": false,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 0,
+   "videos": 0
+  }
+ },
+ {
+  "id": "jasonyuan",
+  "url": "https://jasonyuan.design/",
+  "date": "2026-12-17",
+  "status": 200,
+  "height": 3852,
+  "info": {
+   "title": "Jason Yuan",
+   "desc": "Designer and Entrepreneur",
+   "h1": [
+    "Jason Yuan",
+    "Work",
+    "About",
+    "Jason Yuan"
+   ],
+   "h2": [
+    "Dot",
+    "Hivemind",
+    "Gia Woods",
+    "FKA Twigs & The Weeknd - Tears in the Club",
+    "Chanel × Jennie Kim",
+    "Mercury OS"
+   ],
+   "fontH": "NB Akademie Std",
+   "fontBody": "NB Akademie Std",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": true,
+    "next": false,
+    "webflow": false,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 3,
+   "videos": 69
+  }
+ },
+ {
+  "id": "awwwards",
+  "url": "https://www.awwwards.com/",
+  "date": "2026-12-17",
+  "status": 502,
+  "height": 900,
+  "info": {
+   "title": "",
+   "h1": [],
+   "h2": [],
+   "fontH": null,
+   "fontBody": "Times New Roman",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "next": false,
+    "webflow": false,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 0,
+   "videos": 0
+  }
+ },
+ {
+  "id": "siteinspire",
+  "url": "https://www.siteinspire.com/",
+  "date": "2026-12-17",
+  "status": 429,
+  "height": 900,
+  "info": {
+   "title": "Vercel Security Checkpoint",
+   "h1": [],
+   "h2": [],
+   "fontH": null,
+   "fontBody": "-apple-system",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "next": false,
+    "webflow": false,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 0,
+   "videos": 0
+  }
+ },
+ {
+  "id": "dribbble",
+  "url": "https://dribbble.com/shots/popular/branding",
+  "date": "2026-12-17",
+  "status": 202,
+  "height": 900,
+  "info": {
+   "title": "",
+   "h1": [],
+   "h2": [],
+   "fontH": null,
+   "fontBody": "Arial",
+   "libs": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "next": false,
+    "webflow": false,
+    "framer": false,
+    "locomotive": false
+   },
+   "canvas": 0,
+   "videos": 0
+  }
+ }
+]

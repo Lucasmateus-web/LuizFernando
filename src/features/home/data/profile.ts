@@ -1,5 +1,6 @@
 import type { Statistic } from "../types"
 
+// Not displayed: these figures have no verified source yet. Restore the section only after the owner confirms them.
 export const stats: readonly Statistic[] = [
   { icon: "award", value: 150, suffix: "+", label: "Treinamentos" },
   { icon: "users", value: 2500, suffix: "+", label: "Profissionais Capacitados" },

@@ -69,7 +69,7 @@ export function LanguageSwitcher() {
         ref={trigger}
         type="button"
         className="language-trigger"
-        aria-label={`${t("Idioma")}: ${current.label}`}
+        aria-label={`${current.short} — ${t("Idioma")}: ${current.label}`}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls={isOpen ? menuId : undefined}

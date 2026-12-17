@@ -38,13 +38,13 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
     }
   }, [])
   return (
-    <div className="glass-modal-backdrop project-overlay" onClick={onClose}>
+    <div className="project-overlay" data-lenis-prevent onClick={onClose}>
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-dialog-title"
-        className="original-project-modal project-detail"
+        className="project-detail"
         onClick={(event) => event.stopPropagation()}
       >
         <header className="project-detail-header">

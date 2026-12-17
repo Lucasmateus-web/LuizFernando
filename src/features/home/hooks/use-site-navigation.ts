@@ -22,7 +22,7 @@ export function useSiteNavigation() {
         const section = document.querySelector<HTMLElement>(link.href)
         if (!section) continue
 
-        const sectionTop = section.offsetTop - 140
+        const sectionTop = section.getBoundingClientRect().top + scrollY - 140
         if (scrollY >= sectionTop) {
           currentHref = link.href
         }
