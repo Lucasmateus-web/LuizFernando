@@ -25,7 +25,7 @@ test("home renders its institutional content without console errors", async ({ p
   for (const id of ["carrossel", "sobre", "projetos", "contato"]) {
     await expect(page.locator(`#${id}`)).toBeAttached()
   }
-  await expect(page.locator(".slide")).toHaveCount(8)
+  await expect(page.locator(".training-card")).toHaveCount(8)
   await expect(page.locator(".work")).toHaveCount(6)
   await expect(page.locator(".partner")).toHaveCount(6)
   await expect(page.locator('#contato a[href^="mailto:"]')).toHaveText(
@@ -110,7 +110,7 @@ test("language switcher translates the page and remembers the choice", async ({ 
   await page.getByRole("menuitemradio", { name: "English" }).click()
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
   await expect(page.locator("h1")).toContainText("Safety training")
-  await expect(page.locator(".slide h3").first()).toHaveText("Safety and health with flammables and combustibles")
+  await expect(page.locator(".training-card strong").first()).toHaveText("Safety and health with flammables and combustibles")
   await expect(page.locator(".footer-claim")).toContainText("Occupational safety")
   await page.reload()
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
@@ -152,43 +152,42 @@ test.describe("prefers-reduced-motion", () => {
 })
 
 test.describe("trainings carousel and motion", () => {
-  test("arrows, keyboard, dots and progress work", async ({ page }) => {
+  test("training card opens a dialog with a small carousel and a request button", async ({ page }) => {
     const errors = collectErrors(page)
     await page.goto("/")
-    await page.locator("#carrossel").scrollIntoViewIfNeeded()
-    const region = page.getByRole("region", { name: "Treinamentos", exact: true })
-    await expect(region).toHaveAttribute("aria-roledescription", "carousel")
-    const prev = page.getByRole("button", { name: "Treinamento anterior" })
-    const next = page.getByRole("button", { name: "Próximo treinamento" })
+    await page.locator(".training-card").first().click()
+    const dialog = page.getByRole("dialog")
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole("heading", { level: 3 })).toContainText("inflamáveis")
+    const slides = dialog.locator(".mini-slide")
+    await expect(slides).toHaveCount(3)
+    const next = dialog.getByRole("button", { name: "Próximo" })
+    const prev = dialog.getByRole("button", { name: "Anterior" })
     await expect(prev).toBeDisabled()
     await next.click()
-    await expect(page.locator('.slide[data-active="true"]')).toHaveAttribute("aria-label", /^2 \//)
-    await expect(prev).toBeEnabled()
-    await page.locator(".carousel-viewport").focus()
+    await expect(dialog.locator(".carousel-dot[aria-current='true']")).toHaveAttribute("aria-label", /^2 \//)
+    await dialog.locator(".mini-viewport").focus()
     await page.keyboard.press("ArrowRight")
-    await expect(page.locator('.slide[data-active="true"]')).toHaveAttribute("aria-label", /^3 \//)
-    await page.keyboard.press("ArrowLeft")
-    await expect(page.locator('.slide[data-active="true"]')).toHaveAttribute("aria-label", /^2 \//)
-    await page.locator(".carousel-dot").first().click()
-    await expect(page.locator('.slide[data-active="true"]')).toHaveAttribute("aria-label", /^1 \//)
-    const scale = await page
-      .locator(".carousel-progress span")
-      .evaluate((element) => getComputedStyle(element).transform)
-    expect(scale).not.toBe("none")
+    await expect(dialog.locator(".carousel-dot[aria-current='true']")).toHaveAttribute("aria-label", /^3 \//)
+    await expect(next).toBeDisabled()
+    const cta = dialog.getByRole("link", { name: /Solicitar esse treinamento/ })
+    await expect(cta).toHaveAttribute("href", /wa\.me\/message\/RBCBHOUJAPTME1\?text=.*NR-20/)
+    await page.keyboard.press("Escape")
+    await expect(dialog).toHaveCount(0)
     expect(errors).toEqual([])
   })
 
-  test("drag moves the carousel", async ({ page }) => {
+  test("drag moves the small carousel", async ({ page }) => {
     await page.goto("/")
-    await page.locator("#carrossel").scrollIntoViewIfNeeded()
-    const box = await page.locator(".carousel-viewport").boundingBox()
+    await page.locator(".training-card").nth(3).click()
+    const box = await page.locator(".mini-viewport").boundingBox()
     if (!box) throw new Error("no viewport")
-    const y = box.y + 150
-    await page.mouse.move(box.x + box.width * 0.7, y)
+    const y = box.y + box.height / 2
+    await page.mouse.move(box.x + box.width * 0.8, y)
     await page.mouse.down()
-    await page.mouse.move(box.x + box.width * 0.2, y, { steps: 12 })
+    await page.mouse.move(box.x + box.width * 0.1, y, { steps: 12 })
     await page.mouse.up()
-    await expect(page.locator('.slide[data-active="true"]')).not.toHaveAttribute("aria-label", /^1 \//)
+    await expect(page.locator(".carousel-dot[aria-current='true']")).not.toHaveAttribute("aria-label", /^1 \//)
   })
 
   test("nothing is left hidden after scrolling the whole page", async ({ page }) => {
