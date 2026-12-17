@@ -72,11 +72,9 @@
   align-items: center;
   min-height: 44px;
   color: #d0d0d0;
-  font-family: var(--font-display);
-  font-size: 1.1875rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
   white-space: nowrap;
   transition: color 160ms ease;
 }
@@ -193,11 +191,9 @@
   min-height: 68px;
   border-bottom: 1px solid #ffffff1f;
   color: #f2f2f2;
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 11vw, 3rem);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-size: clamp(1.75rem, 8.5vw, 2.4rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.025em;
   opacity: 0;
   transform: translateY(14px);
   transition:
@@ -310,11 +306,24 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .site-logo-image,
+  .site-header[data-scrolled="true"] .site-logo-image {
+    width: 168px;
+  }
+}
+@media (max-width: 480px) {
+  .site-logo-image,
+  .site-header[data-scrolled="true"] .site-logo-image {
+    width: 150px;
+  }
+}
+
 /* 320px phones: keep logo, language and menu button inside the bar. */
 @media (max-width: 380px) {
   .site-logo-image,
   .site-header[data-scrolled="true"] .site-logo-image {
-    width: 138px;
+    width: 130px;
   }
   .site-header .language-trigger {
     min-width: 0;

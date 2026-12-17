@@ -36,7 +36,7 @@ export function Projects() {
           <h2 className="mb-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
             {t("Projetos &")} <span className="text-gradient-fire">{t("Atuações")} </span>
           </h2>
-          <p className="max-w-2xl text-base font-light text-muted-foreground sm:text-lg">
+          <p className="max-w-2xl text-base font-normal text-muted-foreground sm:text-lg">
             {t(
               "Registro de treinamentos, simulações e atuações reais em campo com foco em segurança, técnica e performance da equipe.",
             )}{" "}

@@ -13,18 +13,20 @@ import { CustomCursor } from "./components/custom-cursor"
 export function HomePage() {
   return (
     <LanguageProvider>
-      <main className="min-h-screen bg-background">
-        <ScrollEffects />
-        <CustomCursor />
-        <WelcomeScreen />
-        <Header />
-        <Hero />
-        <InfiniteCarousel />
-        <About />
-        <Projects />
-        <Partners />
+      <div className="site-reveal">
+        <main className="site-content min-h-screen bg-background">
+          <ScrollEffects />
+          <CustomCursor />
+          <WelcomeScreen />
+          <Header />
+          <Hero />
+          <InfiniteCarousel />
+          <About />
+          <Projects />
+          <Partners />
+        </main>
         <Footer />
-      </main>
+      </div>
     </LanguageProvider>
   )
 }

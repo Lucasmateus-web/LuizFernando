@@ -73,12 +73,12 @@ export function About() {
             <h2 className="mb-5 text-2xl font-semibold tracking-tight text-white sm:mb-6 sm:text-3xl md:text-4xl">
               {t("Sobre")} <span className="text-gradient-fire">{t("Minha Carreira")} </span>
             </h2>
-            <p className="mb-4 font-light leading-relaxed text-white/60 sm:mb-5">
+            <p className="mb-4 font-normal leading-relaxed text-white/60 sm:mb-5">
               {t(
                 "Com anos de experiência em segurança do trabalho e emergências, dedico minha carreira a formar profissionais capacitados e preparados para situações de risco. Minha missão é garantir que cada equipe tenha o conhecimento necessário para salvar vidas.",
               )}{" "}
             </p>
-            <p className="mb-7 font-light leading-relaxed text-white/60 sm:mb-8">
+            <p className="mb-7 font-normal leading-relaxed text-white/60 sm:mb-8">
               {t(
                 "Atuo em treinamentos corporativos, consultoria técnica e supervisão de brigadas, sempre com foco na excelência e no cumprimento das normas regulamentadoras vigentes.",
               )}{" "}
@@ -114,7 +114,7 @@ export function About() {
                 <stat.icon className="h-5 w-5 text-[#F77F00] sm:h-6 sm:w-6" strokeWidth={1.5} />
               </div>
               <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-              <p className="mt-2 text-center text-xs font-light text-white/50 sm:text-sm">
+              <p className="mt-2 text-center text-xs font-normal text-white/50 sm:text-sm">
                 {t(stat.label)}
               </p>
             </div>

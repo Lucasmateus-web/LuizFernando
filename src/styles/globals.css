@@ -41,6 +41,16 @@
     transparent 70%
   );
 
+  /* Typography: Manrope everywhere. Weights: 400 body, 500 support, 600 UI, 700 titles, 800 key calls. */
+  --font-manrope:
+    "Manrope", system-ui, -apple-system, "Segoe UI", "Noto Sans SC", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
   /* Shadows */
   --shadow-glow: 0 0 40px rgba(247, 127, 0, 0.4);
   --shadow-fire: 0 10px 40px -10px rgba(193, 18, 31, 0.6);
@@ -51,10 +61,10 @@
 }
 
 @theme inline {
-  --font-sans: "Outfit", system-ui, sans-serif;
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-heading: "Outfit", sans-serif;
-  --font-mono: "Geist Mono", monospace;
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-manrope);
+  --font-heading: var(--font-manrope);
+  --font-mono: var(--font-manrope);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -91,22 +101,42 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: "Outfit", system-ui, sans-serif;
+    font-family: var(--font-manrope);
+    font-weight: var(--fw-regular);
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Form controls and dropdowns never fall back to the browser font. */
+  button,
+  input,
+  select,
+  textarea,
+  optgroup,
+  [role="menu"],
+  [role="menuitemradio"],
+  [role="dialog"] {
+    font-family: inherit;
   }
 
   h1,
   h2,
   h3,
   h4,
-  .font-display {
-    font-family: "Outfit", sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+  .font-display,
+  .font-heading {
+    font-family: var(--font-manrope);
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.025em;
   }
 
-  .font-heading {
-    font-family: "Outfit", sans-serif;
-    font-weight: 500;
+  h1 {
+    font-weight: var(--fw-extrabold);
+  }
+
+  strong,
+  b {
+    font-weight: var(--fw-bold);
   }
 }
 

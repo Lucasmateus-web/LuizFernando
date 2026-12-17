@@ -1,25 +1,19 @@
-import { copyFile, mkdir } from "node:fs/promises"
+import { copyFile, mkdir, readdir, rm } from "node:fs/promises"
 
 const destination = new URL("../public/fonts/", import.meta.url)
 await mkdir(destination, { recursive: true })
 
-for (const [family, license] of [
-  ["outfit", "OFL-outfit.txt"],
-  ["plus-jakarta-sans", "OFL-plus-jakarta-sans.txt"],
-]) {
-  const source = new URL(`../node_modules/@fontsource-variable/${family}/`, import.meta.url)
-  await copyFile(
-    new URL(`files/${family}-latin-wght-normal.woff2`, source),
-    new URL(`${family}-latin.woff2`, destination),
-  )
-  await copyFile(new URL("LICENSE", source), new URL(license, destination))
+// Manrope is the only typeface of the site. Remove files from previous families.
+for (const file of await readdir(destination)) {
+  if (!file.startsWith("manrope") && !file.startsWith("OFL-manrope")) {
+    await rm(new URL(file, destination), { force: true })
+  }
 }
-const barlow = new URL("../node_modules/@fontsource/barlow-condensed/", import.meta.url)
-for (const weight of [600, 700]) {
-  await copyFile(
-    new URL(`files/barlow-condensed-latin-${weight}-normal.woff2`, barlow),
-    new URL(`barlow-condensed-latin-${weight}.woff2`, destination),
-  )
-}
-await copyFile(new URL("LICENSE", barlow), new URL("OFL-barlow-condensed.txt", destination))
-console.log("Fontes locais e licenças sincronizadas.")
+
+const manrope = new URL("../node_modules/@fontsource-variable/manrope/", import.meta.url)
+await copyFile(
+  new URL("files/manrope-latin-wght-normal.woff2", manrope),
+  new URL("manrope-latin.woff2", destination),
+)
+await copyFile(new URL("LICENSE", manrope), new URL("OFL-manrope.txt", destination))
+console.log("Manrope e licença sincronizadas.")

@@ -19,8 +19,7 @@
 }
 #carrossel,
 #sobre,
-#projetos,
-#contato {
+#projetos {
   scroll-margin-top: 112px;
 }
 .glass-modal-backdrop {

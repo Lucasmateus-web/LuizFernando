@@ -2,7 +2,7 @@
 
 O site preserva a identidade original restaurada de `LuizFernando-master.zip`, com responsividade e acabamento Liquid Glass apenas no carrossel de imagens “Treinamentos em Ação”. Os projetos usam cards renovados com superfícies sólidas, e o cabeçalho inclui um seletor de idiomas. Conteúdo, identidade, fotos, vídeos, carrosséis e ordem das seções foram mantidos.
 
-Os ajustes de layout estão em `src/styles/responsive.css`; o vidro do carrossel está em `src/styles/liquid-glass.css`. As fontes originais Outfit e Plus Jakarta Sans são servidas localmente por `src/styles/fonts.css`, com arquivos e licenças em `public/fonts/`.
+Os ajustes de layout estão em `src/styles/responsive.css`; o vidro do carrossel está em `src/styles/liquid-glass.css`. A fonte única do site, Manrope (pesos 400–800), é servida localmente por `src/styles/fonts.css`, com arquivos e licenças em `public/fonts/`.
 
 - Cards do carrossel com reflexos discretos e legendas sobre vidro escuro.
 - Cabeçalho, botões, painéis e modal com os estilos anteriores ao acabamento global.
@@ -13,6 +13,8 @@ Os ajustes de layout estão em `src/styles/responsive.css`; o vidro do carrossel
 - Entrada em “portão de quartel”: cerca de 2,8 s, com botão Pular e Esc, uma vez por sessão e omitida com movimento reduzido.
 - Cada projeto abre com carrossel de fotos do treinamento (`public/treinamentos/<projeto>/`), miniaturas, setas, teclado e vídeo quando existir; o modal cresce a partir do card clicado.
 - Logo redesenhada em SVG (`public/logo.svg`, `public/logo.png`, componente `brand-logo.tsx`): “CONS” em preto com contorno claro, “TRE” e “N” em degradê de fogo e um extintor no lugar do “I”.
+- Rodapé com efeito Footer Reveal: o conteúdo fica por cima e o rodapé, fixo atrás (`position: sticky`), é descoberto na rolagem. Ativo só em telas largas quando o rodapé cabe na tela; em celular, tablet e movimento reduzido vira um rodapé comum. Entrada escalonada por IntersectionObserver, sem cálculos durante a rolagem (`footer.tsx`, `use-footer-reveal.ts`, `footer.css`).
+- Tipografia única: Manrope (400–800), definida em `globals.css` (`--font-manrope`, `--fw-*`).
 - Pranchas antes/depois em `docs/artes/`.
 - Cards com espaço para seus textos em telas menores.
 - Modais limitados à altura da tela, com rolagem interna.
