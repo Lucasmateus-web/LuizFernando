@@ -9,7 +9,7 @@ import { ProjectCard } from "./project-card"
 import { ProjectDialog } from "./project-dialog"
 
 export function Projects() {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const closeProject = useCallback(() => setSelectedProject(null), [])
 
@@ -22,11 +22,11 @@ export function Projects() {
           </p>
           <MaskText
             className="h2"
-            lines={[<span key="a">{t("Projetos &")}</span>, <em key="b">{t("Atuações")}</em>]}
+            lines={[<span key="a">{t("Projetos e")}</span>, <span key="b">{t("atuações")}</span>]}
           />
-          <p className="lede" data-split>
+          <p key={locale} className="lede" data-split>
             {t(
-              "Registro de treinamentos, simulações e atuações reais em campo com foco em segurança, técnica e performance da equipe.",
+              "Registros de treinamentos, simulações e demonstrações feitos em campo. Cada imagem traz a descrição do que foi fotografado.",
             )}
           </p>
         </div>
@@ -40,9 +40,6 @@ export function Projects() {
             />
           ))}
         </div>
-        <p className="signature" data-reveal>
-          {t("Técnica que prepara. Atitude que protege.")}
-        </p>
       </div>
       {selectedProject && <ProjectDialog project={selectedProject} onClose={closeProject} />}
     </section>

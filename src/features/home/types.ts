@@ -15,8 +15,16 @@ export type Project = {
 export type Training = {
   src: string
   alt: string
+  /** Short label such as "NR-35". */
+  category: string
+  name: string
+  /** Full name, used in the contact form. */
   title: string
-  subtitle: string
+  /** Short description shown on the carousel slide. */
+  summary: string
+  objective: string
+  topics: string[]
+  context: string
   objectPosition: string
 }
 

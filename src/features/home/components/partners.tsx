@@ -18,9 +18,9 @@ export function Partners() {
             className="h2"
             lines={[
               <span key="a" id="partners-title">
-                {t("Parceiros e")} <em>{t("Empresas")}</em>
+                {t("Empresas e parceiros")}
               </span>,
-              <span key="b">{t("onde já prestamos serviços")}</span>,
+              <span key="b">{t("para as quais já prestamos serviços")}</span>,
             ]}
           />
         </div>

@@ -69,24 +69,38 @@ const setupLines = () => {
 
 /** Paragraphs and the footer claim reveal line by line from a mask; re-split on resize via autoSplit. */
 const setupSplitText = () => {
-  for (const element of queryAll("[data-split]")) {
-    SplitText.create(element, {
-      type: "lines",
-      mask: "lines",
-      autoSplit: true,
-      aria: "none",
-      onSplit(self) {
-        gsap.set(element, { visibility: "visible" })
-        return gsap.from(self.lines, {
-          yPercent: 105,
-          duration: 1,
-          ease: "power4.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: element, start: "top 92%", once: true },
-        })
-      },
-    })
+  const done = new WeakSet<Element>()
+  const split = () => {
+    for (const element of queryAll("[data-split]")) {
+      if (done.has(element) || !element.isConnected) continue
+      done.add(element)
+      splitElement(element)
+    }
   }
+  split()
+  // Changing language remounts these paragraphs (see the `key` on them); split the fresh nodes.
+  const observer = new MutationObserver(split)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] })
+  return () => observer.disconnect()
+}
+
+const splitElement = (element: HTMLElement) => {
+  SplitText.create(element, {
+    type: "lines",
+    mask: "lines",
+    autoSplit: true,
+    aria: "none",
+    onSplit(self) {
+      gsap.set(element, { visibility: "visible" })
+      return gsap.from(self.lines, {
+        yPercent: 105,
+        duration: 1,
+        ease: "power4.out",
+        stagger: 0.08,
+        scrollTrigger: { trigger: element, start: "top 92%", once: true },
+      })
+    },
+  })
 }
 
 /** The footer ruler (line + ticks, echoing the logo's measuring marks) draws itself, then link columns stagger in. */
@@ -231,10 +245,11 @@ export function startMotion(): (() => void) | undefined {
     }
 
     // SplitText measures lines, so wait for the web font before building the context.
+    let stopSplitWatch: (() => void) | undefined
     const context = gsap.context(() => {
       setupReveals()
       setupLines()
-      setupSplitText()
+      stopSplitWatch = setupSplitText()
       setupFooter()
       setupProgress()
       if (desktop) {
@@ -257,6 +272,7 @@ export function startMotion(): (() => void) | undefined {
 
     return () => {
       lock.disconnect()
+      stopSplitWatch?.()
       window.removeEventListener("load", refresh)
       if (onAnchorClick) document.removeEventListener("click", onAnchorClick)
       if (tick) gsap.ticker.remove(tick)

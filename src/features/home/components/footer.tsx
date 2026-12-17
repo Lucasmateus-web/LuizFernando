@@ -13,7 +13,7 @@ const WhatsAppIcon = () => (
 )
 
 export function Footer() {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
 
   const socials = [
     {
@@ -36,8 +36,8 @@ export function Footer() {
           <a href="#" className="footer-logo" aria-label={t("Voltar ao topo")}>
             <Image src="/branding/logo-compact.svg" alt="CONS.TREIN" width={775} height={176} unoptimized />
           </a>
-          <p className="footer-claim" data-split>
-            {t("Segurança que")} <em>{t("salva vidas")}.</em>
+          <p key={locale} className="footer-claim" data-split>
+            {t("Segurança do trabalho, brigada e resgate.")}
           </p>
           <a
             className="btn btn-primary"
@@ -53,7 +53,7 @@ export function Footer() {
         <div className="footer-grid">
           <p className="footer-about" data-stagger-item>
             {t(
-              "Especialista em treinamentos de segurança do trabalho, brigada de incêndio e consultoria técnica para empresas.",
+              "Treinamentos e consultoria em segurança do trabalho, com base em Recife, Pernambuco.",
             )}
           </p>
           <nav className="footer-col" aria-label={t("Navegação")}>

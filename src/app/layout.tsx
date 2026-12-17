@@ -5,7 +5,7 @@ import "@/styles/globals.css"
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://constrein.vercel.app"
 const title = "CONS.TREIN | Treinamentos de segurança, brigada e resgate — Luiz Fernando"
 const description =
-  "Bombeiro Civil e instrutor de segurança em Recife/PE. Treinamentos NR-20, NR-23, NR-33 e NR-35, brigada de incêndio, APH, resgate técnico e consultoria para empresas."
+  "Luiz Fernando, bombeiro civil e instrutor de segurança em Recife (PE). Treinamentos de NR-20, NR-23, NR-33 e NR-35, brigada de incêndio, APH, resgate técnico e consultoria para empresas."
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

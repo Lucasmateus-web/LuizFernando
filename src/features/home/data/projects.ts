@@ -1,20 +1,20 @@
 import type { Project } from "../types"
 
+// Each entry describes only what the photograph shows, plus the subject it relates to.
 export const projects: readonly Project[] = [
   {
     src: "/training-a1.jpg",
-    alt: "Treinamento prático de combate a incêndio com botijão de gás",
-    title: "Combate a Incêndio e Resposta Inicial",
-    category: "NR-23",
-    eyebrow: "Treinamento in company",
-    summary:
-      "Capacitação prática para leitura do cenário, isolamento da área e resposta segura nos primeiros minutos da emergência.",
+    alt: "Instrutor de uniforme vermelho agachado ao lado de um botijão de GLP com chama controlada, em área aberta",
+    title: "Demonstração de fogo em botijão de GLP",
+    category: "Incêndio",
+    eyebrow: "Demonstração prática",
+    summary: "Instrutor mostra o comportamento da chama em um botijão de GLP, em área aberta.",
     description:
-      "Treinamento desenvolvido para preparar equipes operacionais e administrativas para agir com rapidez e segurança diante de princípios de incêndio. A formação aborda prevenção, avaliação do cenário, escolha do agente extintor adequado, acionamento correto da brigada e condutas iniciais que reduzem riscos e preservam vidas.",
+      "O instrutor, agachado ao lado do botijão, demonstra a chama controlada em um ponto de vazamento de gás. A demonstração mostra à turma como o GLP queima e por que o manuseio exige atenção.",
     highlights: [
-      "Uso correto de extintores e agentes extintores",
-      "Isolamento da área e organização da resposta inicial",
-      "Conduta alinhada à rotina de emergência da empresa",
+      "Chama controlada em área aberta",
+      "Reconhecimento do risco de vazamento de gás",
+      "Orientação sobre posicionamento seguro",
     ],
     imageWidth: 1600,
     imageHeight: 1066,
@@ -22,18 +22,17 @@ export const projects: readonly Project[] = [
   },
   {
     src: "/training-b1.jpg",
-    alt: "Simulação de resgate em altura com vítima em estrutura metálica",
-    title: "Resgate em Altura com Vítima",
-    category: "NR-35",
-    eyebrow: "Simulação assistida",
-    summary:
-      "Treinamento prático para retirada segura de vítima em estrutura elevada, com controle de cordas e comunicação da equipe.",
+    alt: "Dois profissionais de capacete com equipamentos de corda em uma torre de andaime metálica",
+    title: "Simulação de resgate em estrutura metálica",
+    category: "Altura",
+    eyebrow: "Simulação",
+    summary: "Dois profissionais ligados por cordas em uma torre de andaime, durante exercício de resgate.",
     description:
-      "Capacitação voltada a equipes que precisam responder com segurança em atividades acima do nível do solo. A simulação trabalha aproximação da vítima, montagem do sistema, controle de descida, comunicação entre operadores e tomada de decisão para que o resgate aconteça com técnica, calma e proteção para todos.",
+      "Exercício realizado em uma torre de andaime. Dois profissionais de capacete, equipados com cordas e cintos, trabalham juntos na movimentação. A atividade pratica o uso de cordas e pontos de ancoragem e a comunicação entre as pessoas envolvidas.",
     highlights: [
-      "Montagem e conferência do sistema de resgate",
-      "Abordagem segura da vítima em estrutura elevada",
-      "Comunicação clara entre resgatista, apoio e supervisão",
+      "Cordas e ancoragens em estrutura metálica",
+      "Uso de capacete e equipamentos de proteção individual",
+      "Comunicação entre os profissionais na manobra",
     ],
     imageWidth: 720,
     imageHeight: 1280,
@@ -41,18 +40,17 @@ export const projects: readonly Project[] = [
   },
   {
     src: "/training-b3.jpg",
-    alt: "Profissional em espaço confinado durante inspeção operacional",
-    title: "Segurança em Espaço Confinado",
-    category: "NR-33",
+    alt: "Profissional de macacão laranja e lanterna de cabeça no interior de um grande equipamento industrial cilíndrico",
+    title: "Atividade em equipamento industrial cilíndrico",
+    category: "Espaço confinado",
     eyebrow: "Ambiente industrial",
-    summary:
-      "Treinamento para entrada, inspeção e permanência segura em espaços confinados com foco em análise de risco.",
+    summary: "Profissional de macacão laranja e lanterna de cabeça dentro de um equipamento de grande porte.",
     description:
-      "Treinamento voltado para operações industriais que exigem disciplina técnica em espaços confinados. A formação cobre permissões de entrada, monitoramento do ambiente, reconhecimento de riscos atmosféricos e operacionais, integração entre vigia e equipe interna, além de critérios de segurança para permanência e evacuação.",
+      "O profissional, de macacão laranja e lanterna de cabeça, está no interior de um equipamento cilíndrico de acesso restrito e pouca luz. É o tipo de ambiente tratado pela NR-33, em que a entrada depende de permissão, monitoramento e plano de emergência.",
     highlights: [
-      "Controle de acesso e permissões de entrada",
-      "Leitura de riscos atmosféricos e operacionais",
-      "Comunicação entre vigia, equipe e supervisão",
+      "Acesso restrito e iluminação própria",
+      "Permissão de entrada e monitoramento do ambiente",
+      "Plano de emergência definido antes da entrada",
     ],
     imageWidth: 1200,
     imageHeight: 1600,
@@ -60,18 +58,17 @@ export const projects: readonly Project[] = [
   },
   {
     src: "/training-11.jpg",
-    alt: "Equipe em exercício de resgate vertical com acesso por cordas",
-    title: "Resgate Vertical Assistido",
-    category: "Resgate Técnico",
-    eyebrow: "Cenário realístico",
-    summary:
-      "Simulação prática para retirada e movimentação de vítimas em sistemas verticais com coordenação da equipe.",
+    alt: "Equipe suspensa em cordas em uma estrutura urbana, com um profissional conduzindo outro preso ao seu sistema",
+    title: "Resgate vertical em cordas",
+    category: "Resgate técnico",
+    eyebrow: "Simulação",
+    summary: "Equipe em cordas durante exercício de resgate vertical, com um profissional conduzindo outro.",
     description:
-      "Treinamento premium voltado à execução segura de resgates em estruturas elevadas e ambientes de difícil acesso. A atividade desenvolve domínio de sistemas por corda, movimentação controlada da vítima, comunicação entre operadores e gestão do cenário para fortalecer a capacidade de resposta em operações complexas.",
+      "Vários profissionais ficam suspensos em cordas ao mesmo tempo. Um deles conduz outro preso ao seu sistema, manobra que exige coordenação, redundância nos equipamentos e comunicação constante.",
     highlights: [
-      "Montagem de sistemas e redundâncias",
-      "Retirada controlada de vítima em altura",
-      "Comunicação operacional em cenário crítico",
+      "Vários profissionais em corda no mesmo cenário",
+      "Condução de uma pessoa presa ao sistema do resgatista",
+      "Coordenação e comunicação da equipe",
     ],
     imageWidth: 1200,
     imageHeight: 1600,
@@ -79,18 +76,17 @@ export const projects: readonly Project[] = [
   },
   {
     src: "/training-a2.jpg",
-    alt: "Instrutor bombeiro civil em prontidão durante treinamento corporativo",
-    title: "Liderança de Brigada e Prontidão",
-    category: "Brigada",
-    eyebrow: "Postura operacional",
-    summary:
-      "Preparação da brigada para atuar com postura, disciplina e confiança quando a rotina exige resposta rápida.",
+    alt: "Instrutor Luiz Fernando de uniforme vermelho e capacete de resgate, ao ar livre",
+    title: "Instrutor em campo",
+    category: "Instrução",
+    eyebrow: "Retrato",
+    summary: "Luiz Fernando uniformizado e com capacete de resgate durante uma atividade ao ar livre.",
     description:
-      "Atuação focada na formação de brigadistas mais atentos, organizados e preparados para orientar pessoas em situações críticas. O treinamento reforça postura profissional, leitura do ambiente, comunicação com a equipe, prevenção diária e liderança nos primeiros minutos de uma emergência.",
+      "Luiz Fernando de uniforme vermelho e capacete de resgate, em atividade ao ar livre. A presença do instrutor em campo permite orientar a turma e acompanhar a segurança do exercício.",
     highlights: [
-      "Postura de liderança durante emergências",
-      "Comunicação objetiva com equipe e ocupantes",
-      "Prevenção aplicada à rotina da empresa",
+      "Uniforme e capacete de resgate",
+      "Orientação da turma durante o exercício",
+      "Acompanhamento da segurança da atividade",
     ],
     imageWidth: 1168,
     imageHeight: 1140,
@@ -98,18 +94,17 @@ export const projects: readonly Project[] = [
   },
   {
     src: "/training-12.jpg",
-    alt: "Profissional com equipamentos de combate e resgate em ambiente corporativo",
-    title: "Prontidão e Cultura de Segurança",
-    category: "Implantação",
-    eyebrow: "Imagem institucional",
-    summary:
-      "Atuação voltada à preparação visual, técnica e operacional da equipe para elevar o padrão de segurança.",
+    alt: "Extintores, botijão de GLP e prancha de resgate amarela expostos em um salão, com o instrutor ao fundo",
+    title: "Demonstração de equipamentos de emergência",
+    category: "Equipamentos",
+    eyebrow: "Demonstração",
+    summary: "Extintores, botijão de GLP e prancha de resgate expostos em ambiente interno.",
     description:
-      "Projeto direcionado a empresas que buscam fortalecer a cultura de segurança por meio de treinamentos, organização de recursos e presença técnica. A proposta integra demonstração de equipamentos, postura profissional da equipe e preparação operacional para gerar mais confiança interna e institucional.",
+      "Os equipamentos estão dispostos lado a lado: extintores de diferentes tamanhos, um botijão de GLP e uma prancha de resgate amarela, com o instrutor ao fundo. A montagem serve para apresentar cada item e explicar quando e como usá-lo.",
     highlights: [
-      "Padronização visual e operacional da equipe",
-      "Organização de recursos para resposta emergencial",
-      "Fortalecimento da cultura de segurança",
+      "Extintores de diferentes tamanhos",
+      "Prancha de resgate para remoção de vítimas",
+      "Apresentação do uso de cada equipamento",
     ],
     imageWidth: 960,
     imageHeight: 1280,

@@ -19,7 +19,7 @@ type Channel = "whatsapp" | "email"
 const OTHER_TOPIC = "Consultoria técnica ou outro assunto"
 
 export function Contact() {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const [fields, setFields] = useState<ContactFields>(emptyContact)
   const [errors, setErrors] = useState<ContactErrors>({})
   const [status, setStatus] = useState<Channel | null>(null)
@@ -70,14 +70,14 @@ export function Contact() {
             className="h2"
             lines={[
               <span key="a" id="contact-title">
-                {t("Preparar sua equipe")}
+                {t("Solicite um treinamento")}
               </span>,
-              <em key="b">{t("começa aqui.")}</em>,
+              <span key="b">{t("para a sua equipe")}</span>,
             ]}
           />
-          <p className="lede" data-split>
+          <p key={locale} className="lede" data-split>
             {t(
-              "Conte o que a sua empresa precisa. Luiz Fernando responde com informações sobre treinamentos, prazos e orçamento.",
+              "Informe o tipo de treinamento e o número de participantes. A resposta traz orientações sobre conteúdo, prazos e orçamento.",
             )}
           </p>
           <ul className="contact-list" data-reveal>
@@ -162,7 +162,7 @@ export function Contact() {
               <option value="">{t("Selecione")}</option>
               {trainings.map((training) => (
                 <option key={training.title} value={training.title}>
-                  {t(training.title)}
+                  {`${training.category} - ${t(training.name)}`}
                 </option>
               ))}
               <option value={OTHER_TOPIC}>{t(OTHER_TOPIC)}</option>

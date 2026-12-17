@@ -8,7 +8,6 @@ import Autoplay from "embla-carousel-autoplay"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react"
 import { whatsappTrainingUrl } from "@/shared/config/contact"
 import { MaskText } from "@/shared/ui/mask-text"
-import { splitTitle } from "../data/split-title"
 import { trainings } from "../data/trainings"
 import { useLanguage } from "../hooks/use-language"
 
@@ -33,7 +32,7 @@ const scrambleTag = async (tag: HTMLElement | null) => {
 }
 
 export function Trainings() {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const [autoplay] = useState(() =>
     Autoplay({ delay: AUTOPLAY_DELAY, stopOnInteraction: true, stopOnMouseEnter: true, playOnInit: false }),
   )
@@ -131,14 +130,14 @@ export function Trainings() {
             className="h2"
             lines={[
               <span key="a" id="trainings-title">
-                {t("Treinamentos em")}
+                {t("Treinamentos com")}
               </span>,
-              <em key="b">{t("Ação")}</em>,
+              <span key="b">{t("prática de campo")}</span>,
             ]}
           />
-          <p className="lede" data-split>
+          <p key={locale} className="lede" data-split>
             {t(
-              "Cada imagem mostra um tipo de treinamento vivido na prática, com técnica, preparo e rotina real de campo.",
+              "Cada capacitação traz o objetivo, o conteúdo trabalhado e o contexto de aplicação.",
             )}
           </p>
         </div>
@@ -154,7 +153,6 @@ export function Trainings() {
         >
           <div className="carousel-track">
             {trainings.map((training, index) => {
-              const { category, name } = splitTitle(training.title)
               return (
                 <div
                   key={training.title}
@@ -175,19 +173,34 @@ export function Trainings() {
                     />
                   </div>
                   <div className="slide-body">
-                    {category && (
-                      <small
-                        className="slide-tag"
-                        data-text={category}
-                        ref={(node) => {
-                          tags.current[index] = node
-                        }}
-                      >
-                        {category}
-                      </small>
-                    )}
-                    <h3>{name}</h3>
-                    <p>{t(training.subtitle)}</p>
+                    <small
+                      className="slide-tag"
+                      data-text={training.category}
+                      ref={(node) => {
+                        tags.current[index] = node
+                      }}
+                    >
+                      {training.category}
+                    </small>
+                    <h3>{t(training.name)}</h3>
+                    <p>{t(training.summary)}</p>
+                    <details className="slide-more">
+                      <summary tabIndex={index === selected ? 0 : -1}>{t("Conteúdo e contexto")}</summary>
+                      <dl>
+                        <dt>{t("Objetivo")}</dt>
+                        <dd>{t(training.objective)}</dd>
+                        <dt>{t("O que é trabalhado")}</dt>
+                        <dd>
+                          <ul>
+                            {training.topics.map((topic) => (
+                              <li key={topic}>{t(topic)}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                        <dt>{t("Contexto prático")}</dt>
+                        <dd>{t(training.context)}</dd>
+                      </dl>
+                    </details>
                     <a
                       className="link-arrow"
                       href={whatsappTrainingUrl}

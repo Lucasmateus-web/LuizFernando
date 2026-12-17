@@ -4,12 +4,11 @@ import type { CSSProperties } from "react"
 import { ArrowDown, ArrowUpRight } from "lucide-react"
 import { whatsappTrainingUrl } from "@/shared/config/contact"
 import { MaskText } from "@/shared/ui/mask-text"
-import { splitTitle } from "../data/split-title"
 import { trainings } from "../data/trainings"
 import { useLanguage } from "../hooks/use-language"
 import { HeroMedia } from "./hero-media"
 
-const categories = trainings.map((training) => splitTitle(training.title).category).filter(Boolean)
+const categories = trainings.map((training) => training.category)
 
 export function Hero() {
   const { t } = useLanguage()
@@ -29,14 +28,14 @@ export function Hero() {
             lines={[
               <span key="a">
                 <span className="sr-only">CONS.TREIN — </span>
-                {t("Segurança que")}
+                {t("Treinamento de segurança")}
               </span>,
-              <em key="b">{t("salva vidas")}.</em>,
+              <em key="b">{t("feito em campo")}.</em>,
             ]}
           />
           <p className="hero-lede" data-intro-item style={{ "--i": 3 } as CSSProperties}>
             {t(
-              "Especialista em treinamentos de segurança do trabalho, brigada de incêndio e consultoria técnica para empresas.",
+              "Treinamentos de NR-20, NR-23, NR-33 e NR-35, brigada de incêndio, APH e resgate técnico para empresas, com instrutor bombeiro civil e técnico em segurança do trabalho.",
             )}
           </p>
           <div className="hero-actions" data-intro-item style={{ "--i": 4 } as CSSProperties}>

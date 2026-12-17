@@ -34,20 +34,20 @@ export function About() {
             </p>
             <MaskText
               className="h2"
-              lines={[<span key="a">{t("Sobre")}</span>, <em key="b">{t("Minha Carreira")}</em>]}
+              lines={[<span key="a">{t("Bombeiro civil e")}</span>, <span key="b">{t("instrutor de segurança")}</span>]}
             />
             <p data-reveal>
               {t(
-                "Com anos de experiência em segurança do trabalho e emergências, dedico minha carreira a formar profissionais capacitados e preparados para situações de risco. Minha missão é garantir que cada equipe tenha o conhecimento necessário para salvar vidas.",
+                "Sou bombeiro civil, técnico em segurança do trabalho e técnico em enfermagem. Ministro treinamentos de segurança, brigada de incêndio, primeiros socorros e resgate técnico para empresas.",
               )}
             </p>
             <p data-reveal>
               {t(
-                "Atuo em treinamentos corporativos, consultoria técnica e supervisão de brigadas, sempre com foco na excelência e no cumprimento das normas regulamentadoras vigentes.",
+                "Também presto consultoria técnica e acompanho brigadas. Os treinamentos seguem as normas regulamentadoras aplicáveis a cada atividade.",
               )}
             </p>
             <h3 className="cert-title" data-reveal>
-              {t("Certificações e Especializações")}
+              {t("Formação e qualificações")}
             </h3>
             <ul className="cert-list">
               {certifications.map((certification) => (
