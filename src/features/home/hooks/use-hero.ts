@@ -1,95 +1,101 @@
 "use client"
 
-import { useEffect, useState, useRef } from "react"
-import { roles, backgroundVideos } from "../data/hero"
-import { useLanguage } from "./use-language"
-import { scrollToSection } from "@/shared/lib/scroll-to-section"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { HERO_INTERVAL_MS } from "../data/hero"
 
-export function useHero() {
-  const { t, locale } = useLanguage()
-  const [currentRole, setCurrentRole] = useState(0)
-  const [displayText, setDisplayText] = useState("")
-  const [isDeleting, setIsDeleting] = useState(false)
+/**
+ * Hero photo rotation.
+ * - Advances every 10 s; the timer keeps its remaining time across pauses.
+ * - Holds while the pointer is over the hero or focus is inside it, and when it is off screen
+ *   or the tab is hidden. A visible button pauses it for good until pressed again.
+ * - Reduced motion: no automatic rotation (the controls still work).
+ * - Only the active and the next photo are mounted, so the following image is fetched ahead
+ *   of time without loading the whole set up front.
+ */
+export function useHero(count: number) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [active, setActive] = useState(0)
+  const [userPaused, setUserPaused] = useState(false)
+  const [held, setHeld] = useState(false)
+  const [visible, setVisible] = useState(true)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([0]))
 
-  const [activePlayer, setActivePlayer] = useState<"A" | "B">("A")
-  const [indexA, setIndexA] = useState(0)
-  const [indexB, setIndexB] = useState(1)
-  const videoARef = useRef<HTMLVideoElement>(null)
-  const videoBRef = useRef<HTMLVideoElement>(null)
-  const transitionTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const remaining = useRef(HERO_INTERVAL_MS)
+  const lastActive = useRef(0)
 
-  useEffect(
-    () => () => {
-      if (transitionTimer.current) clearTimeout(transitionTimer.current)
-    },
-    [],
-  )
-
-  useEffect(() => {
-    if (activePlayer === "A") {
-      videoARef.current?.play().catch(() => {})
-    } else {
-      videoBRef.current?.play().catch(() => {})
-    }
-  }, [activePlayer])
-
-  const handleEndedA = () => {
-    setActivePlayer("B")
-    if (transitionTimer.current) clearTimeout(transitionTimer.current)
-    transitionTimer.current = setTimeout(() => {
-      setIndexA(() => (indexB + 1) % backgroundVideos.length)
-    }, 1000)
-  }
-
-  const handleEndedB = () => {
-    setActivePlayer("A")
-    if (transitionTimer.current) clearTimeout(transitionTimer.current)
-    transitionTimer.current = setTimeout(() => {
-      setIndexB(() => (indexA + 1) % backgroundVideos.length)
-    }, 1000)
-  }
+  const goTo = useCallback((index: number) => setActive(((index % count) + count) % count), [count])
+  const next = useCallback(() => setActive((current) => (current + 1) % count), [count])
+  const previous = useCallback(() => setActive((current) => (current - 1 + count) % count), [count])
 
   useEffect(() => {
-    const role = t(roles[currentRole])
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (displayText.length < role.length) {
-            setDisplayText(role.slice(0, displayText.length + 1))
-          } else {
-            setIsDeleting(true)
-          }
-        } else {
-          if (displayText.length > 0) {
-            setDisplayText(displayText.slice(0, -1))
-          } else {
-            setIsDeleting(false)
-            setCurrentRole((prev) => (prev + 1) % roles.length)
-          }
-        }
-      },
-      isDeleting ? 50 : displayText === role ? 2100 : 100,
-    )
-    return () => clearTimeout(timeout)
-  }, [displayText, isDeleting, currentRole, t])
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => setReducedMotion(query.matches)
+    sync()
+    query.addEventListener("change", sync)
+    return () => query.removeEventListener("change", sync)
+  }, [])
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      setDisplayText("")
-      setIsDeleting(false)
+    const section = sectionRef.current
+    if (!section) return
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
+      threshold: 0.25,
     })
-    return () => cancelAnimationFrame(frame)
-  }, [locale])
+    observer.observe(section)
+    const onVisibility = () => document.hidden && setVisible(false)
+    document.addEventListener("visibilitychange", onVisibility)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener("visibilitychange", onVisibility)
+    }
+  }, [])
 
-  return {
-    displayText,
-    activePlayer,
-    indexA,
-    indexB,
-    videoARef,
-    videoBRef,
-    handleEndedA,
-    handleEndedB,
-    scrollToSection,
-  }
+  const running = !userPaused && !held && visible && !reducedMotion
+
+  useEffect(() => {
+    if (!running) return
+    if (lastActive.current !== active) {
+      remaining.current = HERO_INTERVAL_MS
+      lastActive.current = active
+    }
+    const startedAt = performance.now()
+    const timer = window.setTimeout(next, remaining.current)
+    return () => {
+      window.clearTimeout(timer)
+      remaining.current = Math.max(250, remaining.current - (performance.now() - startedAt))
+    }
+  }, [running, active, next])
+
+  // Fetch the photo that comes next (and the one before, for the back button) shortly after paint.
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () =>
+        setMounted((current) => {
+          const wanted = [active, (active + 1) % count, (active - 1 + count) % count]
+          return wanted.every((index) => current.has(index))
+            ? current
+            : new Set([...current, ...wanted])
+        }),
+      active === 0 ? 700 : 0,
+    )
+    return () => window.clearTimeout(timer)
+  }, [active, count])
+
+  return [
+    sectionRef,
+    {
+      active,
+      mounted,
+      running,
+      userPaused,
+      reducedMotion,
+      goTo,
+      next,
+      previous,
+      togglePause: () => setUserPaused((paused) => !paused),
+      hold: () => setHeld(true),
+      release: () => setHeld(false),
+    },
+  ] as const
 }

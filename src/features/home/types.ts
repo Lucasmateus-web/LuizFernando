@@ -1,3 +1,6 @@
+export type GalleryItem =
+  { type: "image"; src: string } | { type: "video"; src: string; poster: string }
+
 export type Project = {
   src: string
   alt: string
@@ -7,8 +10,7 @@ export type Project = {
   summary: string
   description: string
   highlights: string[]
-  imageWidth: number
-  imageHeight: number
+  gallery: readonly GalleryItem[]
   objectPosition?: string
 }
 

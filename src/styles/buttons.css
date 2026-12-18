@@ -1,0 +1,97 @@
+/*
+ * Buttons. One primary (red) and one secondary (outline) used by hero, header, cards and footer.
+ * Hover is limited to devices that can hover; :active gives touch the same feedback.
+ */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--r-button);
+  font-family: var(--font-inter);
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--t-ui) ease,
+    border-color var(--t-ui) ease,
+    color var(--t-ui) ease,
+    transform var(--t-ui) var(--ease-out),
+    box-shadow var(--t-ui) ease;
+}
+.btn svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  transition: transform var(--t-ui) var(--ease-out);
+}
+.btn-lg {
+  min-height: 56px;
+  padding: 0 28px;
+  font-size: 1.0625rem;
+}
+
+.btn-primary {
+  background: var(--c-red);
+  color: #fff;
+}
+.btn-secondary {
+  border-color: var(--c-line-strong);
+  background: transparent;
+  color: var(--c-text);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-primary:active {
+  background: var(--c-red-active);
+}
+.btn-secondary:active {
+  background: rgb(255 255 255 / 0.16);
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn:hover svg:last-child {
+    transform: translateX(4px);
+  }
+  .btn-primary:hover {
+    background: var(--c-red-hover);
+    box-shadow: 0 10px 22px -12px var(--c-red);
+  }
+  .btn-secondary:hover {
+    background: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn svg {
+    transition-duration: 1ms;
+  }
+  .btn:hover,
+  .btn:hover svg:last-child {
+    transform: none;
+  }
+}

@@ -5,5 +5,14 @@ import nextTypescript from "eslint-config-next/typescript"
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  globalIgnores([".next/**", ".cache/**", "artifacts/**", "docs/**", "public/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".agents/**",
+    ".claude/**",
+    ".next/**",
+    ".cache/**",
+    "artifacts/**",
+    "docs/**",
+    "public/**",
+    "next-env.d.ts",
+  ]),
 ])

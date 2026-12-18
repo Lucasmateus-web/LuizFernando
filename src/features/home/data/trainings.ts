@@ -2,7 +2,7 @@ import type { Training } from "../types"
 
 export const trainings: readonly Training[] = [
   {
-    src: "/training-6.jpg",
+    src: "/treinamentos/acao/nr20.jpg",
     alt: "Treinamento NR-20 com GLP, fogo controlado e líquidos inflamáveis",
     title: "NR-20 - Segurança com líquidos e inflamáveis",
     subtitle:
@@ -10,7 +10,7 @@ export const trainings: readonly Training[] = [
     objectPosition: "center 36%",
   },
   {
-    src: "/training-5.jpg",
+    src: "/treinamentos/acao/nr23.jpg",
     alt: "Treinamento NR-23 com brigadista manuseando linha de mangueira",
     title: "NR-23 - Brigada de Incêndio e Emergência",
     subtitle:
@@ -18,7 +18,7 @@ export const trainings: readonly Training[] = [
     objectPosition: "center 32%",
   },
   {
-    src: "/training-a4.jpg",
+    src: "/treinamentos/acao/nr33.jpg",
     alt: "Treinamento NR-33 com trabalhador em tubulação de espaço confinado",
     title: "NR-33 - Trabalhador e supervisor em espaço confinado",
     subtitle:
@@ -26,7 +26,7 @@ export const trainings: readonly Training[] = [
     objectPosition: "center center",
   },
   {
-    src: "/training-2.jpg",
+    src: "/treinamentos/acao/nr35.jpg",
     alt: "Treinamento NR-35 com profissional suspenso por cordas em altura",
     title: "NR-35 - Trabalhador e supervisor de atividades em altura",
     subtitle:
@@ -34,15 +34,15 @@ export const trainings: readonly Training[] = [
     objectPosition: "center 34%",
   },
   {
-    src: "/training-1.jpg",
-    alt: "Treinamento APH com vítima imobilizada em ambiente restrito",
+    src: "/treinamentos/acao/aph.jpg",
+    alt: "Treinamento APH com manequim de ressuscitação e materiais de primeiros socorros",
     title: "APH - Atendimento Pré Hospitalar",
     subtitle:
-      "Simulação de atendimento inicial, estabilização da vítima e retirada segura em cenário restrito.",
+      "Prática de reanimação e atendimento inicial com manequim e materiais de primeiros socorros.",
     objectPosition: "center center",
   },
   {
-    src: "/training-a3.jpg",
+    src: "/treinamentos/acao/bc.jpg",
     alt: "Bombeiro civil uniformizado em postura profissional",
     title: "BC - Bombeiro Civil",
     subtitle:
@@ -50,7 +50,7 @@ export const trainings: readonly Training[] = [
     objectPosition: "center 30%",
   },
   {
-    src: "/training-7.jpg",
+    src: "/treinamentos/acao/rto.jpg",
     alt: "Treinamento de resgate técnico operacional com vítima em maca",
     title: "RTO - Resgate técnico operacional",
     subtitle:
@@ -58,7 +58,7 @@ export const trainings: readonly Training[] = [
     objectPosition: "center 38%",
   },
   {
-    src: "/training-8.jpg",
+    src: "/treinamentos/acao/rtc.jpg",
     alt: "Treinamento RTC com briefing e conferência de equipamentos de resgate",
     title: "RTC - Plano de Resgate para atividades em Altura e Espaço Confinados",
     subtitle:
