@@ -62,7 +62,7 @@ test("rotação para com foco no teclado e com o mouse", async ({ page }) => {
   await expect(page.locator(".hero")).toHaveAttribute("data-playing", "true")
   await page.getByRole("button", { name: "Próxima fotografia" }).focus()
   await expect(page.locator(".hero")).toHaveAttribute("data-playing", "false")
-  await page.locator("h1").evaluate((el) => (document.activeElement as HTMLElement | null)?.blur())
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
   await expect(page.locator(".hero")).toHaveAttribute("data-playing", "true")
   await page.mouse.move(400, 300)
   await expect(page.locator(".hero")).toHaveAttribute("data-playing", "false")
