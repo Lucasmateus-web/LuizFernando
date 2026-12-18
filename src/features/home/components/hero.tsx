@@ -1,6 +1,6 @@
 "use client"
 
-import { Instagram, Linkedin, MessageCircle, Pause, Play } from "lucide-react"
+import { Instagram, Linkedin, MessageCircle } from "lucide-react"
 import { Button } from "@/shared/ui/button"
 import { cn } from "@/shared/lib/utils"
 import { contact, whatsappTrainingUrl } from "@/shared/config/contact"
@@ -10,17 +10,7 @@ import { useLanguage } from "../hooks/use-language"
 
 export function Hero() {
   const { t } = useLanguage()
-  const {
-    sectionRef,
-    videoRefs,
-    active,
-    clips,
-    isPaused,
-    isAllowed,
-    togglePause,
-    handleEnded,
-    scrollToSection,
-  } = useHero()
+  const { sectionRef, videoRefs, active, clips, handleEnded, scrollToSection } = useHero()
   const currentClip = reels[clips[active]]
 
   return (
@@ -56,19 +46,6 @@ export function Hero() {
             ))}
           </span>
         </figcaption>
-        <button
-          type="button"
-          className="hero-reel-toggle"
-          onClick={togglePause}
-          aria-label={t(isPaused || !isAllowed ? "Reproduzir vídeo" : "Pausar vídeo")}
-          aria-pressed={isPaused}
-        >
-          {isPaused || !isAllowed ? (
-            <Play size={16} fill="currentColor" aria-hidden="true" />
-          ) : (
-            <Pause size={16} fill="currentColor" aria-hidden="true" />
-          )}
-        </button>
       </figure>
 
       <div className="hero-copy">

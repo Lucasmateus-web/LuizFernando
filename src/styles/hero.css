@@ -49,22 +49,6 @@
 .hero-reel-caption {
   display: none;
 }
-.hero-reel-toggle {
-  position: absolute;
-  top: calc(env(safe-area-inset-top) + 92px);
-  right: var(--hero-pad);
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #ffffff33;
-  border-radius: 50%;
-  background: #0b0b0bcc;
-  color: #fff;
-  cursor: pointer;
-  transition: background-color 180ms ease;
-}
 
 .hero-copy {
   position: relative;
@@ -303,11 +287,6 @@ html[data-welcome="pending"] .hero-rise {
   .hero-reel-ticks span.is-current {
     background: #e11d2a;
   }
-  .hero-reel-toggle {
-    top: auto;
-    right: 14px;
-    bottom: 14px;
-  }
   .hero-copy > * {
     max-width: min(38rem, calc(100% - var(--panel-w) - 56px));
   }
@@ -333,9 +312,6 @@ html[data-welcome="pending"] .hero-rise {
   .hero-social a:hover {
     border-color: #ffffff8c;
     background: #ffffff14;
-  }
-  .hero-reel-toggle:hover {
-    background: #c1121f;
   }
 }
 

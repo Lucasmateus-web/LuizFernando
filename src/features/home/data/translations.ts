@@ -303,8 +303,6 @@ const rows: string[][] = [
   ["Treinamentos", "Training", "Capacitaciones", "培训"],
   ["Resgate", "Rescue", "Rescate", "救援"],
   ["Em campo", "In the field", "En campo", "现场实拍"],
-  ["Pausar vídeo", "Pause video", "Pausar vídeo", "暂停视频"],
-  ["Reproduzir vídeo", "Play video", "Reproducir vídeo", "播放视频"],
   ["Fogo controlado com GLP", "Controlled LPG fire", "Fuego controlado con GLP", "液化气可控火场"],
   [
     "Combate a incêndio com espuma",

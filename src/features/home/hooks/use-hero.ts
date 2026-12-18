@@ -15,14 +15,13 @@ const canAutoplay = () => {
 
 /**
  * Two stacked players cross-fade through the portrait reels. Only the next clip is fetched ahead
- * of time, the reel pauses off screen, and nothing autoplays for reduced motion or data saver.
+ * of time, the reel plays on its own and pauses only off screen (or when the OS asks for reduced motion / data saver).
  */
 export function useHero() {
   const sectionRef = useRef<HTMLElement>(null)
   const videoRefs = [useRef<HTMLVideoElement>(null), useRef<HTMLVideoElement>(null)]
   const [active, setActive] = useState<0 | 1>(0)
   const [clips, setClips] = useState<[number, number]>([0, 1])
-  const [isPaused, setIsPaused] = useState(false)
   const [isAllowed, setIsAllowed] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
   const swapTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -47,7 +46,7 @@ export function useHero() {
     return () => observer.disconnect()
   }, [])
 
-  const shouldPlay = isAllowed && !isPaused && isVisible
+  const shouldPlay = isAllowed && isVisible
 
   useEffect(() => {
     const player = videoRefs[active].current
@@ -79,9 +78,7 @@ export function useHero() {
     videoRefs,
     active,
     clips,
-    isPaused,
     isAllowed,
-    togglePause: () => setIsPaused((paused) => !paused),
     handleEnded,
     currentClip: clips[active],
     scrollToSection,
