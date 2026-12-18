@@ -25,7 +25,7 @@ test("vidro oferece superfície opaca com redução de transparência", async ({
     timeout: 12000,
   })
   const material = await page
-    .locator(".glass-training-caption")
+    .locator(".site-bar")
     .first()
     .evaluate((el) => ({
       blur: getComputedStyle(el).backdropFilter,
@@ -51,19 +51,15 @@ test("movimento reduzido e foco visível preservam os controles", async ({ page 
   await expect(page.locator("#projetos")).toBeInViewport()
 })
 
-test("Liquid Glass fica restrito ao carrossel de imagens", async ({ page }) => {
+test("desfoque fica restrito ao menu flutuante e ao painel de estatísticas", async ({ page }) => {
   await page.goto("/")
-  const caption = page.locator("#carrossel .glass-training-caption").first()
-  expect(await caption.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur")
-  for (const selector of [".site-bar", ".glass-project-caption", ".glass-panel", ".glass-stats"]) {
-    const material = await page
+  const bar = page.locator(".site-bar").first()
+  expect(await bar.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur")
+  for (const selector of [".glass-project-caption", ".glass-panel", ".glass-stats"]) {
+    const blur = await page
       .locator(selector)
       .first()
-      .evaluate((el) => ({
-        variable: getComputedStyle(el).getPropertyValue("--glass-caption"),
-        blur: getComputedStyle(el).backdropFilter,
-      }))
-    expect(material.variable).toBe("")
-    expect(material.blur).toBe(selector === ".glass-stats" ? "blur(8px)" : "none")
+      .evaluate((el) => getComputedStyle(el).backdropFilter)
+    expect(blur).toBe(selector === ".glass-stats" ? "blur(8px)" : "none")
   }
 })

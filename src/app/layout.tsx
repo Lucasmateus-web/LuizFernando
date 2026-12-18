@@ -15,9 +15,20 @@ export const metadata: Metadata = {
     "segurança do trabalho",
     "primeiros socorros",
   ],
+  openGraph: {
+    title: "Luiz Fernando | Bombeiro Civil & Instrutor de Segurança",
+    description:
+      "Treinamentos NR, brigada de incêndio, primeiros socorros e resgate para empresas.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    locale: "pt_BR",
+    type: "website",
+  },
   icons: {
-    icon: "/favicon.png",
-    apple: "/favicon.png",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-dark-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-icon.png",
   },
 }
 

@@ -1,10 +1,9 @@
-# CONS.TREIN — visual original com Liquid Glass
+# CONS.TREIN
 
-O site preserva a identidade original restaurada de `LuizFernando-master.zip`, com responsividade e acabamento Liquid Glass apenas no carrossel de imagens “Treinamentos em Ação”. Os projetos usam cards renovados com superfícies sólidas, e o cabeçalho inclui um seletor de idiomas. Conteúdo, identidade, fotos, vídeos, carrosséis e ordem das seções foram mantidos.
+Site da CONS.TREIN (Luiz Fernando), com a identidade original (preto, vermelho, laranja e a logo com extintor). Direção de arte e relatório do último redesenho: [`docs/redesign/`](docs/redesign/RELATORIO.md). Os projetos usam cards com superfícies sólidas e o cabeçalho inclui um seletor de idiomas. Conteúdo, identidade, fotos, vídeos, carrosséis e ordem das seções foram mantidos.
 
-Os ajustes de layout estão em `src/styles/responsive.css`; o vidro do carrossel está em `src/styles/liquid-glass.css`. A fonte única do site, Manrope (pesos 400–800), é servida localmente por `src/styles/fonts.css`, com arquivos e licenças em `public/fonts/`.
+Os ajustes de layout estão em `src/styles/responsive.css`. A fonte única do site, Manrope (pesos 400–800), é servida localmente por `src/styles/fonts.css`, com arquivos e licenças em `public/fonts/`.
 
-- Cards do carrossel com reflexos discretos e legendas sobre vidro escuro.
 - Cabeçalho, botões, painéis e modal com os estilos anteriores ao acabamento global.
 - Foco visível, alternativa opaca para redução de transparência/maior contraste e redução das animações CSS conforme a preferência do navegador.
 
@@ -18,7 +17,9 @@ Os ajustes de layout estão em `src/styles/responsive.css`; o vidro do carrossel
 - Pranchas antes/depois em `docs/artes/`.
 - Cards com espaço para seus textos em telas menores.
 - Modais limitados à altura da tela, com rolagem interna.
-- Link “Serviços” direcionado ao carrossel de treinamentos existente.
+- “Serviços” abre a seção de treinamentos em scroll (`services-story.tsx`); o menu tem um dropdown com os 8 treinamentos reais.
+- Cabeçalho flutuante com indicador deslizante, hambúrguer que vira X e menu mobile numerado (`header.tsx`, `services-menu.tsx`, `site-header.css`).
+- Régua de scroll à direita com o extintor da logo (`scroll-rail.tsx`), parallax moderado (`parallax-effects.tsx`) e reveals por tipo de conteúdo (`data-reveal`, em `motion.css`).
 - Idiomas PT, EN, ES e chinês simplificado, com seletor no cabeçalho e preferência salva no navegador.
 - Projetos com fotos destacadas e textos em fluxo, em uma, duas ou três colunas conforme a tela.
 - Animações de entrada ao rolar, respeitando movimento reduzido; controles com cursor pointer e áreas de toque de pelo menos 44 px nos principais botões.

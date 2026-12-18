@@ -1,7 +1,9 @@
 import { Header } from "./components/header"
 import { Hero } from "./components/hero"
 import { WelcomeScreen } from "./components/welcome-screen"
-import { InfiniteCarousel } from "./components/infinite-carousel"
+import { ServicesStory } from "./components/services-story"
+import { ScrollRail } from "./components/scroll-rail"
+import { ParallaxEffects } from "./components/parallax-effects"
 import { About } from "./components/about"
 import { Projects } from "./components/projects"
 import { Partners } from "./components/partners"
@@ -16,11 +18,13 @@ export function HomePage() {
       <div className="site-reveal">
         <main className="site-content min-h-screen bg-background">
           <ScrollEffects />
+          <ParallaxEffects />
           <CustomCursor />
+          <ScrollRail />
           <WelcomeScreen />
           <Header />
           <Hero />
-          <InfiniteCarousel />
+          <ServicesStory />
           <About />
           <Projects />
           <Partners />

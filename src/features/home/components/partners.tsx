@@ -16,7 +16,12 @@ export function Partners() {
         </h2>
       </div>
 
-      <div data-scroll-reveal data-reveal-delay="100" className="relative flex overflow-hidden">
+      <div
+        data-scroll-reveal
+        data-reveal="fade"
+        data-reveal-delay="100"
+        className="relative flex overflow-hidden"
+      >
         <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-24 bg-gradient-to-r from-background to-transparent" />
         <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-24 bg-gradient-to-l from-background to-transparent" />
 

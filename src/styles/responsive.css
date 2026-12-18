@@ -2,22 +2,17 @@
   min-height: 340px;
 }
 @media (max-width: 639px) {
-  .original-training-card {
-    width: min(20rem, calc(100vw - 2rem));
-    height: 18rem;
-  }
   .original-project-card {
     min-height: 360px;
   }
 }
 
-/* Layout and accessibility remain independent of the carousel material. */
 .original-project-card {
   width: 100%;
   min-width: 0;
   min-height: 370px;
 }
-#carrossel,
+#servicos,
 #sobre,
 #projetos {
   scroll-margin-top: 112px;
@@ -29,11 +24,6 @@
   outline: 3px solid #ffbe80;
   outline-offset: 4px;
 }
-@media (max-width: 639px) {
-  .original-training-card {
-    height: 19rem;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -44,8 +34,5 @@
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  #carrossel > .space-y-2 > div {
-    overflow-x: auto;
   }
 }

@@ -303,3 +303,8 @@
 .video-overlay {
   background: var(--gradient-hero);
 }
+
+/* One icon style site-wide: Lucide, 1.75 stroke (overrides per-icon attributes). */
+:where(svg.lucide) {
+  stroke-width: 1.75;
+}
