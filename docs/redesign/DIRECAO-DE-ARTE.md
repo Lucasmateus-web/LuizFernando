@@ -18,7 +18,7 @@ Um site que parece a sinalização de uma área industrial bem gerida: fundo esc
 | IFD | narrativa conduzida pelo scroll com área *sticky* |
 | Euro Mechanical | divisões técnicas apresentadas como lista estruturada |
 
-> Observação: as referências não puderam ser abertas neste ambiente (proxy bloqueado). A leitura acima vem dos padrões descritos no briefing; ver "Pendências" no relatório final.
+> Observação: depois de liberado o acesso, abri Gasper, IFD, Flexibel (Design Nominees) e Q-Industrial (este veio sem CSS/imagens, só a estrutura: menu numerado 00–07). TOCCI respondeu 403 e Euro Mechanical não estava liberado; para esses dois a leitura vem dos padrões descritos no briefing. Conferência: o Gasper confirma a hierarquia foto escura + título denso + CTA sólido com seta + sublinhado no item ativo; o IFD confirma o botão de topo fixo e a narrativa guiada pelo scroll; o Q-Industrial confirma a numeração do menu.
 
 ## Sistema
 - **Tipografia:** só Manrope — 400 texto, 500 descrição, 600 navegação/botões, 700 títulos, 800 chamadas.

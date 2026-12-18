@@ -32,7 +32,7 @@ Nenhuma adicionada. Sem GSAP/Motion: CSS transitions, IntersectionObserver, `pos
 `npm run check` (eslint, tsc, arquitetura) e `next build` passam. Playwright: 50 testes (42 anteriores + 8 novos em `tests/e2e/redesign.spec.ts`: dropdown, indicador, régua, dica do hero, storytelling, menu mobile, movimento reduzido, console limpo).
 
 ## Limites conhecidos
-- As seis referências não puderam ser abertas (proxy bloqueado); a direção usa os padrões descritos no briefing.
+- TOCCI (403) e Euro Mechanical (host não liberado) não puderam ser abertos; a leitura deles vem do briefing. Gasper, IFD, Flexibel e Q-Industrial foram abertos (o Q-Industrial sem CSS).
 - A dica "Role para explorar" e a régua lateral aparecem só em telas ≥1100px (em telas menores colidiriam com o conteúdo do hero e das bordas).
 - Serviços no celular são 8 cards empilhados (lista longa, mas nativa).
 - Perfis de Lighthouse/Core Web Vitals não foram medidos.
