@@ -14,9 +14,7 @@ const scrollToEnd = (page: Page, offset = 0) =>
     offset,
   )
 
-test("Manrope é a única família: títulos, textos, botões, menus, modal e rodapé", async ({
-  page,
-}) => {
+test("Manrope nos títulos; Inter nos textos e na interface", async ({ page }) => {
   await skipWelcome(page)
   await page.goto("/")
   const families = async (selector: string) =>
@@ -24,33 +22,34 @@ test("Manrope é a única família: títulos, textos, botões, menus, modal e ro
       .locator(selector)
       .first()
       .evaluate((el) => getComputedStyle(el).fontFamily)
+  for (const selector of ["h1", ".project-card h3", "#sobre h2", ".tcard h3", ".site-footer h3"])
+    expect(await families(selector), selector).toMatch(/^Manrope/)
   for (const selector of [
     "body",
-    "h1",
     ".hero-lead",
     ".site-nav-link",
     ".site-cta",
     ".language-trigger",
+    ".hero .btn",
     ".hero-topics a",
-    ".project-card h3",
     "#sobre p",
-    ".site-footer h3",
+    ".tcard p",
     ".ft-link",
     ".ft-button",
   ])
-    expect(await families(selector), selector).toMatch(/^Manrope/)
+    expect(await families(selector), selector).toMatch(/^Inter/)
   const fonts = await page.evaluate(async () => {
     await document.fonts.ready
     return Array.from(document.fonts).map((face) => face.family.replaceAll('"', ""))
   })
-  expect([...new Set(fonts)]).toEqual(["Manrope"])
+  expect([...new Set(fonts)].sort()).toEqual(["Inter", "Manrope"])
   await page.locator(".language-trigger").click()
-  expect(await families('[role="menuitemradio"]')).toMatch(/^Manrope/)
+  expect(await families('[role="menuitemradio"]')).toMatch(/^Inter/)
   await page.keyboard.press("Escape")
   await page.locator(".project-card").first().scrollIntoViewIfNeeded()
   await page.locator(".project-card").first().click()
   expect(await families('[role="dialog"] h3')).toMatch(/^Manrope/)
-  expect(await families('[role="dialog"] .gallery-counter')).toMatch(/^Manrope/)
+  expect(await families('[role="dialog"] .gallery-counter')).toMatch(/^Inter/)
   // Weights stay inside the agreed scale.
   const weights = await page.evaluate(() => {
     const found = new Set<number>()

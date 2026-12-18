@@ -43,7 +43,7 @@ test("cabeçalho alinhado e menu em tela cheia em todas as larguras móveis", as
 })
 
 test("clique em Ver Projetos rola suavemente até os projetos", async ({ page }) => {
-  const button = page.getByRole("button", { name: "Ver Projetos" })
+  const button = page.getByRole("link", { name: "Ver Projetos" })
   await button.click()
   const positions = await page.evaluate(
     () =>

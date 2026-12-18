@@ -10,3 +10,9 @@ export const contact = {
   phone: "(81) 99732-6825",
   email: "fernandoconstrein@gmail.com",
 } as const
+
+/** WhatsApp link that already names the training the visitor wants to know more about. */
+export const whatsappDetailsUrl = (training: string) =>
+  `https://wa.me/message/RBCBHOUJAPTME1?text=${encodeURIComponent(
+    `Olá, Luiz Fernando! Gostaria de conhecer os detalhes do treinamento ${training}. Poderia me enviar informações sobre conteúdo, carga horária e orçamento, por favor?`,
+  )}`

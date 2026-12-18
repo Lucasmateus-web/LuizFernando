@@ -5,25 +5,25 @@
 
 :root {
   /* Brand palette - Bombeiro Civil */
-  --background: #0b0b0b;
-  --foreground: #fafafa;
-  --card: #111111;
+  --background: var(--c-bg);
+  --foreground: var(--c-text);
+  --card: var(--c-surface);
   --card-foreground: #fafafa;
-  --popover: #111111;
+  --popover: var(--c-surface);
   --popover-foreground: #fafafa;
-  --primary: #c1121f;
+  --primary: var(--c-red);
   --primary-foreground: #ffffff;
-  --secondary: #1a1a1a;
+  --secondary: var(--c-surface-2);
   --secondary-foreground: #fafafa;
-  --muted: #1a1a1a;
-  --muted-foreground: #a3a3a3;
-  --accent: #f77f00;
+  --muted: var(--c-surface-2);
+  --muted-foreground: var(--c-muted);
+  --accent: var(--c-orange);
   --accent-foreground: #000000;
-  --destructive: #c1121f;
+  --destructive: var(--c-red);
   --destructive-foreground: #ffffff;
-  --border: #2a2a2a;
-  --input: #2a2a2a;
-  --ring: #f77f00;
+  --border: var(--c-line);
+  --input: var(--c-line);
+  --ring: var(--c-orange);
   --whatsapp: #22c55e;
   --radius: 1.5rem;
 
@@ -41,10 +41,13 @@
     transparent 70%
   );
 
-  /* Typography: Manrope everywhere. Weights: 400 body, 500 support, 600 UI, 700 titles, 800 key calls. */
+  /* Typography: Manrope for titles, Inter for text and interface. Weights: 400 body, 500 support, 600 UI, 700 titles, 800 key calls. */
   --font-manrope:
     "Manrope", system-ui, -apple-system, "Segoe UI", "Noto Sans SC", "PingFang SC",
     "Microsoft YaHei", sans-serif;
+  --font-inter:
+    "Inter", system-ui, -apple-system, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
@@ -61,10 +64,10 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-manrope);
+  --font-sans: var(--font-inter);
   --font-display: var(--font-manrope);
   --font-heading: var(--font-manrope);
-  --font-mono: var(--font-manrope);
+  --font-mono: var(--font-inter);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -101,7 +104,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: var(--font-manrope);
+    font-family: var(--font-inter);
     font-weight: var(--fw-regular);
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;

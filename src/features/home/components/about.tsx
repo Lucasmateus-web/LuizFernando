@@ -42,7 +42,7 @@ export function About() {
                   sizes="(max-width: 640px) 280px, (max-width: 1024px) 384px, 384px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                <div className="glass-nameplate absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-black/60 px-3 py-2.5 backdrop-blur-md sm:bottom-5 sm:left-5 sm:right-5 sm:px-4 sm:py-3">
+                <div className="glass-nameplate absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-black/60 px-3 py-2.5 sm:bottom-5 sm:left-5 sm:right-5 sm:px-4 sm:py-3">
                   <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-[#C1121F] sm:h-9 sm:w-9">
                     <Flame
                       className="h-4 w-4 text-white sm:h-5 sm:w-5"
@@ -92,7 +92,7 @@ export function About() {
           </div>
         </div>
 
-        <div className="glass-stats mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-sm sm:mt-16 md:grid-cols-3">
+        <div className="glass-stats mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.04] sm:mt-16 md:grid-cols-3">
           {stats.map((stat, index) => (
             <div
               data-scroll-reveal

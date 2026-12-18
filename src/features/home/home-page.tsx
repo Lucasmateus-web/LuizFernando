@@ -1,7 +1,7 @@
 import { Header } from "./components/header"
 import { Hero } from "./components/hero"
 import { WelcomeScreen } from "./components/welcome-screen"
-import { ServicesStory } from "./components/services-story"
+import { TrainingCards } from "./components/training-cards"
 import { ScrollRail } from "./components/scroll-rail"
 import { ParallaxEffects } from "./components/parallax-effects"
 import { About } from "./components/about"
@@ -24,7 +24,7 @@ export function HomePage() {
           <WelcomeScreen />
           <Header />
           <Hero />
-          <ServicesStory />
+          <TrainingCards />
           <About />
           <Projects />
           <Partners />

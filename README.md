@@ -2,22 +2,22 @@
 
 Site da CONS.TREIN (Luiz Fernando), com a identidade original (preto, vermelho, laranja e a logo com extintor). Direção de arte e relatório do último redesenho: [`docs/redesign/`](docs/redesign/RELATORIO.md). Os projetos usam cards com superfícies sólidas e o cabeçalho inclui um seletor de idiomas. Conteúdo, identidade, fotos, vídeos, carrosséis e ordem das seções foram mantidos.
 
-Os ajustes de layout estão em `src/styles/responsive.css`. A fonte única do site, Manrope (pesos 400–800), é servida localmente por `src/styles/fonts.css`, com arquivos e licenças em `public/fonts/`.
+Os ajustes de layout estão em `src/styles/responsive.css`. As fontes do site, Manrope (títulos) e Inter (textos e interface), são servidas localmente por `src/styles/fonts.css`, com arquivos e licenças em `public/fonts/`.
 
 - Cabeçalho, botões, painéis e modal com os estilos anteriores ao acabamento global.
 - Foco visível, alternativa opaca para redução de transparência/maior contraste e redução das animações CSS conforme a preferência do navegador.
 
 - Menu em barra com sublinhado vermelho e barra de progresso de leitura; abaixo de 1024 px abre em tela cheia (links grandes, WhatsApp, telefone e e-mail), fecha com Escape.
-- Hero com os vídeos verticais em proporção nativa (`public/hero/`), pausa fora da tela e botão de pausar; sem vídeo automático com movimento reduzido ou economia de dados.
+- Hero com fotografias reais (`public/hero/fotos/`): troca a cada 10 s com crossfade, setas, indicadores e pausa; para com mouse/foco e não troca sozinho com movimento reduzido. Detalhes em [`docs/redesign/UI-UX-IDENTIDADE.md`](docs/redesign/UI-UX-IDENTIDADE.md).
 - Entrada em “portão de quartel”: cerca de 2,8 s, com botão Pular e Esc, uma vez por sessão e omitida com movimento reduzido.
 - Cada projeto abre com carrossel de fotos do treinamento (`public/treinamentos/<projeto>/`), miniaturas, setas, teclado e vídeo quando existir; o modal cresce a partir do card clicado.
 - Logo redesenhada em SVG (`public/logo.svg`, `public/logo.png`, componente `brand-logo.tsx`): “CONS” em preto com contorno claro, “TRE” e “N” em degradê de fogo e um extintor no lugar do “I”.
 - Rodapé com efeito Footer Reveal: o conteúdo fica por cima e o rodapé, fixo atrás (`position: sticky`), é descoberto na rolagem. Ativo só em telas largas quando o rodapé cabe na tela; em celular, tablet e movimento reduzido vira um rodapé comum. Entrada escalonada por IntersectionObserver, sem cálculos durante a rolagem (`footer.tsx`, `use-footer-reveal.ts`, `footer.css`).
-- Tipografia única: Manrope (400–800), definida em `globals.css` (`--font-manrope`, `--fw-*`).
+- Tipografia: Manrope nos títulos e Inter nos textos, definidas em `globals.css`; tokens de cor, raio e espaço em `tokens.css`.
 - Pranchas antes/depois em `docs/artes/`.
 - Cards com espaço para seus textos em telas menores.
 - Modais limitados à altura da tela, com rolagem interna.
-- “Serviços” abre a seção de treinamentos em scroll (`services-story.tsx`); o menu tem um dropdown com os 8 treinamentos reais.
+- “Serviços” abre 8 cards de treinamento com foto real (`training-cards.tsx`); o menu tem um dropdown com os mesmos 8 treinamentos.
 - Cabeçalho flutuante com indicador deslizante, hambúrguer que vira X e menu mobile numerado (`header.tsx`, `services-menu.tsx`, `site-header.css`).
 - Régua de scroll à direita com o extintor da logo (`scroll-rail.tsx`), parallax moderado (`parallax-effects.tsx`) e reveals por tipo de conteúdo (`data-reveal`, em `motion.css`).
 - Idiomas PT, EN, ES e chinês simplificado, com seletor no cabeçalho e preferência salva no navegador.

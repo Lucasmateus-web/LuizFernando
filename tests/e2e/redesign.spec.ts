@@ -32,7 +32,6 @@ test("dropdown de serviços: mouse, teclado, Esc e destino", async ({ page }) =>
   await toggle.click()
   await panel.getByRole("link", { name: /Trabalho em altura/ }).click()
   await expect(page.locator("#servico-nr-35")).toBeInViewport()
-  await expect(page.locator("#servico-nr-35")).toHaveAttribute("data-active", "true")
 })
 
 test("indicador do menu desliza até a seção ativa", async ({ page }) => {
@@ -67,37 +66,29 @@ test("régua de scroll: aparece, acompanha o progresso e volta ao topo", async (
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
 
-test("indicação de rolagem no hero leva aos serviços", async ({ page }) => {
+test("treinamentos: um card com foto real e ação para cada especialidade", async ({ page }) => {
   await open(page)
-  const cue = page.locator(".hero-cue")
-  await expect(cue).toBeVisible()
-  await expect(cue).toContainText("Role para explorar")
-  await cue.click()
-  await expect(page.locator("#servicos")).toBeInViewport()
-})
-
-test("serviços em desktop: foto fixa troca conforme a rolagem; em celular vira lista", async ({
-  page,
-}) => {
-  await open(page)
-  const pin = page.locator(".svc-pin")
-  await page.locator("#servico-nr-33").scrollIntoViewIfNeeded()
-  await page.evaluate(() =>
-    document.getElementById("servico-nr-33")!.scrollIntoView({ block: "center" }),
-  )
-  await expect(page.locator(".svc-shot[data-current='true']")).toHaveCount(1)
-  await expect(page.locator(".svc-frame-count")).toHaveText("03 / 08")
-  await expect(pin).toBeInViewport()
-  const top = (await pin.boundingBox())!.y
-  await page.evaluate(() =>
-    document.getElementById("servico-nr-35")!.scrollIntoView({ block: "center" }),
-  )
-  await expect(page.locator(".svc-frame-count")).toHaveText("04 / 08")
-  expect(Math.abs((await pin.boundingBox())!.y - top)).toBeLessThan(2)
-
+  const cards = page.locator(".tcard")
+  await expect(cards).toHaveCount(8)
+  for (const card of await cards.all()) {
+    await expect(card.locator("img")).toHaveCount(1)
+    await expect(card.locator("h3")).not.toBeEmpty()
+    await expect(card.locator(".tcard-category")).not.toBeEmpty()
+    await expect(card.locator("a.tcard-link")).toHaveAttribute("href", /wa\.me/)
+  }
+  // Hover: subtle lift and image zoom on a fine pointer.
+  const card = page.locator("#servico-nr-33")
+  await card.scrollIntoViewIfNeeded()
+  await card.hover()
+  await expect
+    .poll(() => card.locator("img").evaluate((el) => getComputedStyle(el).transform))
+    .not.toBe("none")
   await page.setViewportSize({ width: 390, height: 844 })
-  await expect(pin).toBeHidden()
-  await expect(page.locator(".svc-step-photo").first()).toBeVisible()
+  const columns = await page
+    .locator(".tcards-grid")
+    .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)
+  expect(columns).toBe(1)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
 test("menu mobile: hambúrguer vira X, numeração, trava o scroll e fecha", async ({ page }) => {

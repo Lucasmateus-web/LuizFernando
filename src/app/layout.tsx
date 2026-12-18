@@ -4,6 +4,7 @@ import "@/styles/index.css"
 import "@/styles/interactions.css"
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://constrein.vercel.app"),
   title: "Luiz Fernando | Bombeiro Civil & Instrutor de Segurança",
   description:
     "Bombeiro Civil especialista em treinamentos, consultoria e segurança do trabalho. Serviços de primeiros socorros, treinamentos NR, brigada de incêndio e mais.",
@@ -48,6 +49,13 @@ export default function RootLayout({
         <link
           rel="preload"
           href="/fonts/manrope-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/inter-latin.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

@@ -93,7 +93,7 @@ export function Header() {
 
         <div className="site-actions">
           <LanguageSwitcher />
-          <a href="#contato" className="site-cta glass-action-brand">
+          <a href="#contato" className="btn btn-primary site-cta">
             <span>{t("Contato")}</span>
             <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
           </a>
@@ -145,7 +145,7 @@ export function Header() {
             href={whatsappTrainingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="site-sheet-cta glass-action-brand"
+            className="btn btn-primary btn-lg site-sheet-cta"
           >
             <span>{t("Solicitar Treinamento")}</span>
             <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />

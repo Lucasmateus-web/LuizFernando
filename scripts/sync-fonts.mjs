@@ -3,17 +3,20 @@ import { copyFile, mkdir, readdir, rm } from "node:fs/promises"
 const destination = new URL("../public/fonts/", import.meta.url)
 await mkdir(destination, { recursive: true })
 
-// Manrope is the only typeface of the site. Remove files from previous families.
+// Manrope (titles) and Inter (text and interface) are the only typefaces. Remove anything else.
+const keep = ["manrope-latin.woff2", "inter-latin.woff2", "OFL-manrope.txt", "OFL-inter.txt"]
 for (const file of await readdir(destination)) {
-  if (!file.startsWith("manrope") && !file.startsWith("OFL-manrope")) {
-    await rm(new URL(file, destination), { force: true })
-  }
+  if (!keep.includes(file)) await rm(new URL(file, destination), { force: true })
 }
 
-const manrope = new URL("../node_modules/@fontsource-variable/manrope/", import.meta.url)
-await copyFile(
-  new URL("files/manrope-latin-wght-normal.woff2", manrope),
-  new URL("manrope-latin.woff2", destination),
-)
-await copyFile(new URL("LICENSE", manrope), new URL("OFL-manrope.txt", destination))
-console.log("Manrope e licença sincronizadas.")
+const copyFamily = async (name) => {
+  const root = new URL(`../node_modules/@fontsource-variable/${name}/`, import.meta.url)
+  await copyFile(
+    new URL(`files/${name}-latin-wght-normal.woff2`, root),
+    new URL(`${name}-latin.woff2`, destination),
+  )
+  await copyFile(new URL("LICENSE", root), new URL(`OFL-${name}.txt`, destination))
+}
+await copyFamily("manrope")
+await copyFamily("inter")
+console.log("Manrope e Inter (com licenças) sincronizadas.")

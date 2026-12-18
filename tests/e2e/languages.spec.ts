@@ -2,7 +2,7 @@ import { test, expect, type Locator, type Page } from "@playwright/test"
 import { projects } from "../../src/features/home/data/projects"
 import { trainings } from "../../src/features/home/data/trainings"
 import { certifications, stats } from "../../src/features/home/data/profile"
-import { heroTopics, reels } from "../../src/features/home/data/hero"
+import { heroSlides, heroTopics } from "../../src/features/home/data/hero"
 import { translations } from "../../src/features/home/data/translations"
 
 /** Mouse users get either the native pointer or the flame cursor that replaces it. */
@@ -28,7 +28,7 @@ test("conteúdo dos treinamentos tem tradução nos três idiomas adicionais", (
     ...trainings.flatMap((t) => [t.alt, t.title, t.subtitle]),
     ...certifications.filter((c) => c !== "Black Hawk - 97"),
     ...stats.map((s) => s.label),
-    ...reels.map((r) => r.caption),
+    ...heroSlides.flatMap((slide) => [slide.alt, slide.label]),
     ...heroTopics.filter((topic) => topic.length > 6),
   ]
   for (const text of copy) {

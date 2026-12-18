@@ -1,21 +1,49 @@
 /*
- * Header: a floating bar with a sliding active marker, a services disclosure on desktop
- * and a numbered full-screen sheet on small screens.
+ * Header: transparent over the hero, graphite once the page scrolls. Sliding active marker,
+ * a services disclosure on desktop and a numbered full-screen sheet on small screens.
  */
 .site-header {
-  --bar-h: 72px;
-  --bar-gap: 12px;
+  --bar-h: 76px;
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  pointer-events: none;
-}
-.site-header > * {
-  pointer-events: auto;
 }
 .site-header[data-scrolled="true"] {
-  --bar-h: 60px;
-  --bar-gap: 8px;
+  --bar-h: 64px;
+}
+/* Legibility gradient while transparent. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 140%;
+  background: linear-gradient(180deg, rgb(8 9 10 / 0.7), transparent);
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+/* Solid graphite bar. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-line);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.site-header[data-scrolled="true"]::before,
+.site-header[data-menu-open="true"]::before {
+  opacity: 0;
+}
+.site-header[data-scrolled="true"]::after,
+.site-header[data-menu-open="true"]::after {
+  opacity: 1;
+}
+.site-header[data-menu-open="true"]::after {
+  background: var(--c-bg);
+  border-bottom-color: transparent;
 }
 
 .site-bar {
@@ -24,47 +52,25 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  width: min(calc(100% - 24px), 1152px);
+  width: min(100%, var(--content));
   min-height: var(--bar-h);
-  margin: calc(var(--bar-gap) + env(safe-area-inset-top)) auto 0;
-  padding: 0 clamp(12px, 2vw, 18px) 0 clamp(14px, 2.4vw, 22px);
-  border: 1px solid #ffffff1f;
-  border-radius: 20px;
-  background: #0b0b0b66;
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  backdrop-filter: blur(14px) saturate(1.3);
-  box-shadow: 0 1px 0 #ffffff12 inset;
-  transition:
-    min-height 260ms cubic-bezier(0.16, 1, 0.3, 1),
-    margin 260ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 260ms ease,
-    border-color 260ms ease,
-    box-shadow 260ms ease;
-}
-.site-header[data-scrolled="true"] .site-bar {
-  background: #0b0b0bdb;
-  border-color: #ffffff29;
-  box-shadow:
-    0 10px 30px #0008,
-    0 1px 0 #ffffff14 inset;
-}
-.site-header[data-menu-open="true"] .site-bar {
-  background: #0b0b0b;
-  border-color: transparent;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) var(--gutter) 0;
+  transition: min-height 240ms var(--ease-out);
 }
 
 /* Logo: the extinguisher flame answers the pointer; the artwork itself never changes. */
 .site-logo {
   display: flex;
+  transition:
+    opacity 240ms ease,
+    visibility 0s;
   align-items: center;
   flex-shrink: 0;
   min-height: 44px;
 }
 .site-logo-image {
-  width: 184px;
+  width: 190px;
   height: auto;
   max-width: none;
   transition:
@@ -150,29 +156,9 @@
   margin-left: auto;
 }
 .site-cta {
-  position: relative;
   display: none;
-  align-items: center;
-  gap: 9px;
   min-height: 44px;
   padding: 0 18px 0 20px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #d4141c, #b01018);
-  box-shadow:
-    0 1px 0 #ffffff40 inset,
-    0 8px 22px -10px #e11d2a;
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: var(--fw-semibold);
-  white-space: nowrap;
-  transition:
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 200ms ease,
-    filter 200ms ease;
-}
-.site-cta svg {
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Burger: three bars that become an X. */
@@ -289,12 +275,10 @@
   z-index: 5;
   width: min(640px, calc(100vw - 48px));
   padding: 14px;
-  border: 1px solid #ffffff24;
-  border-radius: 20px;
-  background: #101010f2;
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 28px 60px -18px #000c;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 18px;
+  background: var(--c-surface);
+  box-shadow: 0 18px 40px -16px #000c;
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, -8px) scale(0.98);
@@ -444,6 +428,7 @@
   border-top: 1px solid #ffffff1f;
 }
 .site-sheet-link {
+  font-family: var(--font-manrope);
   display: flex;
   align-items: baseline;
   gap: 16px;
@@ -501,7 +486,7 @@
   gap: 10px;
   min-height: 56px;
   border-radius: 14px;
-  background: linear-gradient(180deg, #d4141c, #b01018);
+  background: var(--c-red);
   color: #fff;
   font-size: 1.0625rem;
   font-weight: var(--fw-semibold);
@@ -549,6 +534,10 @@
 }
 
 @media (min-width: 1024px) {
+  .site-header[data-scrolled="false"] .site-logo {
+    opacity: 0;
+    visibility: hidden;
+  }
   .site-nav {
     display: block;
   }
@@ -585,19 +574,6 @@
     transform: translateY(-1px);
     filter: drop-shadow(0 0 10px #ff7a0066);
   }
-  .site-cta:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.06);
-    box-shadow:
-      0 1px 0 #ffffff59 inset,
-      0 14px 28px -10px #e11d2a;
-  }
-  .site-cta:hover svg {
-    transform: translateX(4px);
-  }
-  .site-cta:active {
-    transform: translateY(0) scale(0.97);
-  }
   .site-menu-button:hover {
     background: #ffffff1f;
   }
@@ -612,9 +588,6 @@
   .site-sheet-cta:hover {
     filter: brightness(1.06);
   }
-}
-.site-cta:active {
-  transform: translateY(0) scale(0.97);
 }
 .services-item:focus-visible,
 .services-all:focus-visible {
@@ -667,16 +640,5 @@
   }
   .site-actions {
     gap: 6px;
-  }
-}
-
-/* Users who ask for less transparency get solid surfaces. */
-@media (prefers-reduced-transparency: reduce) {
-  .site-bar,
-  .services-panel,
-  .scroll-rail-top {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: #0b0b0b;
   }
 }

@@ -48,7 +48,7 @@ export function Footer() {
               </p>
             </div>
             <a
-              className="ft-button"
+              className="btn btn-primary btn-lg ft-button"
               href={whatsappTrainingUrl}
               target="_blank"
               rel="noopener noreferrer"
