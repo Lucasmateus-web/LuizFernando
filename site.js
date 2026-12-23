@@ -119,8 +119,10 @@ if(!calmo){
 
  const fmt=n=>Math.round(n).toLocaleString('pt-BR')+'+';
  $$('[data-num]').forEach((d,i)=>{const o={n:0},v=+d.dataset.num;
-  gsap.from(d,{rotationX:-85,ease:'none',scrollTrigger:{trigger:'.numeros',start:'top 95%',end:'top 50%',scrub:.5}});
-  gsap.to(o,{n:v,duration:1.5,delay:i*.12,ease:'power2.out',onUpdate:()=>d.textContent=fmt(o.n),scrollTrigger:{trigger:'.numeros',start:'top 82%',end:'bottom top',once:true}});});
+  /* no celular o número sobe inteiro, sem deitar */
+  if(estreito)gsap.from(d,{y:36,opacity:0,duration:.6,ease:SAIDA,scrollTrigger:{trigger:d.parentNode,start:'top 94%',once:true}});
+  else gsap.from(d,{rotationX:-85,ease:'none',scrollTrigger:{trigger:'.numeros',start:'top 95%',end:'top 50%',scrub:.5}});
+  gsap.to(o,{n:v,duration:estreito?1.1:1.5,delay:estreito?0:i*.12,ease:'power2.out',onUpdate:()=>d.textContent=fmt(o.n),scrollTrigger:{trigger:estreito?d.parentNode:'.numeros',start:estreito?'top 94%':'top 82%',end:'bottom top',once:true}});});
 
  const cs=$$('.cartao');
  cs.forEach((c,i)=>{

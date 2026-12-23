@@ -256,11 +256,11 @@ function quadro(t,rol=scrollY,forca1){
  mouseLuz.position.set(rato.sx*W/2,rato.sy*H/2,3.4);
  const p=C.hero,dH=preso('hero',rol),veH=dH<H*1.05;
  /* logo */
- const solta=seg(p,.02,.34),topoL=baixo?62:cel?76:90,livre=max(60,area.txt-topoL-(cel?14:8)),esc=cel?min(W*.88/max(...LARG),mundo(livre)/2.45):min(W*.84/(LARG[0]+LARG[1]),H*.3,baixo?mundo(livre)/1.75:9),cy=cel?mundoY(topoL+livre*(livre>330?.44:.52)):baixo?mundoY(topoL+livre*.62):H*.13;
+ const solta=seg(p,.02,.34),topoL=baixo?62:cel?76:90,livre=max(60,area.txt-topoL-(cel?14:8)),esc=cel?min(W*.91/(LARG[0]+LARG[1]),mundo(livre)/1.75):min(W*.84/(LARG[0]+LARG[1]),H*.3,baixo?mundo(livre)/1.75:9),cy=cel?mundoY(topoL+livre*.5):baixo?mundoY(topoL+livre*.62):H*.13;
  marca.visible=veH&&solta<1&&intro>0;
  if(ext){let sx=0,sy=0;
- for(const l of letras){const a=cel?(l.lin?-LARG[1]/2:-LARG[0]/2):-(LARG[0]+LARG[1])/2+(l.lin?LARG[0]:0);
-  const x=(a+l.x)*esc,y=cy+(cel?(l.lin?-.62:.62)*esc:0),k=1-(1-min(1,max(0,intro*1.9-l.i*.09)))**4;
+ for(const l of letras){const a=-(LARG[0]+LARG[1])/2+(l.lin?LARG[0]:0);
+  const x=(a+l.x)*esc,y=cy,k=1-(1-min(1,max(0,intro*1.9-l.i*.09)))**4;
   if(l.c==='I'){sx=x;sy=y;l.k=k}
   l.e.position.set(x*(1+solta*1.5)+l.r[0]*solta*3,y+dH-(1-k)*H*.95+l.r[1]*solta*6+sin(t*.9+l.i*.7)*.02,solta*solta*11+(1-k)*3);
   l.e.rotation.set(l.r[0]*solta*5+(1-k)*2-rato.sy*.1,l.r[1]*solta*6+rato.sx*.22+sin(t*.5+l.i*.4)*.05,l.r[2]*solta*3);l.e.scale.setScalar(esc)}
