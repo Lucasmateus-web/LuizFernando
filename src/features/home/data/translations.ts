@@ -606,119 +606,115 @@ const projectCopy = [
 const trainingCopy = [
   [
     [
-      "NR-20 training with LPG, controlled fire and flammable liquids",
+      "NR-20 training with controlled fire in an open container and the team watching from a safe distance",
       "NR-20 — Flammable Liquid Safety",
       "LPG and controlled-fire practice to identify hazards, keep a safe distance and respond with preparation.",
     ],
     [
-      "Capacitación NR-20 con GLP, fuego controlado y líquidos inflamables",
+      "Capacitación NR-20 con fuego controlado en un recipiente abierto y el equipo observando a distancia segura",
       "NR-20 — Seguridad con líquidos inflamables",
       "Práctica con GLP y fuego controlado para reconocer riesgos, mantener distancia segura y actuar con preparación.",
     ],
     [
-      "使用液化石油气、受控火源与易燃液体进行NR-20培训",
+      "团队在安全距离外观看开放容器内受控火焰的NR-20培训",
       "NR-20 — 易燃液体安全",
       "通过液化石油气和受控火源实操，识别风险、保持安全距离并有准备地行动。",
     ],
   ],
   [
     [
-      "NR-23 training with a brigade member operating a fire hose",
+      "Uniformed brigade members in formation during NR-23 training",
       "NR-23 — Fire & Emergency Brigade",
       "Positioning, hose handling and communication practice for an organized, safe brigade response.",
     ],
     [
-      "Capacitación NR-23 con brigadista operando una manguera",
+      "Brigadistas uniformados en formación durante la capacitación NR-23",
       "NR-23 — Brigada de Incendios y Emergencias",
       "Práctica de posicionamiento, mangueras y comunicación para responder con orden y seguridad.",
     ],
     [
-      "消防队员操作水带的NR-23培训",
+      "NR-23培训中列队的制服消防队员",
       "NR-23 — 消防与应急队伍",
       "练习站位、水带操作与沟通，使消防队伍有序、安全地响应。",
     ],
   ],
   [
     [
-      "NR-33 training with a worker inside confined-space piping",
+      "NR-33 training with a team setting up the rescue tripod for a confined space",
       "NR-33 — Confined Space Workers & Supervisors",
       "Environment assessment, controlled access and monitoring before any entry.",
     ],
     [
-      "Capacitación NR-33 con trabajador en tubería de espacio confinado",
+      "Capacitación NR-33 con el equipo montando el trípode de rescate para espacio confinado",
       "NR-33 — Trabajadores y supervisores en espacios confinados",
       "Evaluación del entorno, acceso controlado y monitoreo antes de cualquier entrada.",
     ],
     [
-      "工作人员在有限空间管道内进行NR-33培训",
+      "团队为有限空间架设救援三脚架的NR-33培训",
       "NR-33 — 有限空间工作人员与主管",
       "进入前识别环境、控制出入并关注监测结果。",
     ],
   ],
   [
     [
-      "NR-35 training with a professional suspended by ropes at height",
+      "NR-35 training with participants climbing the work-at-height training tower",
       "NR-35 — Work at Height & Supervision",
       "Rope movement, body control and correct use of anchor points during operations.",
     ],
     [
-      "Capacitación NR-35 con profesional suspendido por cuerdas",
+      "Capacitación NR-35 con participantes subiendo a la torre de entrenamiento en altura",
       "NR-35 — Trabajo y supervisión en altura",
       "Movimiento por cuerdas, control corporal y uso correcto de puntos de anclaje durante la actividad.",
     ],
     [
-      "专业人员使用绳索悬挂进行NR-35高处作业培训",
+      "学员攀登高处作业训练塔的NR-35培训",
       "NR-35 — 高处作业人员与主管",
       "练习绳索移动、身体控制及作业中锚点的正确使用。",
     ],
   ],
   [
     [
-      "Prehospital care training with a resuscitation manikin and first-aid supplies",
+      "APH training with an instructor bandaging a student's arm",
       "APH — Prehospital Care",
       "Hands-on CPR and initial care practice with a manikin and first-aid supplies.",
     ],
     [
-      "Capacitación prehospitalaria con maniquí de reanimación y material de primeros auxilios",
+      "Capacitación APH con instructor vendando el brazo de un alumno",
       "APH — Atención Prehospitalaria",
       "Práctica de reanimación y atención inicial con maniquí y material de primeros auxilios.",
     ],
-    [
-      "使用复苏模型和急救用品进行院前急救培训",
-      "APH — 院前急救",
-      "使用模型和急救用品练习心肺复苏与初步救护。",
-    ],
+    ["APH培训中教员为学员手臂包扎", "APH — 院前急救", "使用模型和急救用品练习心肺复苏与初步救护。"],
   ],
   [
     [
-      "Uniformed civilian firefighter in a professional stance",
+      "Two uniformed civil firefighters in front of the Bombeiro Civil banner",
       "BC — Civilian Firefighter",
       "Training in discipline, professional conduct and readiness for prevention and emergency response.",
     ],
     [
-      "Bombero civil uniformado con postura profesional",
+      "Dos bomberos civiles uniformados frente al banner Bombeiro Civil",
       "BC — Bombero Civil",
       "Formación con disciplina, conducta profesional y preparación para la prevención y las emergencias.",
     ],
     [
-      "身着制服、姿态专业的专职消防员",
+      "两名身着制服的民间消防员站在“Bombeiro Civil”横幅前",
       "BC — 专职消防员",
       "培养纪律与职业素养，为日常预防和应急处置做好准备。",
     ],
   ],
   [
     [
-      "Operational technical rescue training with a casualty on a stretcher",
+      "Rescuer with self-contained breathing apparatus during technical rescue training with a stretcher",
       "RTO — Operational Technical Rescue",
       "Technical casualty extraction in restricted areas, with a team trained to act methodically and safely.",
     ],
     [
-      "Capacitación de rescate técnico operativo con víctima en camilla",
+      "Rescatista con equipo de respiración autónoma en capacitación de rescate técnico con camilla",
       "RTO — Rescate Técnico Operativo",
       "Extracción técnica de víctimas en áreas restringidas con un equipo preparado para actuar con método y seguridad.",
     ],
     [
-      "使用担架转移伤员的技术救援培训",
+      "佩戴自给式呼吸器的救援人员在担架技术救援培训中",
       "RTO — 行动技术救援",
       "在受限区域中技术性转移伤员，确保团队有序、安全地行动。",
     ],

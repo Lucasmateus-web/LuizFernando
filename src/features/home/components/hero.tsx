@@ -57,6 +57,7 @@ export function Hero() {
                   alt={index === active ? t(slide.alt) : ""}
                   fill
                   sizes="100vw"
+                  quality={85}
                   priority={index === 0}
                   fetchPriority={index === 0 ? "high" : "auto"}
                   className="hero-photo"

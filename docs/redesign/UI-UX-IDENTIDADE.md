@@ -19,6 +19,9 @@
 ## Cards de treinamento
 Substituem a narrativa fixa com rolagem: 8 cards com foto real, categoria, nome, descrição e "Conhecer detalhes" (WhatsApp com o nome do treinamento). Hover: zoom sutil na foto, elevação de 4 px, seta se move. Sem carrosséis.
 
+## Seleção das fotos (qualidade)
+Todas as fotos do ZIP foram medidas (resolução e nitidez) e comparadas por pasta. Hero: a mais nítida e bem enquadrada na horizontal de cada especialidade, recodificada a partir do original em WebP q92 e servida em qualidade 85. Cards: as fotos verticais de 1200×1600 do ZIP (muito melhores que as de 666×1000 usadas antes), cortadas em 1:1 com `object-position` por foto, em `public/treinamentos/cards/`.
+
 ## Limitações
 - O material tem poucas fotos horizontais boas e resolução máxima de 1600 px; em telas de 1920 px as de 1280 px são ampliadas.
 - Nenhum número, certificação, depoimento ou cliente foi inventado.
