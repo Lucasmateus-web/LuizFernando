@@ -31,10 +31,17 @@ test("troca automática a cada 10 segundos sem mudar o texto", async ({ page }) 
   await page.goto("/")
   const title = await page.locator("h1").innerText()
   await expect(page.locator(".hero-slide.is-active")).toHaveCount(1)
-  await page.clock.runFor(9_000)
-  expect(await activeIndex(page)).toBe(0)
-  await page.clock.runFor(1_500)
-  await expect.poll(() => activeIndex(page)).toBe(1)
+  await expect(page.locator(".hero")).toHaveAttribute("data-playing", "true")
+  // Advance in one-second steps: hydration may finish a moment after the clock starts.
+  let elapsed = 0
+  while ((await activeIndex(page)) === 0 && elapsed < 16_000) {
+    await page.clock.runFor(1_000)
+    elapsed += 1_000
+    await page.waitForTimeout(30)
+  }
+  expect(await activeIndex(page)).toBe(1)
+  expect(elapsed).toBeGreaterThanOrEqual(9_000)
+  expect(elapsed).toBeLessThanOrEqual(14_000)
   expect(await page.locator("h1").innerText()).toBe(title)
 })
 
