@@ -113,7 +113,8 @@ if(!calmo){
   .to('.hero-texto',{y:-90,opacity:0,ease:'none'},0).to('.dica',{opacity:0,ease:'none'},0);
  C.aoMudar(0);
 
- $$('[data-sobe]').forEach(t=>gsap.from(t,{rotationX:-65,y:50,opacity:0,transformPerspective:800,transformOrigin:'50% 100%',ease:'none',scrollTrigger:{trigger:t,start:'top 98%',end:'top 66%',scrub:.5}}));
+ const estreito=matchMedia('(max-width:820px)').matches;
+ $$('[data-sobe]').forEach(t=>gsap.from(t,{rotationX:estreito?-40:-65,y:estreito?0:50,opacity:0,transformPerspective:800,transformOrigin:'50% 100%',ease:'none',scrollTrigger:{trigger:t,start:'top 98%',end:'top 66%',scrub:.5}}));
  gsap.from('.certs li',{x:50,opacity:0,stagger:.08,ease:SAIDA,duration:.6,scrollTrigger:{trigger:'.certs',start:'top 88%',end:'top 40%',toggleActions:'play none none none'}});
 
  const fmt=n=>Math.round(n).toLocaleString('pt-BR')+'+';
@@ -124,7 +125,7 @@ if(!calmo){
  const cs=$$('.cartao');
  cs.forEach((c,i)=>{
   gsap.from($('.quadro',c),{clipPath:'inset(0% 0% 0% 60%)',ease:'none',scrollTrigger:{trigger:c,start:'top 95%',end:'top 35%',scrub:.5}});
-  if(cs[i+1])gsap.fromTo(c,{scale:1,rotationX:0,filter:'brightness(1)'},{scale:.9,rotationX:-9,filter:'brightness(.4)',ease:'none',scrollTrigger:{trigger:cs[i+1],start:'top 90%',end:'top 96px',scrub:true}});
+  if(cs[i+1]&&getComputedStyle(c).position==='sticky')gsap.fromTo(c,{scale:1,rotationX:0,filter:'brightness(1)'},{scale:.9,rotationX:-9,filter:'brightness(.4)',ease:'none',scrollTrigger:{trigger:cs[i+1],start:'top 90%',end:'top 96px',scrub:true}});
  });
 
  // carrossel infinito: os logos correm em linha, aceleram com a rolagem e podem ser arrastados

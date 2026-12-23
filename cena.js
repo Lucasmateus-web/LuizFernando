@@ -233,13 +233,16 @@ const filaLogo=[montaLuz,montaLogo,montaExtintor,compila];
 const filaResto=[...C.modelos.map((_,i)=>()=>montaPainel(i)),()=>{casq=comFoto([C.fotoSobre],'capacete',1);casq.visible=false;cena.add(casq)},()=>{extF=faz('extintor');extF.visible=false;cena.add(extF)},compila];
 
 /* ---------- medidas ---------- */
-let nitidez=1,W=8,H=6,cel=false,sec={};
+let nitidez=1,W=8,H=6,cel=false,baixo=false,sec={},area={pal:800,txt:600,tit:130,passo:460};
 const topoDe=e=>{let y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
-const mede=()=>{vw=tela.clientWidth;vh=tela.clientHeight;if(!vw)return;cel=vw<=820;const d=min(devicePixelRatio||1,cel?1.5:1.75)*nitidez;R.setPixelRatio(d);R.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix();
+const mede=()=>{vw=tela.clientWidth;vh=tela.clientHeight;if(!vw)return;cel=vw<=820&&vh>vw;baixo=!cel&&vh<=600;const d=min(devicePixelRatio||1,cel?1.5:1.75)*nitidez;R.setPixelRatio(d);R.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix();
  H=2*10*Math.tan(17.5*PI/180);W=H*cam.aspect;fogo.material.uniforms.asp.value=cam.aspect;uB.area.value.set(W,H);uB.px.value=uP.px.value=d*vh/800;if(FOGO){FOGO.tam(cam.aspect);const a=Math.round(min(vh*d,(cel?600:560)*max(.7,nitidez)));FOGO.tela(Math.round(a*cam.aspect),a)}blocos()};
-const blocos=()=>{for(const [k,s] of [['hero','.hero'],['trein','.trein'],['sobre','#ancora-sobre'],['contato','#ancora-contato']]){const e=$(s);sec[k]={y:topoDe(e),x:e.getBoundingClientRect().left,h:e.offsetHeight,w:e.offsetWidth}}};
+const blocos=()=>{for(const [k,s] of [['hero','.hero'],['trein','.trein'],['sobre','#ancora-sobre'],['contato','#ancora-contato']]){const e=$(s);sec[k]={y:topoDe(e),x:e.getBoundingClientRect().left,h:e.offsetHeight,w:e.offsetWidth}}
+ /* espaço livre na tela, medido no próprio texto: a cena 3D se encaixa nele */
+ const ti=$('.trein-titulo');area={pal:$('.hero .palco').offsetHeight,txt:$('.hero-texto').offsetTop,tit:ti.offsetTop+ti.offsetHeight,passo:$('.passo').offsetTop}};
+const mundoY=px=>(.5-px/vh)*H,mundo=px=>px/vh*H;
 new ResizeObserver(mede).observe(tela);new ResizeObserver(blocos).observe(document.body);
-const preso=(k,y)=>{const s=sec[k],tl=max(0,s.y-y)+min(0,s.y+s.h-innerHeight-y);return -tl/vh*H};
+const preso=(k,y)=>{const s=sec[k],tl=max(0,s.y-y)+min(0,s.y+s.h-area.pal-y);return -tl/vh*H};
 
 const rato={x:0,y:0,sx:0,sy:0};
 addEventListener('pointermove',e=>{rato.x=e.clientX/innerWidth*2-1;rato.y=1-e.clientY/innerHeight*2},{passive:true});
@@ -253,7 +256,7 @@ function quadro(t,rol=scrollY,forca1){
  mouseLuz.position.set(rato.sx*W/2,rato.sy*H/2,3.4);
  const p=C.hero,dH=preso('hero',rol),veH=dH<H*1.05;
  /* logo */
- const solta=seg(p,.02,.34),esc=cel?W*.88/max(...LARG):min(W*.84/(LARG[0]+LARG[1]),H*.3),cy=cel?H*.2:H*.13;
+ const solta=seg(p,.02,.34),topoL=baixo?62:cel?76:90,livre=max(60,area.txt-topoL-(cel?14:8)),esc=cel?min(W*.88/max(...LARG),mundo(livre)/2.45):min(W*.84/(LARG[0]+LARG[1]),H*.3,baixo?mundo(livre)/1.75:9),cy=cel?mundoY(topoL+livre*(livre>330?.44:.52)):baixo?mundoY(topoL+livre*.62):H*.13;
  marca.visible=veH&&solta<1&&intro>0;
  if(ext){let sx=0,sy=0;
  for(const l of letras){const a=cel?(l.lin?-LARG[1]/2:-LARG[0]/2):-(LARG[0]+LARG[1])/2+(l.lin?LARG[0]:0);
@@ -282,13 +285,14 @@ function quadro(t,rol=scrollY,forca1){
  /* roda de equipamentos */
  const dT=preso('trein',rol),veT=abs(dT)<H*1.1&&!C.calmo,g=C.trein*8-.5,i0=Math.floor(g),idx=max(0,min(7,i0+seg(g-i0,.24,.76)));
  roda.forEach((o,i)=>{const q=i-idx;if(abs(dT)<H*2.2&&abs(q)<1.6&&!C.calmo)o.userData.prepara();o.visible=veT&&abs(q)<1.3;if(!o.visible)return;const a=q*PI/4,r=cel?3.4:5.6;
-  const s=(cel?min(W*.38,H*.215):min(H*.33,W*.22))*(cel?1:1.08)*(1-.45*min(1,abs(q)));
-  o.position.set((cel?W*.1:min(W*.235,W*330/vw))+(cel?sin(a)*r:0),(cel?H*.13:0)+(cel?0:-sin(a)*r)+dT,(cos(a)-1)*r);o.scale.setScalar(s);
+  const u0=o.userData,altura=area.passo-area.tit-26,s=(cel?min(W*.64/u0.w,mundo(altura)/(u0.h*1.04)):baixo?min(H*.4,W*.36/u0.w,mundo(area.pal-92)/(u0.h*1.08)):min(H*.33,W*.22)*1.08)*(1-.45*min(1,abs(q)));
+  if(cel&&abs(q)>.97){o.visible=false;return}
+  o.position.set((cel?W*.115:min(W*.235,W*330/vw))+(cel?sin(a)*r:0),(cel?mundoY(area.tit+10+altura/2):baixo?mundoY(76+(area.pal-92)/2):0)+(cel?0:-sin(a)*r)+dT,(cos(a)-1)*r);o.scale.setScalar(s);
   o.rotation.set((cel?0:a*1.05)-rato.sy*.14+sin(t*.7+i)*.02,-.2+q*(cel?1.5:.5)+sin(t*.5+i)*.07+rato.sx*.26,sin(t*.6+i)*.012);
   o.userData.placa.rotation.y=o.userData.gira(dt);
   const e=o.userData.eq,u=e.userData;e.position.y=-o.userData.h*.36+sin(t*1.2+i)*.03;u.pose.rotation.set(u.p0[0],u.p0[1]+sin(t*.55+i)*.55+q*2,u.p0[2])});
  /* objetos presos ao texto */
- const prende=(o,k,ex,giro)=>{if(!o)return;const s=sec[k],py=s.y-rol;o.visible=!C.calmo&&py<vh*1.1&&py+s.h>-vh*.1;if(!o.visible)return;const c=1-(py+s.h/2)/vh*1;
+ const prende=(o,k,ex,giro)=>{if(!o)return;const s=k==='sobre'?{...sec[k],h:sec[k].h-70}:sec[k],py=s.y-rol;o.visible=!C.calmo&&py<vh*1.1&&py+s.h>-vh*.1;if(!o.visible)return;const c=1-(py+s.h/2)/vh*1;
   o.position.set(((s.x+s.w/2)/vw-.5)*W,(.5-(py+s.h/2)/vh)*H,0);o.scale.setScalar(min(s.w/vw*W,s.h/vh*H)*ex);
   if(o.userData.placa){o.userData.prepara();o.rotation.set((c-.5)*-.35-rato.sy*.12,.22+(c-.5)*.7+rato.sx*.25,0);const e=o.userData.eq,u=e.userData;u.pose.rotation.set(u.p0[0],u.p0[1]+sin(t*.55)*.4+(c-.5)*1.6,u.p0[2])}
   else{const u=o.userData;u.pose.rotation.set(u.p0[0]-rato.sy*.2,giro+(c-.5)*2.6+rato.sx*.35,u.p0[2]+sin(t*.8)*.03)}};
