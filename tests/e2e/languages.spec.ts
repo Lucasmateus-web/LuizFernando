@@ -1,9 +1,18 @@
-import { test, expect } from "@playwright/test"
+import { test, expect, type Locator, type Page } from "@playwright/test"
 import { projects } from "../../src/features/home/data/projects"
 import { trainings } from "../../src/features/home/data/trainings"
 import { certifications, stats } from "../../src/features/home/data/profile"
-import { roles } from "../../src/features/home/data/hero"
+import { heroSlides, heroTopics } from "../../src/features/home/data/hero"
 import { translations } from "../../src/features/home/data/translations"
+
+/** Mouse users get either the native pointer or the flame cursor that replaces it. */
+const expectPointerFeedback = async (page: Page, target: Locator) => {
+  const cursor = await target.evaluate((el) => getComputedStyle(el).cursor)
+  if (cursor === "pointer") return
+  expect(cursor).toBe("none")
+  await expect(page.locator("html")).toHaveClass(/custom-cursor-active/)
+  await expect(page.locator(".custom-cursor")).toHaveClass(/is-visible/)
+}
 
 test("conteúdo dos treinamentos tem tradução nos três idiomas adicionais", () => {
   const copy = [
@@ -19,7 +28,8 @@ test("conteúdo dos treinamentos tem tradução nos três idiomas adicionais", (
     ...trainings.flatMap((t) => [t.alt, t.title, t.subtitle]),
     ...certifications.filter((c) => c !== "Black Hawk - 97"),
     ...stats.map((s) => s.label),
-    ...roles,
+    ...heroSlides.flatMap((slide) => [slide.alt, slide.label]),
+    ...heroTopics.filter((topic) => topic.length > 6),
   ]
   for (const text of copy) {
     expect(translations[text], text).toHaveLength(3)
@@ -50,10 +60,10 @@ for (const locale of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       )
-      const header = await page.locator(".glass-header-shell").evaluate((el) => {
+      const header = await page.locator(".site-bar").evaluate((el) => {
         const controls = Array.from(
           el.querySelectorAll(
-            ":scope > a, :scope > nav, .language-switcher, .header-actions > button",
+            ":scope > a, :scope > nav, .language-switcher, .site-cta, .site-menu-button",
           ),
         ).filter((child) => getComputedStyle(child).display !== "none")
         return controls
@@ -68,7 +78,7 @@ for (const locale of [
       const card = page.locator(".project-card").first()
       await card.scrollIntoViewIfNeeded()
       await expect(card).toHaveCSS("opacity", "1")
-      await expect(card).toHaveCSS("cursor", "pointer")
+      await expectPointerFeedback(page, card)
       const captionFits = await card.evaluate((el) => {
         const caption = el.querySelector(".project-copy")!
         return (
@@ -173,8 +183,7 @@ test("seletor de idioma: teclado, fechamento e encaixe do menu", async ({ page }
     expect(rect!.x).toBeGreaterThanOrEqual(0)
     expect(rect!.x + rect!.width).toBeLessThanOrEqual(size.width)
     expect(rect!.y + rect!.height).toBeLessThanOrEqual(size.height)
-    await expect(trigger).toHaveCSS("cursor", "pointer")
-    await expect(trigger.locator("svg").first()).toHaveCSS("cursor", "pointer")
+    await expectPointerFeedback(page, trigger)
     await page.screenshot({ path: testInfo.outputPath(`language-menu-${size.width}.png`) })
     // The popup can cover the hero heading on narrow screens; use the page margin.
     await page.mouse.click(4, Math.min(size.height - 10, 200))

@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { navigationLinks } from "@/shared/config/navigation"
 import { useOverlayEffects } from "@/shared/hooks/use-overlay-effects"
 
@@ -8,11 +8,16 @@ export function useSiteNavigation() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeHref, setActiveHref] = useState("#")
+  const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const syncHeaderState = () => {
       const scrollY = window.scrollY
       setIsScrolled(scrollY > 24)
+
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight
+      const progress = scrollable > 0 ? Math.min(scrollY / scrollable, 1) : 0
+      headerRef.current?.style.setProperty("--read-progress", progress.toFixed(4))
 
       let currentHref = "#"
 
@@ -52,5 +57,12 @@ export function useSiteNavigation() {
   const closeMenu = useCallback(() => setIsMobileMenuOpen(false), [])
   useOverlayEffects(isMobileMenuOpen, closeMenu)
 
-  return { isScrolled, isMobileMenuOpen, setIsMobileMenuOpen, activeHref, setActiveHref }
+  return {
+    headerRef,
+    isScrolled,
+    isMobileMenuOpen,
+    setIsMobileMenuOpen,
+    activeHref,
+    setActiveHref,
+  }
 }

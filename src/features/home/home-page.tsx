@@ -1,7 +1,9 @@
 import { Header } from "./components/header"
 import { Hero } from "./components/hero"
 import { WelcomeScreen } from "./components/welcome-screen"
-import { InfiniteCarousel } from "./components/infinite-carousel"
+import { TrainingCards } from "./components/training-cards"
+import { ScrollRail } from "./components/scroll-rail"
+import { ParallaxEffects } from "./components/parallax-effects"
 import { About } from "./components/about"
 import { Projects } from "./components/projects"
 import { Partners } from "./components/partners"
@@ -13,18 +15,22 @@ import { CustomCursor } from "./components/custom-cursor"
 export function HomePage() {
   return (
     <LanguageProvider>
-      <main className="min-h-screen bg-background">
-        <ScrollEffects />
-        <CustomCursor />
-        <WelcomeScreen />
-        <Header />
-        <Hero />
-        <InfiniteCarousel />
-        <About />
-        <Projects />
-        <Partners />
+      <div className="site-reveal">
+        <main className="site-content min-h-screen bg-background">
+          <ScrollEffects />
+          <ParallaxEffects />
+          <CustomCursor />
+          <ScrollRail />
+          <WelcomeScreen />
+          <Header />
+          <Hero />
+          <TrainingCards />
+          <About />
+          <Projects />
+          <Partners />
+        </main>
         <Footer />
-      </main>
+      </div>
     </LanguageProvider>
   )
 }

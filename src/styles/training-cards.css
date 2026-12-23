@@ -1,0 +1,184 @@
+/* Services story: pinned photo + native-scrolling list (≥1024px); stacked photo cards below. */
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #f7a355;
+  font-size: 0.8125rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+}
+.section-kicker::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #c1121f;
+}
+.section-title {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.section-lead {
+  max-width: 56ch;
+  margin-top: 16px;
+  color: #a8a8a8;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.tcards {
+  padding: var(--section-y) var(--gutter);
+  background: var(--c-bg);
+}
+.tcards-head,
+.tcards-grid {
+  width: min(100%, var(--content));
+  margin-inline: auto;
+}
+.tcards-head {
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.tcards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+.tcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-card);
+  background: var(--c-surface);
+  scroll-margin-top: 96px;
+  transition:
+    transform 260ms var(--ease-out),
+    border-color 260ms ease;
+}
+.tcard-photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--c-surface-2);
+}
+.tcard-image {
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out);
+}
+.tcard-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgb(11 13 15 / 0.82);
+  font-size: 0.75rem;
+  padding: 4px 9px;
+}
+.tcard-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+.tcard-category {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-orange);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+}
+.tcard-body h3 {
+  margin-top: 10px;
+  color: var(--c-text);
+  font-size: 1.1875rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.tcard-text {
+  margin-top: 10px;
+  color: var(--c-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.tcard-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--c-text);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+}
+/* The whole card is the target (one link, bigger touch area). */
+.tcard-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.tcard-link svg {
+  transition: transform 240ms var(--ease-out);
+}
+.tcard:has(.tcard-link:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+.tcard-link:focus-visible {
+  outline: none;
+}
+.tcard:active {
+  border-color: var(--c-orange);
+}
+.tcard:active .tcard-image {
+  transform: scale(1.03);
+}
+
+@media (min-width: 640px) {
+  .tcards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .tcards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tcard:hover {
+    transform: translateY(-4px);
+    border-color: rgb(247 127 0 / 0.55);
+  }
+  .tcard:hover .tcard-image {
+    transform: scale(1.05);
+  }
+  .tcard:hover .tcard-link svg {
+    transform: translate(3px, -3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tcard,
+  .tcard-image,
+  .tcard-link svg {
+    transition: none;
+  }
+  .tcard:hover,
+  .tcard:hover .tcard-image,
+  .tcard:hover .tcard-link svg {
+    transform: none;
+  }
+}

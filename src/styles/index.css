@@ -1,4 +1,13 @@
+@import "./tokens.css";
 @import "./globals.css";
 @import "./fonts.css";
 @import "./responsive.css";
-@import "./liquid-glass.css";
+@import "./project-gallery.css";
+@import "./hero.css";
+@import "./welcome.css";
+@import "./buttons.css";
+@import "./site-header.css";
+@import "./footer.css";
+@import "./scroll-rail.css";
+@import "./training-cards.css";
+@import "./motion.css";
