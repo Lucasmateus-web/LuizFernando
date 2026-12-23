@@ -1,47 +1,34 @@
-# CONS.TREIN — visual original com Liquid Glass
+# CONS.TREIN
 
-O site preserva a identidade original restaurada de `LuizFernando-master.zip`, com responsividade e acabamento Liquid Glass apenas no carrossel de imagens “Treinamentos em Ação”. Os projetos usam cards renovados com superfícies sólidas, e o cabeçalho inclui um seletor de idiomas. Conteúdo, identidade, fotos, vídeos, carrosséis e ordem das seções foram mantidos.
+Site da CONS.TREIN, de Luiz Fernando, bombeiro civil e instrutor de segurança em Recife.
 
-Os ajustes de layout estão em `src/styles/responsive.css`; o vidro do carrossel está em `src/styles/liquid-glass.css`. As fontes originais Outfit e Plus Jakarta Sans são servidas localmente por `src/styles/fonts.css`, com arquivos e licenças em `public/fonts/`.
+É um site estático, em HTML, CSS e JavaScript, sem etapa de build. As bibliotecas (Three.js 0.160 e GSAP 3.12) e a fonte Outfit vêm de CDN.
 
-- Cards do carrossel com reflexos discretos e legendas sobre vidro escuro.
-- Cabeçalho, botões, painéis e modal com os estilos anteriores ao acabamento global.
-- Foco visível, alternativa opaca para redução de transparência/maior contraste e redução das animações CSS conforme a preferência do navegador.
+## Arquivos
 
-- Menu recolhido até 1023 px para evitar sobreposição com o logo.
-- Painel do menu com rolagem em telas baixas e fechamento por Escape.
-- Hero com altura baseada na área visível do navegador móvel.
-- Cards com espaço para seus textos em telas menores.
-- Modais limitados à altura da tela, com rolagem interna.
-- Link “Serviços” direcionado ao carrossel de treinamentos existente.
-- Idiomas PT, EN, ES e chinês simplificado, com seletor no cabeçalho e preferência salva no navegador.
-- Projetos com fotos destacadas e textos em fluxo, em uma, duas ou três colunas conforme a tela.
-- Animações de entrada ao rolar, respeitando movimento reduzido; controles com cursor pointer e áreas de toque de pelo menos 44 px nos principais botões.
+| Arquivo | Conteúdo |
+|---|---|
+| `index.html` | Estrutura e textos fixos |
+| `estilo.css` | Visual e responsividade |
+| `site.js` | Treinamentos, projetos, parceiros, formulário e animações de rolagem |
+| `cena.js` | Cena 3D: logo, extintor, fogo simulado e equipamentos |
+| `fotos/` | Fotos, com uma pasta por treinamento |
+| `logos/` | Logos das empresas do carrossel |
 
-As traduções estão em `src/features/home/data/translations.ts`. A interação e o visual dos projetos estão em `src/styles/interactions.css`, importado pelo layout da aplicação.
+## Rodar no computador
 
-## Executar
+O site precisa de um servidor local. Abrir o `index.html` direto do disco não carrega a cena 3D.
 
 ```sh
-npm install
-npm run build
-npm start
+npx serve .
 ```
 
-Abra `http://localhost:3000`. No PowerShell com restrição de scripts, utilize `npm.cmd`.
+## Mudar o conteúdo
 
-## Testar
+- **Fotos de um treinamento:** salve na pasta dele com o próximo número (`fotos/nr33/16.webp`) e aumente a quantidade em `GALERIA`, no `site.js`.
+- **Empresas do carrossel:** salve o logo em `logos/` e acrescente uma linha em `PARC`, no `site.js`.
+- **WhatsApp do formulário:** `TELEFONE`, no `site.js`.
 
-```sh
-npm test -- --fully-parallel --workers=2
-```
+## Versão anterior
 
-Os testes reutilizam o servidor ativo ou iniciam a compilação de produção. Para outro endereço, defina `SITE_URL`. Execute `npm run check` para validar lint, tipos e arquitetura.
-
-Os testes verificam navegação, responsividade, encaixe dos cards, menu, modal, idiomas, persistência da preferência, toque e movimento reduzido. Capturas e relatórios ficam em `artifacts/`.
-
-Veja [a documentação da versão atual](docs/liquid-glass.md).
-
-## Histórico
-
-O backup dos fontes imediatamente anteriores ao acabamento de vidro está em `docs/antes-liquid-glass.zip`. Os relatórios da modernização ampla e da restauração em `docs/` são históricos. A compilação da modernização ampla está arquivada em `docs/modernizacao-compilada.zip`. O ZIP original em Downloads permanece intacto.
+O site antigo, em Next.js, está na branch `backup/site-anterior`.

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CONS.TREIN | Luiz Fernando, bombeiro civil e instrutor de segurança</title>
+<meta name="description" content="Treinamentos de segurança do trabalho, brigada de incêndio e consultoria técnica para empresas, com Luiz Fernando, bombeiro civil e instrutor em Recife.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="CONS.TREIN | Segurança que salva vidas">
+<meta property="og:description" content="Treinamentos de segurança do trabalho, brigada de incêndio e consultoria técnica para empresas.">
+<meta property="og:image" content="https://fernando-two.vercel.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="cena.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js">
+<script>
+/* tela de boas-vindas: só na entrada pelo topo, e nunca para quem pediu menos movimento */
+if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.documentElement.classList.add('porta');history.scrollRestoration='manual';
+  setTimeout(()=>window.CENA||document.documentElement.classList.remove('porta'),6000)}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-extintor" viewBox="0 0 30 64"><path fill="none" stroke="#e9e4df" stroke-width="2.6" stroke-linecap="round" d="M17 12c8-3 11 2 10.500 9L26.500 36"/><path fill="#e9e4df" d="M24.300 35h4.600l1 10h-6.600z"/><path fill="none" stroke="#e9e4df" stroke-width="3" stroke-linecap="round" d="M3 5.500 16 9M3.500 11.500H14"/><path fill="#f7a21b" d="M9.500 12h8v5h-8z"/><rect x="3" y="16" width="19" height="46" rx="6" fill="#e01b2b"/><path fill="#ff6a5c" d="M6 23c0-2 1-3.500 2.500-4v38C7 56.500 6 55 6 53z" opacity=".75"/><path fill="#fff" d="M3 30h19v17H3z"/><path fill="#e01b2b" d="M10.800 33h3.400v3.800H18v3.400h-3.800V44h-3.400v-3.800H7v-3.400h3.800z"/><path fill="#2a1010" d="M3 56.500h19c0 3.500-2.500 5.500-6 5.500H9c-3.500 0-6-2-6-5.500z"/></symbol><symbol id="i-fone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.3 0 .7-.2 1z"/></symbol><symbol id="i-email" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v.4l-10 6.200L2 6.400V6a2 2 0 0 1 2-2zm-2 4.800V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.800l-9.500 5.900a1 1 0 0 1-1 0z"/></symbol><symbol id="i-local" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600z"/></symbol><symbol id="i-seta" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol></svg>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<div class="entrada" id="entrada" role="dialog" aria-label="Boas-vindas à CONS.TREIN">
+  <svg class="nome larga" viewBox="0 0 5951 700" aria-hidden="true" style="transform-origin:17.44% 50.00%"><path class="noite" fill-rule="evenodd" d="M-12000 -12000H12000V12000H-12000zM407 711Q326 711 257 684Q188 656 136 606Q85 557 56 490Q28 423 28 345Q28 266 56 200Q85 133 136 84Q188 35 256 7Q325 -21 405 -21Q489 -21 556 6Q623 32 674 79L554 199Q529 171 492 155Q455 139 405 139Q362 139 326 153Q291 167 265 194Q239 222 224 260Q210 298 210 345Q210 392 224 430Q239 468 265 496Q291 523 326 538Q362 552 405 552Q455 552 493 536Q531 521 558 492L678 612Q626 659 560 685Q495 711 407 711ZM1486 700V-9H1611L1929 394V-9H2108V700H1975L1665 306V700ZM2442 711Q2353 711 2288 684Q2222 657 2168 599L2281 485Q2318 524 2360 544Q2402 565 2455 565Q2500 565 2524 550Q2549 534 2549 507Q2549 482 2531 466Q2513 449 2484 436Q2454 424 2418 412Q2383 401 2348 384Q2312 368 2282 344Q2253 320 2235 284Q2217 248 2217 195Q2217 127 2250 79Q2282 31 2340 5Q2398 -21 2475 -21Q2552 -21 2617 5Q2682 31 2724 77L2610 190Q2578 158 2545 142Q2512 126 2473 126Q2436 126 2415 139Q2394 152 2394 176Q2394 200 2412 215Q2430 230 2460 242Q2489 253 2524 265Q2560 277 2595 293Q2630 309 2660 334Q2689 359 2707 397Q2725 435 2725 489Q2725 595 2650 653Q2576 711 2442 711ZM2892 711Q2848 711 2820 682Q2792 653 2792 610Q2792 567 2820 538Q2848 509 2892 509Q2935 509 2963 538Q2991 567 2991 610Q2991 653 2963 682Q2935 711 2892 711ZM3264 700V145H3047V-9H3660V145H3443V700ZM3727 700V-9H4029Q4101 -9 4156 18Q4210 45 4241 92Q4272 139 4272 202Q4272 265 4240 312Q4209 360 4153 386Q4129 398 4101 404L4318 700H4111L3917 413H3906V700ZM3906 124V285H4004Q4048 285 4072 264Q4095 242 4095 205Q4095 169 4072 146Q4048 124 4004 124ZM4376 700V-9H4896V142H4555V265H4866V412H4555V549H4902V700ZM4989 700V-9H5168V700ZM5280 700V-9H5405L5723 394V-9H5902V700H5769L5459 306V700ZM758 0h560q70 0 70 70v560q0 70 -70 70h-560q-70 0 -70 -70v-560q0 -70 70 -70z"/><path class="fio" d="M407 711Q326 711 257 684Q188 656 136 606Q85 557 56 490Q28 423 28 345Q28 266 56 200Q85 133 136 84Q188 35 256 7Q325 -21 405 -21Q489 -21 556 6Q623 32 674 79L554 199Q529 171 492 155Q455 139 405 139Q362 139 326 153Q291 167 265 194Q239 222 224 260Q210 298 210 345Q210 392 224 430Q239 468 265 496Q291 523 326 538Q362 552 405 552Q455 552 493 536Q531 521 558 492L678 612Q626 659 560 685Q495 711 407 711ZM1486 700V-9H1611L1929 394V-9H2108V700H1975L1665 306V700ZM2442 711Q2353 711 2288 684Q2222 657 2168 599L2281 485Q2318 524 2360 544Q2402 565 2455 565Q2500 565 2524 550Q2549 534 2549 507Q2549 482 2531 466Q2513 449 2484 436Q2454 424 2418 412Q2383 401 2348 384Q2312 368 2282 344Q2253 320 2235 284Q2217 248 2217 195Q2217 127 2250 79Q2282 31 2340 5Q2398 -21 2475 -21Q2552 -21 2617 5Q2682 31 2724 77L2610 190Q2578 158 2545 142Q2512 126 2473 126Q2436 126 2415 139Q2394 152 2394 176Q2394 200 2412 215Q2430 230 2460 242Q2489 253 2524 265Q2560 277 2595 293Q2630 309 2660 334Q2689 359 2707 397Q2725 435 2725 489Q2725 595 2650 653Q2576 711 2442 711ZM2892 711Q2848 711 2820 682Q2792 653 2792 610Q2792 567 2820 538Q2848 509 2892 509Q2935 509 2963 538Q2991 567 2991 610Q2991 653 2963 682Q2935 711 2892 711ZM3264 700V145H3047V-9H3660V145H3443V700ZM3727 700V-9H4029Q4101 -9 4156 18Q4210 45 4241 92Q4272 139 4272 202Q4272 265 4240 312Q4209 360 4153 386Q4129 398 4101 404L4318 700H4111L3917 413H3906V700ZM3906 124V285H4004Q4048 285 4072 264Q4095 242 4095 205Q4095 169 4072 146Q4048 124 4004 124ZM4376 700V-9H4896V142H4555V265H4866V412H4555V549H4902V700ZM4989 700V-9H5168V700ZM5280 700V-9H5405L5723 394V-9H5902V700H5769L5459 306V700Z"/><path class="tijolo" fill-rule="evenodd" d="M758 0h560q70 0 70 70v560q0 70 -70 70h-560q-70 0 -70 -70v-560q0 -70 70 -70zM950 105h176v157h157v176h-157v157h-176v-157h-157v-176h157z"/></svg>
+  <svg class="nome alta" viewBox="0 0 3212 1540" aria-hidden="true" style="transform-origin:39.66% 22.73%"><path class="noite" fill-rule="evenodd" d="M-12000 -12000H12000V12000H-12000zM644 711Q562 711 494 684Q424 656 373 606Q322 557 293 490Q264 423 264 345Q264 266 293 200Q322 133 373 84Q424 35 493 7Q562 -21 642 -21Q726 -21 792 6Q860 32 910 79L790 199Q766 171 728 155Q692 139 642 139Q598 139 563 153Q528 167 502 194Q476 222 461 260Q446 298 446 345Q446 392 461 430Q476 468 502 496Q528 523 563 538Q598 552 642 552Q692 552 730 536Q768 521 794 492L914 612Q862 659 797 685Q732 711 644 711ZM1722 700V-9H1848L2166 394V-9H2344V700H2212L1902 306V700ZM2678 711Q2590 711 2524 684Q2458 657 2404 599L2518 485Q2554 524 2596 544Q2638 565 2692 565Q2736 565 2761 550Q2786 534 2786 507Q2786 482 2768 466Q2750 449 2720 436Q2690 424 2655 412Q2620 401 2584 384Q2548 368 2519 344Q2490 320 2472 284Q2454 248 2454 195Q2454 127 2486 79Q2518 31 2576 5Q2634 -21 2712 -21Q2788 -21 2854 5Q2918 31 2960 77L2846 190Q2814 158 2782 142Q2748 126 2710 126Q2672 126 2652 139Q2630 152 2630 176Q2630 200 2648 215Q2666 230 2696 242Q2726 253 2761 265Q2796 277 2832 293Q2866 309 2896 334Q2926 359 2944 397Q2962 435 2962 489Q2962 595 2887 653Q2812 711 2678 711ZM153 1551Q109 1551 81 1522Q53 1493 53 1450Q53 1407 81 1378Q109 1349 153 1349Q196 1349 224 1378Q252 1407 252 1450Q252 1493 224 1522Q196 1551 153 1551ZM525 1540V985H308V831H921V985H704V1540ZM988 1540V831H1290Q1362 831 1416 858Q1471 885 1502 932Q1533 979 1533 1042Q1533 1105 1502 1152Q1470 1200 1414 1226Q1390 1238 1362 1244L1579 1540H1372L1178 1253H1167V1540ZM1167 964V1125H1265Q1309 1125 1332 1104Q1356 1082 1356 1045Q1356 1009 1332 986Q1309 964 1265 964ZM1637 1540V831H2157V982H1816V1105H2127V1252H1816V1389H2163V1540ZM2250 1540V831H2429V1540ZM2541 1540V831H2666L2984 1234V831H3163V1540H3030L2720 1146V1540ZM994 0h560q70 0 70 70v560q0 70 -70 70h-560q-70 0 -70 -70v-560q0 -70 70 -70z"/><path class="fio" d="M644 711Q562 711 494 684Q424 656 373 606Q322 557 293 490Q264 423 264 345Q264 266 293 200Q322 133 373 84Q424 35 493 7Q562 -21 642 -21Q726 -21 792 6Q860 32 910 79L790 199Q766 171 728 155Q692 139 642 139Q598 139 563 153Q528 167 502 194Q476 222 461 260Q446 298 446 345Q446 392 461 430Q476 468 502 496Q528 523 563 538Q598 552 642 552Q692 552 730 536Q768 521 794 492L914 612Q862 659 797 685Q732 711 644 711ZM1722 700V-9H1848L2166 394V-9H2344V700H2212L1902 306V700ZM2678 711Q2590 711 2524 684Q2458 657 2404 599L2518 485Q2554 524 2596 544Q2638 565 2692 565Q2736 565 2761 550Q2786 534 2786 507Q2786 482 2768 466Q2750 449 2720 436Q2690 424 2655 412Q2620 401 2584 384Q2548 368 2519 344Q2490 320 2472 284Q2454 248 2454 195Q2454 127 2486 79Q2518 31 2576 5Q2634 -21 2712 -21Q2788 -21 2854 5Q2918 31 2960 77L2846 190Q2814 158 2782 142Q2748 126 2710 126Q2672 126 2652 139Q2630 152 2630 176Q2630 200 2648 215Q2666 230 2696 242Q2726 253 2761 265Q2796 277 2832 293Q2866 309 2896 334Q2926 359 2944 397Q2962 435 2962 489Q2962 595 2887 653Q2812 711 2678 711ZM153 1551Q109 1551 81 1522Q53 1493 53 1450Q53 1407 81 1378Q109 1349 153 1349Q196 1349 224 1378Q252 1407 252 1450Q252 1493 224 1522Q196 1551 153 1551ZM525 1540V985H308V831H921V985H704V1540ZM988 1540V831H1290Q1362 831 1416 858Q1471 885 1502 932Q1533 979 1533 1042Q1533 1105 1502 1152Q1470 1200 1414 1226Q1390 1238 1362 1244L1579 1540H1372L1178 1253H1167V1540ZM1167 964V1125H1265Q1309 1125 1332 1104Q1356 1082 1356 1045Q1356 1009 1332 986Q1309 964 1265 964ZM1637 1540V831H2157V982H1816V1105H2127V1252H1816V1389H2163V1540ZM2250 1540V831H2429V1540ZM2541 1540V831H2666L2984 1234V831H3163V1540H3030L2720 1146V1540Z"/><path class="tijolo" fill-rule="evenodd" d="M994 0h560q70 0 70 70v560q0 70 -70 70h-560q-70 0 -70 -70v-560q0 -70 70 -70zM1186 105h176v157h157v176h-157v157h-176v-157h-157v-176h157z"/></svg>
+  <p class="ent-bem">Bem-vindo à</p>
+  <div class="ent-pe">
+    <p>Segurança que salva vidas.</p>
+    <button type="button" id="entrar"><span>Entrar</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></button>
+  </div>
+</div>
+
+<header class="topo">
+  <a class="logo" href="#inicio" aria-label="CONS.TREIN, início">CONS<b>.TRE</b><svg class="logo-ext" viewBox="0 0 30 64" aria-hidden="true"><use href="#i-extintor"/></svg><b class="fim-n">N</b></a>
+  <button id="abre-menu" class="abre-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Principal">
+    <a href="#treinamentos">Treinamentos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#parceiros">Parceiros</a>
+    <a class="botao pequeno" href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="palco">
+    <h1 class="marca">CONS<b>.TREIN</b></h1>
+    <div class="hero-texto">
+      <p class="chamada">Treinamentos de segurança do trabalho, brigada de incêndio e consultoria técnica para empresas.</p>
+      <div class="acoes">
+        <a class="botao" data-zap href="#contato">Solicitar treinamento</a>
+        <a class="botao escuro" href="#projetos">Ver projetos</a>
+      </div>
+      <div class="redes"><a target="_blank" rel="noopener" href="https://wa.me/message/RBCBHOUJAPTME1" aria-label="WhatsApp da CONS.TREIN"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg></a><a target="_blank" rel="noopener" href="https://www.instagram.com/cons.trein" aria-label="Instagram da CONS.TREIN"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg></a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/luiz-fernando-b2647a160" aria-label="LinkedIn de Luiz Fernando"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg></a></div>
+    </div>
+    <p class="dica">Role a tela para apagar o fogo</p>
+  </div>
+</section>
+
+<section id="treinamentos" class="trein">
+  <div class="palco">
+    <h2 class="trein-titulo">Treinamentos em <em>ação</em></h2>
+    <div class="passos"></div>
+  </div>
+</section>
+
+<section id="sobre" class="sobre faixa">
+  <figure class="ancora" id="ancora-sobre"><figcaption><strong>Luiz Fernando</strong><br>Bombeiro civil e instrutor</figcaption></figure>
+  <div>
+    <h2 class="topico" data-sobe>Sobre minha <em>carreira</em></h2>
+    <p>Com anos de experiência em segurança do trabalho e emergências, dedico minha carreira a formar profissionais capacitados e preparados para situações de risco. Minha missão é garantir que cada equipe tenha o conhecimento necessário para salvar vidas.</p>
+    <p>Atuo em treinamentos corporativos, consultoria técnica e supervisão de brigadas, sempre com foco na excelência e no cumprimento das normas regulamentadoras vigentes.</p>
+    <h3>Certificações e especializações</h3>
+    <ul class="certs">
+      <li>Bombeiro Civil Credenciado</li><li>Técnico em Segurança do Trabalho</li>
+      <li>Técnico em Enfermagem</li><li>Coordenador de Resgate Técnico</li>
+      <li>Alpinista Industrial</li><li>Black Hawk - 97</li>
+      <li>Instrutor técnico das NRs 01, 06, 11, 12, 20, 23, 33 e 35</li><li>Instrutor de Primeiros Socorros e APH</li>
+    </ul>
+  </div>
+</section>
+
+<section class="numeros" aria-label="Resultados">
+  <dl>
+    <div><dd data-num="2500">2.500+</dd><dt>profissionais capacitados</dt></div>
+    <div><dd data-num="150">150+</dd><dt>treinamentos</dt></div>
+    <div><dd data-num="50">50+</dd><dt>empresas atendidas</dt></div>
+  </dl>
+</section>
+
+<section id="projetos" class="projetos">
+  <div class="faixa cabeca">
+    <h2 data-sobe>Projetos e atuações</h2>
+    <p>Registro de treinamentos, simulações e atuações reais em campo com foco em segurança, técnica e performance da equipe.</p>
+  </div>
+  <div class="pilha"></div>
+</section>
+
+<section id="parceiros" class="parceiros">
+  <div class="faixa parc-topo">
+    <h2 data-sobe>Empresas onde já prestamos <em>serviços</em></h2>
+    <button type="button" id="pausa" class="pausa" aria-label="Pausar carrossel"></button>
+  </div>
+  <div class="arco" id="arco"><ul class="logos"></ul></div>
+</section>
+
+<section id="contato" class="contato faixa">
+  <div>
+    <h2 class="lema" data-sobe>Técnica que prepara. Atitude que <em>protege.</em></h2>
+    <p>Monte o pedido e envie pelo WhatsApp. O texto já vai pronto.</p>
+    <form id="pedido">
+      <label for="p-trein">Treinamento</label>
+      <select id="p-trein"></select>
+      <div class="dupla">
+        <div><label for="p-emp">Empresa</label><input id="p-emp" autocomplete="organization" placeholder="Nome da empresa"></div>
+        <div><label for="p-qtd">Participantes</label><input id="p-qtd" type="number" min="1" inputmode="numeric" placeholder="20"></div>
+      </div>
+      <p class="previa" id="previa" aria-live="polite"></p>
+      <a class="zap" id="enviar" target="_blank" rel="noopener" href="https://wa.me/558197326825">
+        <span class="zap-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+        <span class="zap-texto">Falar no WhatsApp</span>
+        <svg class="zap-seta" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg>
+      </a>
+    </form>
+  </div>
+  <div class="ancora" id="ancora-contato"></div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="faixa">
+    <div><p class="logo" role="img" aria-label="CONS.TREIN">CONS<b>.TRE</b><svg class="logo-ext" viewBox="0 0 30 64" aria-hidden="true"><use href="#i-extintor"/></svg><b class="fim-n">N</b></p><p>Segurança que salva vidas.</p></div>
+    <address>
+      <a href="tel:+5581997326825"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fone"/></svg>(81) 99732-6825</a>
+      <a href="mailto:fernandoconstrein@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-email"/></svg>fernandoconstrein@gmail.com</a>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-local"/></svg>Recife, Pernambuco</span>
+    </address>
+    <nav aria-label="Redes sociais">
+      <a target="_blank" rel="noopener" href="https://wa.me/message/RBCBHOUJAPTME1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp<i class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></i></a>
+      <a target="_blank" rel="noopener" href="https://www.instagram.com/cons.trein"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram<i class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></i></a>
+      <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/luiz-fernando-b2647a160"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<i class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg></i></a>
+    </nav>
+    <p class="fim">© 2026 LF Treinamentos. Todos os direitos reservados. <a href="#inicio">Voltar ao topo</a></p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="site.js"></script>
+<script type="module" src="cena.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
