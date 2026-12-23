@@ -34,7 +34,9 @@ const PARC=[['Neoenergia','neoenergia.png'],['Supergasbras','supergasbras.png'],
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const raiz=document.documentElement;
-const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap||!window.ScrollTrigger;
+// sem movimento, sem GSAP ou sem WebGL: página comum, com as fotos no lugar da cena 3D
+const temGL=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+const calmo=!temGL||matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap||!window.ScrollTrigger;
 if(calmo)raiz.classList.add('calmo');
 
 // estado lido pela cena 3D a cada quadro
