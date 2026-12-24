@@ -6,7 +6,7 @@ const TELEFONE='558197326825';
 
 /* Galeria de cada treinamento: pasta em fotos/ e quantas fotos ela tem (01.webp, 02.webp...).
    Para acrescentar fotos, salve na pasta com o próximo número e aumente a quantidade aqui.
-   A foto original do site, citada em TREIN, continua sendo a primeira de cada galeria. */
+   Primeiro passam as fotos da pasta; a foto original do site, citada em TREIN, fecha a volta. */
 const GALERIA={'NR-20':['nr20',2],'NR-23':['nr23',8],'NR-33':['nr33',15],'NR-35':['nr35',11],APH:['aph',3],BC:['bc',14],RTO:['rto',6],RTC:['rtc',4]};
 // a cada visita ou atualização da página, a galeria começa na foto seguinte
 let visita=0;try{visita=+localStorage.getItem('constrein-visita')||0;localStorage.setItem('constrein-visita',visita+1)}catch(e){}
@@ -40,7 +40,7 @@ const calmo=!temGL||matchMedia('(prefers-reduced-motion:reduce)').matches||!wind
 if(calmo)raiz.classList.add('calmo');
 
 // estado lido pela cena 3D a cada quadro
-const C=window.CENA={hero:0,trein:0,calmo,modelos:TREIN.map(t=>t[3]),visita,fotos:TREIN.map(t=>{const [p,n]=GALERIA[t[0]];return [...new Set([BASE+t[4],...Array.from({length:n},(_,i)=>`${BASE}${p}/${String(i+1).padStart(2,'0')}.webp`)])]}),fotoSobre:BASE+'luiz-bombeiro.jpg'};
+const C=window.CENA={hero:0,trein:0,calmo,modelos:TREIN.map(t=>t[3]),visita,fotos:TREIN.map(t=>{const [p,n]=GALERIA[t[0]];return [...new Set([...Array.from({length:n},(_,i)=>`${BASE}${p}/${String(i+1).padStart(2,'0')}.webp`),BASE+t[4]])]}),fotoSobre:BASE+'luiz-bombeiro.jpg'};
 
 /* ---------- boas-vindas ---------- */
 C.porta=raiz.classList.contains('porta')&&!calmo;C.veioPorta=C.porta;
@@ -94,15 +94,22 @@ addEventListener('scroll',barra,{passive:true});barra();
 
 /* ---------- treinamento ao lado da foto ---------- */
 const passos=$$('.passo'),sec=$('.trein');
-let ativo=-1,vaga='';
+let ativo=-1,vaga='',emFoco=-1;
 // p vai de 0 a 1 na seção; mesma conta da cena 3D, para texto e foto andarem juntos
 C.aoMudar=p=>{const f=p*8,g=f-.5,i0=Math.floor(g);let x=Math.min(1,Math.max(0,(g-i0-.24)/.52));x=x*x*(3-2*x);const idx=Math.max(0,Math.min(7,i0+x));
  passos.forEach((e,k)=>{const q=k-idx,o=Math.max(0,1-Math.abs(q)*2.7);e.style.setProperty('--q',q.toFixed(4));e.style.opacity=o.toFixed(3);e.style.visibility=o?'visible':'hidden'});
  /* parada em um treinamento: a foto troca a cada pedaço de rolagem, subindo ou descendo */
  const k0=Math.min(7,Math.floor(f)),fr=f-k0,pos=fr<.26||fr>.76?-1:Math.min(2,Math.floor((fr-.26)/.167)),nv=k0+':'+pos;
  if(pos>=0&&nv!==vaga){if(vaga.split(':')[0]===String(k0))C.proxima?.(k0,false);vaga=nv}
+ emFoco=pos<0?-1:k0;
  const at=Math.round(idx);if(at!==ativo){const saiu=ativo;if(saiu>=0)setTimeout(()=>ativo!==saiu&&C.proxima?.(saiu,true),900);ativo=at}
 };
+
+/* cada nova rolagem (depois de uma parada) também troca a foto do treinamento em foco */
+let ultRol=0;
+addEventListener('scroll',()=>{const t=performance.now();if(t-ultRol>180&&emFoco>=0)C.proxima?.(emFoco,false,true);ultRol=t},{passive:true});
+/* na versão simples, sem 3D, a foto troca sempre que o treinamento sai da tela */
+if(calmo){const vez=C.fotos.map(()=>visita),io=new IntersectionObserver(es=>es.forEach(e=>{const i=passos.indexOf(e.target);if(e.isIntersecting)e.target.dataset.visto=1;else if(e.target.dataset.visto){delete e.target.dataset.visto;$('img',e.target).src=C.fotos[i][++vez[i]%C.fotos[i].length]}}));passos.forEach(p=>io.observe(p))}
 
 /* ---------- animações de rolagem (GSAP ScrollTrigger) ---------- */
 if(!calmo){
@@ -132,21 +139,19 @@ if(!calmo){
   if(cs[i+1]&&getComputedStyle(c).position==='sticky')gsap.fromTo(c,{scale:1,rotationX:0,filter:'brightness(1)'},{scale:.9,rotationX:-9,filter:'brightness(.4)',ease:'none',scrollTrigger:{trigger:cs[i+1],start:'top 90%',end:'top 96px',scrub:true}});
  });
 
- // carrossel infinito: os logos correm em linha, aceleram com a rolagem e podem ser arrastados
+ // carrossel infinito: os logos nunca param, aceleram com a rolagem e podem ser arrastados
  const arco=$('#arco'),lis=$$('.logos li'),RAIO=1500;
- let passo=1,total=1,pos=0,vel=0,parado=false,sobre=false,naTela=false,dedo=null,rolAnt=scrollY;
+ let passo=1,total=1,pos=0,vel=0,naTela=false,dedo=null,rolAnt=scrollY;
  const medeArco=()=>{passo=lis[0].offsetWidth+(innerWidth<700?48:84);total=passo*lis.length};
  const desenha=()=>{for(let k=0;k<lis.length;k++){let x=((k*passo-pos)%total+total)%total;if(x>total/2)x-=total;const a=x/RAIO,e=lis[k],v=Math.abs(a)<1.15;e.style.visibility=v?'visible':'hidden';
   if(v)e.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`}};
  medeArco();desenha();addEventListener('resize',()=>{medeArco();desenha()});
  new IntersectionObserver(e=>naTela=e[0].isIntersecting,{rootMargin:'80px'}).observe(arco);
- arco.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')sobre=true});arco.addEventListener('pointerleave',()=>sobre=false);
  arco.addEventListener('pointerdown',e=>{dedo=e.clientX;vel=0;arco.setPointerCapture(e.pointerId);arco.classList.add('pega')});
  arco.addEventListener('pointermove',e=>{if(dedo===null)return;const d=dedo-e.clientX;dedo=e.clientX;pos+=d;vel=d*60});
  for(const n of['pointerup','pointercancel'])arco.addEventListener(n,()=>{dedo=null;arco.classList.remove('pega')});
- $('#pausa').onclick=e=>{parado=!parado;e.currentTarget.classList.toggle('parada',parado);e.currentTarget.setAttribute('aria-label',parado?'Continuar carrossel':'Pausar carrossel')};
  gsap.ticker.add((t,ms)=>{const y=scrollY,rol=y-rolAnt;rolAnt=y;if(!naTela)return;const dt=Math.min(ms,50)/1000;
-  if(dedo===null){vel*=Math.exp(-dt*2.6);pos+=(vel+(parado||sobre?0:48))*dt+(parado?0:Math.min(60,Math.abs(rol))*.35)}desenha()});
+  if(dedo===null){vel*=Math.exp(-dt*2.6);pos+=(vel+48)*dt+Math.min(60,Math.abs(rol))*.35}desenha()});
 
  // cartões inclinam na direção do ponteiro
  if(matchMedia('(hover:hover)').matches)cs.forEach(c=>{const q=$('.quadro',c);

@@ -209,22 +209,22 @@ const montaExtintor=()=>{const e=MOD.extintor();e.position.y=-e.userData.eixo;ex
 /* foto em painel 3D com o equipamento na frente. A galeria carrega sob demanda:
    só a foto atual e a próxima ficam na memória. */
 const carrega=new T.TextureLoader;
-const comFoto=(fotos,modelo,lado,inicio=0)=>{const placa=G(),eq=faz(modelo),o=G(placa,eq),mt=new T.MeshBasicMaterial({toneMapped:false,color:0x1a1716}),n=fotos.length,guarda=new Map;let i=inicio%n,na=-1;
+const comFoto=(fotos,modelo,lado,inicio=0)=>{const placa=G(),eq=faz(modelo),o=G(placa,eq),mt=new T.MeshBasicMaterial({toneMapped:false,color:0x1a1716}),n=fotos.length,guarda=new Map;let i=inicio%n,na=-1,quer=false;
  const monta=pr=>{const a=min(1.3,max(.76,pr)),h=1.95/Math.sqrt(a)*.9,w=h*a,s=ret(w,h,.09),g=new T.ShapeGeometry(s,12),p=g.attributes.position,uv=g.attributes.uv,sx=pr>a?a/pr:1,sy=pr<a?pr/a:1;
   for(let k=0;k<p.count;k++)uv.setXY(k,.5+p.getX(k)/w*sx,(1-sy)*.72+(p.getY(k)/h+.5)*sy);
   placa.children.forEach(m=>m.geometry.dispose());placa.clear();placa.add(mesh(g,mt,0,0,.056),mesh(extruda(ret(w+.02,h+.02,.1),.06,.025),pret));o.userData.w=w;o.userData.h=h;eq.position.set(lado*w*(vw<=820?.4:.45),-h*.38,.42);eq.scale.setScalar(vw<=820?.32:.4)};
- const pega=k=>{k%=n;if(guarda.has(k))return;guarda.set(k,null);carrega.load(fotos[k],t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;R.initTexture(t);guarda.set(k,t);if(na<0&&k===i)poe()},undefined,()=>guarda.delete(k))};
+ const pega=k=>{k%=n;if(guarda.has(k))return;guarda.set(k,null);carrega.load(fotos[k],t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;R.initTexture(t);guarda.set(k,t);if(na<0&&k===i)poe();else if(quer&&k===(i+1)%n&&o.visible)o.userData.proxima(false)},undefined,()=>guarda.delete(k))};
  const poe=()=>{const t=guarda.get(i);if(!t)return;na=i;mt.map=t;mt.color.set(0xffffff);mt.needsUpdate=true;monta(t.image.width/t.image.height);
   for(const [k,v] of guarda)if(k!==i&&k!==(i+1)%n&&v){v.dispose();guarda.delete(k)}};
  monta(.8);
  o.userData={...o.userData,placa,eq,vira:0,
   prepara(){pega(i);if(na>=0)pega(i+1)},
   /* passa para a próxima foto: girando, se estiver à vista */
-  proxima(escondido){if(n<2||o.userData.vira>0||!guarda.get((i+1)%n))return false;i=(i+1)%n;if(escondido)poe();else o.userData.vira=1e-6;return true},
+  proxima(escondido,espera){if(n<2||o.userData.vira>0)return false;if(!guarda.get((i+1)%n)){quer=!!espera;return false}quer=false;i=(i+1)%n;if(escondido)poe();else o.userData.vira=1e-6;return true},
   gira(dt){const u=o.userData;if(!u.vira)return 0;const antes=u.vira;u.vira=min(1,u.vira+dt/.62);if(antes<.5&&u.vira>=.5)poe();const v=u.vira;if(v>=1){u.vira=0;return 0}const e=v<.5?2*v*v:1-2*(1-v)*(1-v);return e<.5?-e*PI:(1-e)*PI}};
  return o};
 const montaPainel=i=>{const o=comFoto(C.fotos[i],C.modelos[i],1,C.visita);roda[i]=o;o.visible=false;cena.add(o)};
-C.proxima=(k,escondido)=>roda[k]?.userData.proxima(escondido);
+C.proxima=(k,escondido,espera)=>roda[k]?.userData.proxima(escondido,espera);
 
 /* fila de montagem: primeiro o que a abertura usa, depois o resto, uma peça por vez */
 const compila=()=>{R.compileAsync?.(cena,cam).catch(()=>{})};
