@@ -83,10 +83,12 @@ atualiza();
 
 /* ---------- menu ---------- */
 const topo=$('.topo'),bm=$('#abre-menu');
-const menu=v=>{topo.classList.toggle('aberto',v);bm.setAttribute('aria-expanded',v);bm.textContent=v?'Fechar':'Menu'};
+const menu=v=>{topo.classList.toggle('aberto',v);bm.setAttribute('aria-expanded',v);bm.setAttribute('aria-label',v?'Fechar menu':'Abrir menu')};
 bm.onclick=()=>menu(!topo.classList.contains('aberto'));
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
+// tocar fora também fecha
+addEventListener('pointerdown',e=>topo.classList.contains('aberto')&&!topo.contains(e.target)&&menu(false));
 const barra=()=>topo.classList.toggle('solido',scrollY>innerHeight*.6);
 addEventListener('scroll',barra,{passive:true});barra();
 
@@ -110,7 +112,7 @@ if(!calmo){
  gsap.to(C,{hero:1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom bottom',scrub:RITMO}});
  gsap.to(C,{trein:1,ease:'none',onUpdate:()=>C.aoMudar(C.trein),scrollTrigger:{trigger:'.trein',start:'top top',end:'bottom bottom',scrub:.4}});
  gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'22% top',scrub:.3}})
-  .to('.hero-texto',{y:-90,opacity:0,ease:'none'},0).to('.dica',{opacity:0,ease:'none'},0);
+  .to('.hero-texto',{y:-90,opacity:0,ease:'none'},0);
  C.aoMudar(0);
 
  const estreito=matchMedia('(max-width:820px)').matches;
